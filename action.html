@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QG des membres ESM</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Black&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="config.js?v=20261218223056"></script>
+<style>
+:root{--ink:#141414;--paper:#F1EEE6;--y:#FFE600;--rose:#FF4F9A}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;padding:32px 20px}
+main{max-width:400px;width:100%;text-align:center}
+main:before{content:'';display:block;width:64px;border-top:4px solid var(--ink);margin:0 auto 20px}
+.logo{font:400 30px/1 'Archivo Black',sans-serif;margin-bottom:18px}.logo span{background:var(--y);padding:0 3px}
+h1{font:400 30px/1.05 'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 10px}
+h1 span{background:var(--y);padding:0 4px}
+p{margin:0 0 14px;color:#444}
+label{display:block;text-align:left;font-weight:700;margin:14px 0 4px}
+input{width:100%;font:inherit;min-height:46px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.btn{display:block;width:100%;font:700 16px Archivo,sans-serif;min-height:48px;margin-top:16px;border:2px solid var(--ink);border-radius:8px;background:var(--y);color:var(--ink);cursor:pointer;text-decoration:none;line-height:44px}
+.err{color:#b00020;font-weight:700;margin-top:12px}
+.err:empty{display:none}
+.note{font:600 24px Caveat,cursive;transform:rotate(-3deg);display:inline-block;margin-top:18px}
+main:after{content:'';display:block;width:10px;height:10px;border-radius:50%;background:var(--rose);margin:22px auto 0}
+</style>
+</head>
+<body>
+<main id="m"><div class="logo">ES<span>M</span></div><p>Chargement…</p></main>
+<script>
+(function(){
+  const m=document.getElementById('m');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const home='./';
+  const show=h=>{m.innerHTML='<div class="logo">ES<span>M</span></div>'+h};
+  const done=(t,txt)=>show(`<h1>${t}</h1><p>${txt}</p><a class="btn" href="${home}">Aller au QG</a>`);
+  const fail=txt=>show(`<h1>Lien <span>expiré</span></h1><p>${txt}</p><a class="btn" href="${home}">Revenir au QG</a>`);
+  const q=new URLSearchParams(location.search),mode=q.get('mode'),code=q.get('oobCode');
+  if(!window.QG_FIREBASE||!code){fail("Ce lien n'est pas complet. Recommence depuis le site.");return}
+  firebase.initializeApp(window.QG_FIREBASE);const auth=firebase.auth();auth.languageCode='fr';
+  if(mode==='resetPassword'){
+    auth.verifyPasswordResetCode(code).then(mail=>{
+      show(`<h1>Nouveau <span>mot de passe</span></h1><p>Pour <b>${esc(mail)}</b>. Choisis-en un de 6 caractères minimum.</p>
+        <label for="p1">Nouveau mot de passe</label><input id="p1" type="password" autocomplete="new-password" minlength="6">
+        <label for="p2">Encore une fois</label><input id="p2" type="password" autocomplete="new-password" minlength="6">
+        <button class="btn" id="ok" type="button">Enregistrer</button><div class="err" id="e"></div>`);
+      document.getElementById('ok').onclick=()=>{
+        const a=document.getElementById('p1').value,b=document.getElementById('p2').value,e=document.getElementById('e');
+        if(a.length<6){e.textContent='6 caractères minimum.';return}
+        if(a!==b){e.textContent='Les deux mots de passe ne sont pas pareils.';return}
+        auth.confirmPasswordReset(code,a).then(()=>done('C\'est <span>bon</span>','Ton mot de passe est changé. Connecte-toi avec le nouveau.'))
+          .catch(()=>{e.textContent="Ça n'a pas marché. Le lien a peut-être expiré : redemande un mail depuis le site."});
+      };
+    }).catch(()=>fail('Ce lien a déjà servi ou il a expiré. Redemande un mail avec « Mot de passe oublié ».'));
+  }else if(mode==='verifyEmail'){
+    auth.applyActionCode(code).then(()=>done('Adresse <span>vérifiée</span>','Merci ! Reviens sur le QG et clique sur « J\'ai cliqué sur le lien ».'))
+      .catch(()=>fail('Ce lien a déjà servi ou il a expiré. Sur le site, clique sur « Renvoyer le mail ».'));
+  }else if(mode==='recoverEmail'){
+    auth.checkActionCode(code).then(i=>auth.applyActionCode(code).then(()=>done('Adresse <span>rétablie</span>',`Ton compte utilise de nouveau ${esc(i.data.email||'ton ancienne adresse')}.`)))
+      .catch(()=>fail('Ce lien a déjà servi ou il a expiré.'));
+  }else fail("Ce lien n'est pas reconnu.");
+})();
+</script>
+</body>
+</html>

@@ -31,10 +31,18 @@ service cloud.firestore {
       allow read: if isAdmin() || (isMember() && request.auth.uid == uid);
       allow write: if isMember() && request.auth.uid == uid;
     }
+    // Mails à envoyer : le site les dépose, seul le script Gmail de l'asso les lit.
+    // Un mail à tout le monde ne peut venir que du bureau.
+    match /mails/{id} {
+      allow create: if isMember()
+        && request.resource.data.dest is list
+        && request.resource.data.dest.size() <= 20
+        && (!('tous' in request.resource.data.dest) || isAdmin());
+    }
     // Le reste : le bureau seul modifie annonces, kit, budget, config et objectifs ;
     // les membres lisent tout et modifient les autres collections.
     function adminOnly(c) { return c in ['annonces', 'kit', 'budget', 'config', 'objectifs']; }
-    function hidden(c)    { return c in ['acces', 'admins', 'suggestions']; }
+    function hidden(c)    { return c in ['acces', 'admins', 'suggestions', 'mails']; }
     match /{c}/{id} {
       allow read: if isMember() && !hidden(c);
       allow write: if !hidden(c) && ((adminOnly(c) && isAdmin()) || (!adminOnly(c) && isMember()));

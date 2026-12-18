@@ -327,8 +327,8 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261218221515"></script>
-<script src="qg.js?v=20261218221515"></script>
+<script src="config.js?v=20261218223056"></script>
+<script src="qg.js?v=20261218223056"></script>
 </head>
 <body>
 
@@ -724,7 +724,19 @@ function wErr(x){
   return "L'enregistrement n'a pas marché. Réessaie dans un instant.";
 }
 const col=c=>{if(!db)throw new Error('nodb');return db.collection(c)};
-const save=async(c,id,data)=>{const ref=id?col(c).doc(id):col(c).doc();await ref.set({...strip(data),maj:new Date().toISOString()})};
+const save=async(c,id,data)=>{const prev=id&&S[c]?(S[c].find(x=>x.id===id)||null):null;const ref=id?col(c).doc(id):col(c).doc();const clean={...strip(data),maj:new Date().toISOString()};await ref.set(clean);try{notify(c,clean,prev&&prev._raw)}catch(e){}};
+// ===== notifications par mail : le site dépose une demande, le script Gmail de l'asso l'envoie =====
+const VROLE={monteur:'monteur',itw:'intervieweur',cam:'cadreur'};
+const splitN=v=>String(v||'').split(/,| et |\//).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+function queueMail(m){if(!db||!m.dest||!m.dest.length)return;col('mails').doc().set({...m,par:ME||'',cree:new Date().toISOString()}).catch(()=>{})}
+function notify(c,d,p){
+  if(c==='videos'){
+    for(const k in VROLE){const now=splitN(d[k]),before=splitN(p&&p[k]);const nouveaux=now.filter(n=>!before.includes(n));
+      if(nouveaux.length)queueMail({type:'video',dest:nouveaux,sujet:`Tu es ${VROLE[k]} sur « ${d.titre} »`,titre:`Tu es ${VROLE[k]}`,texte:`On compte sur toi pour la vidéo « ${d.titre} »${d.sortie?', qui doit sortir le '+fmtD(d.sortie):''}. Toutes les infos sont dans sa fiche.`,lien:'#videos'})}
+    if(d.statut==='review'&&(!p||p.statut!=='review'))queueMail({type:'valider',dest:['bureau'],sujet:`À valider : « ${d.titre} »`,titre:'Une vidéo à valider',texte:`« ${d.titre} » est montée${d.monteur?' par '+d.monteur:''}. Elle attend tes retours dans la colonne « À valider ».`,lien:'#videos'});
+  }
+  if(c==='annonces'&&!p)queueMail({type:'annonce',dest:['tous'],sujet:`ESM : ${d.titre}`,titre:d.titre,texte:String(d.texte||'').slice(0,1500),lien:'#annonces'});
+}
 const del=async(c,id)=>{await col(c).doc(id).delete()};
 function alertBox(m){onClose=null;openDlg('Oups',`<p>${esc(m)}</p><div class="d-act" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn y" id="ab-ok">OK</button></div>`);$('ab-ok').addEventListener('click',closeDlg)}
 
@@ -1360,7 +1372,7 @@ function renderProfil(){
   const m=myMember(),me=window.QG_ME||{};
   const poles=m?[poleOf(m.pole),m._raw.pole2?poleOf(m._raw.pole2):''].filter(Boolean):[];
   const row=(k,v)=>`<dt>${esc(k)}</dt><dd>${v}</dd>`;
-  $('pf-card').innerHTML=m?row('Prénom',esc(m.prenom))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Accès bureau sur le site',me.admin?'Oui':'Non')
+  $('pf-card').innerHTML=m?row('Prénom',esc(m.prenom))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Mails de l\'ESM',m._raw.mails===false?'Non':'Oui')+row('Accès bureau sur le site',me.admin?'Oui':'Non')
     :row('Mail',esc(me.email||''))+row('Profil','<span class="mute">Pas encore rempli. Clique sur « Modifier mon profil » pour choisir ton pôle et ton rôle.</span>');
   const opn=new Set([...document.querySelectorAll('#pf-pole details[open]')].map(d=>d.id));
   const ps=POLES.filter(P=>poles.includes(P.nom));
@@ -1368,12 +1380,12 @@ function renderProfil(){
 }
 function pfF(){
   const m=myMember();const free=S.membres.filter(x=>!x._raw.uid);
-  const f=[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom]),half:1},{k:'pole2',l:'Deuxième pôle',t:'select',o:[['','Aucun']].concat(POLES.map(p=>[p.nom,p.nom])),half:1},{k:'statut',l:'Statut',t:'select',o:STATUTS,half:1},{k:'role',l:'Rôle précis',max:80,ph:'Ex. : head montage, cadreur, rédactrice',half:1}];
+  const f=[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom]),half:1},{k:'pole2',l:'Deuxième pôle',t:'select',o:[['','Aucun']].concat(POLES.map(p=>[p.nom,p.nom])),half:1},{k:'statut',l:'Statut',t:'select',o:STATUTS,half:1},{k:'role',l:'Rôle précis',max:80,ph:'Ex. : head montage, cadreur, rédactrice',half:1},{k:'mails',l:'Recevoir les mails de l\'ESM (vidéos, annonces, rappels)',t:'check'}];
   if(!m&&free.length)f.unshift({k:'claim',l:'Tu es déjà dans la liste de l\'équipe ?',t:'select',o:[['','Non, je crée mon profil']].concat(free.map(x=>[x.id,x.prenom+' ('+poleOf(x.pole)+')']))});
-  const val=m?{prenom:m.prenom,pole:poleOf(m.pole),pole2:m._raw.pole2?poleOf(m._raw.pole2):'',statut:m._raw.statut||'membre',role:m.role}:{prenom:ME,pole:'Actualités',pole2:'',statut:'membre',claim:''};
+  const val=m?{prenom:m.prenom,pole:poleOf(m.pole),pole2:m._raw.pole2?poleOf(m._raw.pole2):'',statut:m._raw.statut||'membre',role:m.role,mails:m._raw.mails!==false}:{prenom:ME,pole:'Actualités',pole2:'',statut:'membre',claim:'',mails:true};
   form({title:'Mon profil',val,fields:f,onSave:async o=>{
     const base=m?m:(o.claim?S.membres.find(x=>x.id===o.claim):null);const id=base?base.id:UID;
-    const d={...(base?base._raw:{}),prenom:o.prenom,pole:o.pole,pole2:o.pole2||'',statut:o.statut,role:o.role||(base&&base._raw.role)||'',uid:UID};
+    const d={...(base?base._raw:{}),prenom:o.prenom,pole:o.pole,pole2:o.pole2||'',statut:o.statut,role:o.role||(base&&base._raw.role)||'',mails:o.mails!==false,uid:UID};
     await save('membres',id,d);ME=o.prenom;ls.set('esm-nom',ME);showMe();renderMe()}});
 }
 $('pf-edit').addEventListener('click',()=>{if(!UID){alertBox("Connecte-toi pour remplir ton profil.");return}pfF()});
