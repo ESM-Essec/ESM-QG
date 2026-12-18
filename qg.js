@@ -131,7 +131,7 @@
     try { admin = (await db.collection('admins').doc(u.uid).get({ source: 'server' })).exists; if (!admin) adminErr = 'introuvable'; } catch (e) { adminErr = (e && (e.code || e.message)) || 'erreur'; }
     hide();
     window.QG_LOGOUT = () => auth.signOut().then(() => location.reload());
-    window.QG_ME = { uid: u.uid, email: u.email || '', admin, adminErr, verified: !!u.emailVerified };
+    window.QG_ME = { uid: u.uid, email: u.email || '', admin, adminErr, verified: !!u.emailVerified, photo: u.photoURL || '' };
     // Si le bureau ajoute ou retire cette personne pendant qu'elle est connectée, on recharge.
     try { db.collection('admins').doc(u.uid).onSnapshot(d => { if (d.exists !== admin) location.reload(); }, () => {}); } catch (e) {}
     resolveReady({ db, user: { can: async () => true, canEdit: async () => admin, id: async () => u.uid } });

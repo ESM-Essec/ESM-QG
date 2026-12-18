@@ -299,7 +299,9 @@ input,select,textarea{border-radius:4px}
 .acct{position:relative;flex:none}
 @media(min-width:900px){#find-btn{padding:0 12px}}
 .av-btn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px;cursor:pointer;font:700 15px Archivo,sans-serif;color:var(--ink)}
-.av-i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font:400 17px 'Archivo Black',Archivo,sans-serif}
+.av-i{width:36px;height:36px;border-radius:50%;background:var(--ink) center/cover no-repeat;color:var(--y);display:grid;place-items:center;font:400 17px 'Archivo Black',Archivo,sans-serif;flex:none;overflow:hidden}.av-i.ph{color:transparent;border:2px solid var(--ink)}
+.pf-ph{display:flex;gap:18px;align-items:center;margin:16px 0 0;flex-wrap:wrap}.pf-ph .av-i{width:96px;height:96px;font-size:40px}.pf-btns{display:flex;gap:8px;flex-wrap:wrap}.pf-ph p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.pp .av-i{width:40px;height:40px;font-size:18px;font-style:normal}
 .av-btn:hover .av-n,.av-btn[aria-expanded=true] .av-n{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:3px;text-underline-offset:4px}
 @media(max-width:700px){.av-n{display:none}}
 .acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:270px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:6px 0}
@@ -327,8 +329,8 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261218223056"></script>
-<script src="qg.js?v=20261218223056"></script>
+<script src="config.js?v=1797633352"></script>
+<script src="qg.js?v=1797633352"></script>
 </head>
 <body>
 
@@ -545,6 +547,7 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 <section data-view="profil" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour toi :</b> tes infos, ton pôle, tes missions et ce qui t'attend cette semaine.</p>
   <div class="head"><div><h2>Mon profil</h2><p class="lede">Tes infos, ton pôle, ce qu'on attend de toi et ce qui t'attend cette semaine.</p></div><button type="button" class="btn y" id="pf-edit">Modifier mon profil</button></div>
+  <div class="pf-ph"><span class="av-i" id="pf-av">?</span><div><div class="pf-btns"><button type="button" class="btn" id="pf-ph-btn">Changer ma photo</button><button type="button" class="btn del" id="pf-ph-del" hidden>Retirer</button></div><p id="pf-ph-txt">Une photo carrée de ton visage, c'est parfait. Elle apparaît en haut à droite et dans l'équipe.</p><input type="file" id="pf-ph-in" accept="image/*" style="display:none"></div></div>
   <dl class="pf" id="pf-card"></dl>
   <h2 class="sub">Mon pôle</h2>
   <div id="pf-pole" class="roles"></div>
@@ -655,7 +658,11 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 
 let ME=ls.get('esm-nom')||'';
 let VID=ls.get('esm-vid');if(!VID){VID='v'+Math.random().toString(36).slice(2,12);ls.set('esm-vid',VID)}
-const meBtn=$('me-btn');const showMe=()=>{$('av-n').textContent=ME||'Mon compte';$('av-i').textContent=(ME||'?').trim().charAt(0).toUpperCase()||'?';$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
+const safeImg=u=>/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|https:\/\/[^"'()\s]+)$/.test(u||'')?u:'';
+const setAv=(el,name,photo)=>{if(!el)return;const u=safeImg(photo);el.textContent=u?'':((name||'?').trim().charAt(0).toUpperCase()||'?');el.style.backgroundImage=u?`url("${u}")`:'';el.classList.toggle('ph',!!u)};
+const avHTML=(name,photo)=>{const u=safeImg(photo);return u?`<i class="av-i ph" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>`:`<i class="av-i" aria-hidden="true">${esc((name||'?').trim().charAt(0).toUpperCase()||'?')}</i>`};
+const myPhoto=()=>{let m=null;try{m=myMember()}catch(e){}if(m&&m._raw.photo)return m._raw.photo;if(m&&m._raw.photo==='')return '';return (window.QG_ME&&window.QG_ME.photo)||''};
+const meBtn=$('me-btn');const showMe=()=>{$('av-n').textContent=ME||'Mon compte';setAv($('av-i'),ME,myPhoto());$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
 
 const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[],buts:[]};
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
@@ -959,11 +966,11 @@ function poleHTML(P,open,pre){const n=S.membres.filter(m=>poleOf(m.pole)===P.nom
 function renderTeam(){
   const pi=p=>{const i=POLES.findIndex(x=>x.nom===poleOf(p));return i<0?99:i};
   const l=[...S.membres].sort((a,b)=>pi(a.pole)-pi(b.pole)||a.prenom.localeCompare(b.prenom));
-  $('ppl').innerHTML=l.length?l.map(m=>`<button type="button" class="pp" data-mb="${esc(m.id)}"><span><b>${esc(m.prenom)}</b><span>${esc(poleOf(m.pole))}${m.role?', '+esc(m.role):''}</span></span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Personne pour l\'instant, ajoute-toi avec le bouton ci-dessus.</div>';
+  $('ppl').innerHTML=l.length?l.map(m=>`<button type="button" class="pp" data-mb="${esc(m.id)}">${avHTML(m.prenom,m._raw.photo)}<span><b>${esc(m.prenom)}</b><span>${esc(poleOf(m.pole))}${m.role?', '+esc(m.role):''}</span></span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Personne pour l\'instant, ajoute-toi avec le bouton ci-dessus.</div>';
   const opn=new Set([...document.querySelectorAll('#pl details[open]')].map(d=>d.id));
   $('pl').innerHTML=POLES.map(P=>poleHTML(P,opn.has(poleId(P)))).join('');
 }
-const mbF=m=>form({title:m?m.prenom:'Rejoindre le trombi',val:m?{...m,pole:poleOf(m.pole)}:{prenom:ME,pole:'Actualités'},fields:[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom])},{k:'role',l:'Rôle',max:60,ph:'Ex. : cadreur, respo Lundi Patio'}],onSave:o=>save('membres',m&&m.id,o),onDelete:m?()=>del('membres',m.id):null});
+const mbF=m=>form({title:m?m.prenom:'Rejoindre le trombi',val:m?{...m,pole:poleOf(m.pole)}:{prenom:ME,pole:'Actualités'},fields:[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom])},{k:'role',l:'Rôle',max:60,ph:'Ex. : cadreur, respo Lundi Patio'}],onSave:o=>save('membres',m&&m.id,{...(m?m._raw:{}),...o}),onDelete:m?()=>del('membres',m.id):null});
 $('eq-add').addEventListener('click',()=>mbF(null));
 $('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){const m=S.membres.find(x=>x.id===b.dataset.mb);if(m)mbF(m)}});
 
@@ -1370,6 +1377,7 @@ const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
 function renderProfil(){
   if(!$('pf-card'))return;
   const m=myMember(),me=window.QG_ME||{};
+  setAv($('pf-av'),m?m.prenom:ME,myPhoto());$('pf-ph-del').hidden=!(m&&m._raw.photo);
   const poles=m?[poleOf(m.pole),m._raw.pole2?poleOf(m._raw.pole2):''].filter(Boolean):[];
   const row=(k,v)=>`<dt>${esc(k)}</dt><dd>${v}</dd>`;
   $('pf-card').innerHTML=m?row('Prénom',esc(m.prenom))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Mails de l\'ESM',m._raw.mails===false?'Non':'Oui')+row('Accès bureau sur le site',me.admin?'Oui':'Non')
@@ -1391,7 +1399,17 @@ function pfF(){
 $('pf-edit').addEventListener('click',()=>{if(!UID){alertBox("Connecte-toi pour remplir ton profil.");return}pfF()});
 $('pf-home').addEventListener('click',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),50)});
 $('pf-out').addEventListener('click',()=>{if(window.QG_LOGOUT)window.QG_LOGOUT()});
-const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+// photo de profil : recadrée en carré et compressée dans le navigateur, puis rangée dans la fiche membres (pas de Storage payant)
+function shrink(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);const c=Math.min(img.naturalWidth,img.naturalHeight);if(!c){ko(new Error('vide'));return}const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#F1EEE6';x.fillRect(0,0,256,256);x.drawImage(img,(img.naturalWidth-c)/2,(img.naturalHeight-c)/2,c,c,0,0,256,256);let q=.85,d=cv.toDataURL('image/jpeg',q);while(d.length>70000&&q>.4){q-=.1;d=cv.toDataURL('image/jpeg',q)}ok(d)};img.onerror=()=>{URL.revokeObjectURL(url);ko(new Error('format'))};img.src=url})}
+async function savePhoto(photo){const m=myMember();const id=m?m.id:UID;const d={...(m?m._raw:{prenom:ME||'?',pole:'',role:'',statut:'membre',mails:true}),uid:UID,photo};await save('membres',id,d);}
+$('pf-ph-btn').addEventListener('click',()=>{if(!UID){alertBox("Connecte-toi pour ajouter ta photo.");return}$('pf-ph-in').click()});
+$('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const t=$('pf-ph-txt'),old=t.textContent;
+  if(!/^image\//.test(f.type)){alertBox("Choisis une image (JPG, PNG ou photo du téléphone).");return}
+  t.textContent='Envoi de la photo…';
+  try{const d=await shrink(f);await savePhoto(d);t.textContent='Photo enregistrée.';setTimeout(()=>t.textContent=old,2500);showMe();renderProfil()}
+  catch(err){t.textContent=old;alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas dans le navigateur (format HEIC ?). Fais une capture d'écran de la photo et réessaie avec la capture.":wErr(err))}});
+$('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
+const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
 function renderAll(){showMe();renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
