@@ -63,7 +63,7 @@
       <button type="button" class="plain" id="g-reset">Mot de passe oublié</button>
       <p style="margin-top:18px">Ton compte Google utilise déjà ton adresse&nbsp;@essec.edu&nbsp;?</p>
       <button type="button" class="plain" id="g-in" style="margin-top:0">Se connecter avec Google</button>`);
-    const $g = id => box.querySelector('#' + id), say = t => { $g('g-err').textContent = t; $g('g-err').scrollIntoView({block:'nearest'}); };
+    const $g = id => box.querySelector('#' + id), say = t => { $g('g-err').textContent = t; const e = $g('g-err'); if (e.scrollIntoView) e.scrollIntoView({block:'nearest'}); };
     const creds = () => { const m = $g('g-mail').value.trim().toLowerCase(), pw = $g('g-pw').value;
       if (!ESSEC.test(m)) { say('Utilise ton adresse qui finit par @essec.edu.'); return null; }
       if (pw.length < 6) { say('Mot de passe : 6 caractères minimum.'); return null; } return [m, pw]; };
