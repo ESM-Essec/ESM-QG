@@ -127,13 +127,14 @@
   async function enter(u){
     if (entered) return; entered = true;
     let admin = false;
-    try { admin = (await db.collection('admins').doc(u.uid).get()).exists; } catch (e) {}
+    let adminErr = '';
+    try { admin = (await db.collection('admins').doc(u.uid).get({ source: 'server' })).exists; if (!admin) adminErr = 'introuvable'; } catch (e) { adminErr = (e && (e.code || e.message)) || 'erreur'; }
     hide();
     whenBody(() => {
       const b = document.createElement('button'); b.id = 'qg-out'; b.type = 'button'; b.textContent = (admin ? 'Bureau. ' : '') + 'Se déconnecter';
       b.onclick = () => auth.signOut().then(() => location.reload()); document.body.appendChild(b);
     });
-    window.QG_ME = { uid: u.uid, email: u.email || '', admin };
+    window.QG_ME = { uid: u.uid, email: u.email || '', admin, adminErr, verified: !!u.emailVerified };
     // Si le bureau ajoute ou retire cette personne pendant qu'elle est connectée, on recharge.
     try { db.collection('admins').doc(u.uid).onSnapshot(d => { if (d.exists !== admin) location.reload(); }, () => {}); } catch (e) {}
     resolveReady({ db, user: { can: async () => true, canEdit: async () => admin, id: async () => u.uid } });

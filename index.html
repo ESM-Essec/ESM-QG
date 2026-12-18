@@ -306,8 +306,8 @@ input,select,textarea{border-radius:4px}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261218220218"></script>
-<script src="qg.js?v=20261218220218"></script>
+<script src="config.js?v=20261218220442"></script>
+<script src="qg.js?v=20261218220442"></script>
 </head>
 <body>
 
@@ -1300,7 +1300,7 @@ for(const id of ['buts','buts-done'])$(id).addEventListener('click',async e=>{if
 // ===== diagnostic bureau =====
 function renderWho(){const m=window.QG_ME;if(!m){$('who-adm').hidden=true;return}$('who-adm').hidden=false;
   $('who-adm').innerHTML=m.admin?`<b>Bureau</b> Tu es reconnu comme membre du bureau (${esc(m.email)}).`
-  :`<b>Pas dans le bureau</b> Ton compte (${esc(m.email)}) n'est pas dans la collection <code>admins</code> de Firebase. Ton identifiant (UID) : <code>${esc(m.uid)}</code> <button type="button" class="btn sm" id="uid-cp">Copier</button>`;
+  :`<b>Pas dans le bureau</b> Ton compte (${esc(m.email)}) n'est pas dans la collection <code>admins</code> de Firebase. Ton identifiant (UID) : <code>${esc(m.uid)}</code> <button type="button" class="btn sm" id="uid-cp">Copier</button><br><span class="mute">Détail technique : ${m.adminErr==='introuvable'?'aucun document admins/'+esc(m.uid)+' trouvé':'lecture refusée ('+esc(m.adminErr)+')'}, mail vérifié : ${m.verified?'oui':'non'}.</span>`;
   const c=$('uid-cp');if(c)c.addEventListener('click',e=>copyText(m.uid,e.currentTarget));}
 
 // ===== mon profil =====
