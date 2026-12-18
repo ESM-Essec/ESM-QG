@@ -20,17 +20,17 @@
   try { db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
 
   const css = `
-  #gate{position:fixed;inset:0;z-index:1000;background:#fff;color:#141414;display:grid;place-items:center;overflow-y:auto;padding:32px 20px;box-sizing:border-box;font:16px/1.5 Archivo,system-ui,sans-serif}
+  #gate{position:fixed;inset:0;z-index:1000;background:#F1EEE6;color:#141414;display:grid;place-items:center;overflow-y:auto;padding:32px 20px;box-sizing:border-box;font:16px/1.5 Archivo,system-ui,sans-serif}
   #gate .gbox{max-width:400px;width:100%;text-align:center}#gate .gbox>*{margin-left:auto;margin-right:auto}#gate label{text-align:left}#gate .gbox:before{content:'';display:block;width:64px;border-top:4px solid #141414;margin:0 auto 20px}
   #gate h1{letter-spacing:0;font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px}
-  #gate h1 span{background:#FFE600;padding:0 4px}
+  #gate h1 span{background:#FFE600;padding:0 4px}#gate .gbox:after{content:'';display:block;width:10px;height:10px;border-radius:50%;background:#FF4F9A;margin:22px auto 0}
   #gate p{margin:0 0 14px;color:#444}
   #gate label{display:block;font-weight:700;margin:12px 0 4px}
   #gate input{width:100%;box-sizing:border-box;font:inherit;min-height:46px;padding:0 12px;border:2px solid #141414;border-radius:8px;background:#fff}
   #gate button{font:700 16px Archivo,sans-serif;min-height:48px;width:100%;margin-top:16px;border:2px solid #141414;border-radius:8px;background:#FFE600;color:#141414;cursor:pointer}
   #gate button.plain{background:#fff;font-size:14px;min-height:40px}
   #gate .err{color:#b00020;font-weight:700;margin-top:10px}#gate .err:empty{display:none}
-  #qg-out{position:fixed;right:10px;bottom:10px;z-index:50;font:600 13px Archivo,sans-serif;background:#fff;border:2px solid #141414;border-radius:8px;padding:6px 10px;cursor:pointer}`;
+  `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const gate = document.createElement('div'); gate.id = 'gate'; gate.innerHTML = '<div class="gbox"></div>';
   const box = gate.firstChild;
@@ -130,10 +130,7 @@
     let adminErr = '';
     try { admin = (await db.collection('admins').doc(u.uid).get({ source: 'server' })).exists; if (!admin) adminErr = 'introuvable'; } catch (e) { adminErr = (e && (e.code || e.message)) || 'erreur'; }
     hide();
-    whenBody(() => {
-      const b = document.createElement('button'); b.id = 'qg-out'; b.type = 'button'; b.textContent = (admin ? 'Bureau. ' : '') + 'Se déconnecter';
-      b.onclick = () => auth.signOut().then(() => location.reload()); document.body.appendChild(b);
-    });
+    window.QG_LOGOUT = () => auth.signOut().then(() => location.reload());
     window.QG_ME = { uid: u.uid, email: u.email || '', admin, adminErr, verified: !!u.emailVerified };
     // Si le bureau ajoute ou retire cette personne pendant qu'elle est connectée, on recharge.
     try { db.collection('admins').doc(u.uid).onSnapshot(d => { if (d.exists !== admin) location.reload(); }, () => {}); } catch (e) {}
