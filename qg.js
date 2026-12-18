@@ -20,8 +20,8 @@
   try { db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
 
   const css = `
-  #gate{position:fixed;inset:0;z-index:1000;background:#fff;color:#141414;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 20px;font:16px/1.5 Archivo,system-ui,sans-serif}
-  #gate .gbox{max-width:420px;width:100%;margin:auto 0;border-top:4px solid #141414;padding-top:20px}
+  #gate{position:fixed;inset:0;z-index:1000;background:#fff;color:#141414;display:grid;place-items:center;overflow-y:auto;padding:32px 20px;box-sizing:border-box;font:16px/1.5 Archivo,system-ui,sans-serif}
+  #gate .gbox{max-width:400px;width:100%;text-align:center}#gate .gbox>*{margin-left:auto;margin-right:auto}#gate label{text-align:left}#gate .gbox:before{content:'';display:block;width:64px;border-top:4px solid #141414;margin:0 auto 20px}
   #gate h1{letter-spacing:0;font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px}
   #gate h1 span{background:#FFE600;padding:0 4px}
   #gate p{margin:0 0 14px;color:#444}
@@ -61,7 +61,7 @@
       <p style="margin:6px 0 0"><b>Première fois ?</b> Écris ton mail ESSEC et choisis un mot de passe (6 caractères minimum), puis :</p>
       <button type="button" class="plain" id="g-new" style="margin-top:8px">Créer mon compte</button>
       <button type="button" class="plain" id="g-reset">Mot de passe oublié</button>
-      <p style="margin-top:18px">Ton compte Google utilise déjà ton adresse @essec.edu ?</p>
+      <p style="margin-top:18px">Ton compte Google utilise déjà ton adresse&nbsp;@essec.edu&nbsp;?</p>
       <button type="button" class="plain" id="g-in" style="margin-top:0">Se connecter avec Google</button>`);
     const $g = id => box.querySelector('#' + id), say = t => { $g('g-err').textContent = t; $g('g-err').scrollIntoView({block:'nearest'}); };
     const creds = () => { const m = $g('g-mail').value.trim().toLowerCase(), pw = $g('g-pw').value;
