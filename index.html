@@ -326,10 +326,10 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 <meta name="theme-color" content="#F1EEE6">
 <script>
 // Appli installée sur Android (Samsung Internet notamment) : la page peut passer sous la barre d'état sans que le navigateur donne sa hauteur.
-(function(){function fix(){try{var st=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;var r=document.documentElement;if(!st){r.style.removeProperty('--sat');return}
+(function(){function fix(){try{var mm=function(q){return matchMedia('(display-mode: '+q+')').matches};var gap=Math.abs(screen.height-window.innerHeight);var st=mm('standalone')||mm('fullscreen')||mm('minimal-ui')||navigator.standalone===true||(/Android/.test(navigator.userAgent)&&window.innerWidth<window.innerHeight&&gap<28);var r=document.documentElement;if(!st){r.style.removeProperty('--sat');return}
 var p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden';document.documentElement.appendChild(p);var env=p.getBoundingClientRect().height;p.remove();
 if(env>0){r.style.removeProperty('--sat');return}
-var sh=Math.max(screen.height,screen.width)===window.innerHeight||Math.abs(screen.height-window.innerHeight)<20&&window.innerWidth<window.innerHeight;
+var sh=gap<28&&window.innerWidth<window.innerHeight;window.QG_TOP={gap:gap,st:st,env:env};
 if(sh||/SamsungBrowser/.test(navigator.userAgent))r.style.setProperty('--sat','32px')}catch(e){}}
 fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})();
 </script>
@@ -339,8 +339,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=1797637149"></script>
-<script src="qg.js?v=1797637149"></script>
+<script src="config.js?v=1797637272"></script>
+<script src="qg.js?v=1797637272"></script>
 </head>
 <body>
 
@@ -366,6 +366,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
       <div class="am-head"><b id="am-name">Mon compte</b><span id="am-mail"></span><span id="am-adm"></span></div>
       <a href="#profil" class="am-l">Mon profil</a>
       <button type="button" class="am-l" id="am-uid" hidden>Copier mon identifiant (UID)</button>
+      <small id="am-ver" style="display:block;padding:8px 14px 10px;color:var(--mute);font-size:12px"></small>
       <button type="button" class="am-l" id="am-name-btn">Changer mon prénom</button>
       <button type="button" class="am-l" id="am-home">Ajouter à l'écran d'accueil</button>
       <button type="button" class="am-l" id="am-out">Se déconnecter</button>
@@ -672,7 +673,8 @@ const safeImg=u=>/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|https:\/
 const setAv=(el,name,photo)=>{if(!el)return;const u=safeImg(photo);el.textContent=u?'':((name||'?').trim().charAt(0).toUpperCase()||'?');el.style.backgroundImage=u?`url("${u}")`:'';el.classList.toggle('ph',!!u)};
 const avHTML=(name,photo)=>{const u=safeImg(photo);return u?`<i class="av-i ph" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>`:`<i class="av-i" aria-hidden="true">${esc((name||'?').trim().charAt(0).toUpperCase()||'?')}</i>`};
 const myPhoto=()=>{let m=null;try{m=myMember()}catch(e){}if(m&&m._raw.photo)return m._raw.photo;if(m&&m._raw.photo==='')return '';return (window.QG_ME&&window.QG_ME.photo)||''};
-const meBtn=$('me-btn');const showMe=()=>{$('av-n').textContent=ME||'Mon compte';setAv($('av-i'),ME,myPhoto());$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
+const QG_VER='19 déc. 00:50';
+const meBtn=$('me-btn');const showMe=()=>{{const t=window.QG_TOP;$('am-ver').textContent='Version du '+QG_VER+(t?' · appli '+(t.st?'oui':'non')+', marge '+(getComputedStyle(document.documentElement).getPropertyValue('--sat').trim()||'0')+', écart '+t.gap:'')}$('av-n').textContent=ME||'Mon compte';setAv($('av-i'),ME,myPhoto());$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
 
 const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[],buts:[]};
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
