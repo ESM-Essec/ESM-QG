@@ -261,6 +261,7 @@ input,select,textarea{border-radius:4px}
 .cards,.shoots,.poles,.links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .ppl{gap:0 24px}
 @media(max-width:600px){.cards,.shoots,.poles,.links{grid-template-columns:minmax(0,1fr)}}
+.pf{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;margin:16px 0 0;border-top:2px solid var(--ink);max-width:720px}.pf dt,.pf dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.pf dt{font-weight:700;padding-right:24px}
 .forme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:10px}
 .forme>div{border-top:2px solid var(--ink);padding-top:10px}
 .forme ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
@@ -305,8 +306,8 @@ input,select,textarea{border-radius:4px}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261218215500"></script>
-<script src="qg.js?v=20261218215500"></script>
+<script src="config.js?v=20261218220218"></script>
+<script src="qg.js?v=20261218220218"></script>
 </head>
 <body>
 
@@ -314,6 +315,7 @@ input,select,textarea{border-radius:4px}
   <a class="logo" href="#accueil" aria-label="ESM, accueil">ES<span>M</span></a>
   <nav class="scroll" aria-label="Onglets" id="nav">
     <a href="#accueil">Accueil<small>Tout le monde</small></a>
+    <a href="#profil">Mon profil<small>Toi</small></a>
     <a href="#bienvenue">Bienvenue<small>Nouveaux</small></a>
     <a href="#calendrier">Calendrier<small>Tous, Events</small></a>
     <a href="#videos">Vidéos<small>Actu, Concepts, Montage, Réseaux</small></a>
@@ -503,6 +505,17 @@ input,select,textarea{border-radius:4px}
   <div id="sug"><label>Ta suggestion<textarea id="sg-t" rows="3" maxlength="1500"></textarea></label><button type="button" class="btn y" id="sg-send">Envoyer au bureau</button><span class="copied" id="sg-ok" aria-live="polite"></span><div id="sg-list"></div></div></div>
 </div></section>
 
+<section data-view="profil" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Mon profil</h2><p class="lede">Tes infos, ton pôle, ce qu'on attend de toi et ce qui t'attend cette semaine.</p></div><button type="button" class="btn y" id="pf-edit">Modifier mon profil</button></div>
+  <dl class="pf" id="pf-card"></dl>
+  <h2 class="sub">Mon pôle</h2>
+  <div id="pf-pole" class="roles"></div>
+  <h2 class="sub">Pour moi</h2>
+  <div id="pf-me" class="forme"></div>
+  <h2 class="sub">Mon compte</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="pf-home">Ajouter le QG à mon écran d'accueil</button><button type="button" class="btn" id="pf-out">Se déconnecter</button></div>
+</div></section>
+
 <section data-view="equipe" class="band" hidden><div class="wrap">
   <h2>Qui fait quoi</h2>
   <p class="lede">Chaque pôle, son head, ce qu'il doit faire et les onglets du site à ouvrir le plus souvent. Clique sur un pôle pour le détail.</p>
@@ -607,7 +620,7 @@ const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],l
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
 
 // onglets
-const VIEWS=['accueil','bienvenue','calendrier','videos','tournages','materiel','idees','journal','annonces','equipe','bureau','kit'];
+const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','materiel','idees','journal','annonces','equipe','bureau','kit'];
 function route(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
@@ -877,15 +890,17 @@ const POLES=[
 ];
 const POLE_ALIAS={'Lundi Patio':'Actualités','Interviews':'Vidéos concepts','Réseaux sociaux':'Réseaux'};
 const poleOf=p=>POLE_ALIAS[p]||p;
+const poleId=P=>'pole-'+P.nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]+/g,'-');
+function poleHTML(P,open,pre){const n=S.membres.filter(m=>poleOf(m.pole)===P.nom||(m._raw&&m._raw.pole2&&poleOf(m._raw.pole2)===P.nom));return `<details class="pdet" id="${pre||''}${esc(poleId(P))}"${open?' open':''}><summary><span class="pn">${esc(P.nom)}</span><span class="ph">Head : ${esc(P.head)}</span></summary>
+    <p class="pr">${esc(P.resume)}</p><h4>Ce que fait le pôle</h4><ul class="pm">${P.missions.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>
+    <h4>Tes onglets sur le QG</h4><ul class="pm">${P.rubriques.map(([h,l,w])=>`<li><a href="#${h}">${esc(l)}</a> : ${esc(w)}</li>`).join('')}</ul>
+    <p class="who">Dans ce pôle sur le site : ${n.length?esc(n.map(m=>m.prenom).join(', ')):'personne pour l\'instant'}</p></details>`}
 function renderTeam(){
   const pi=p=>{const i=POLES.findIndex(x=>x.nom===poleOf(p));return i<0?99:i};
   const l=[...S.membres].sort((a,b)=>pi(a.pole)-pi(b.pole)||a.prenom.localeCompare(b.prenom));
   $('ppl').innerHTML=l.length?l.map(m=>`<button type="button" class="pp" data-mb="${esc(m.id)}"><span><b>${esc(m.prenom)}</b><span>${esc(poleOf(m.pole))}${m.role?', '+esc(m.role):''}</span></span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Personne pour l\'instant, ajoute-toi avec le bouton ci-dessus.</div>';
   const opn=new Set([...document.querySelectorAll('#pl details[open]')].map(d=>d.id));
-  $('pl').innerHTML=POLES.map(P=>{const n=S.membres.filter(m=>poleOf(m.pole)===P.nom);return `<details class="pdet" id="pole-${esc(P.nom.toLowerCase().replace(/[^a-z]+/g,'-'))}"${opn.has('pole-'+P.nom.toLowerCase().replace(/[^a-z]+/g,'-'))?' open':''}><summary><span class="pn">${esc(P.nom)}</span><span class="ph">Head : ${esc(P.head)}</span></summary>
-    <p class="pr">${esc(P.resume)}</p><h4>Ce que fait le pôle</h4><ul class="pm">${P.missions.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>
-    <h4>Tes onglets sur le QG</h4><ul class="pm">${P.rubriques.map(([h,l,w])=>`<li><a href="#${h}">${esc(l)}</a> : ${esc(w)}</li>`).join('')}</ul>
-    <p class="who">Dans ce pôle sur le site : ${n.length?esc(n.map(m=>m.prenom).join(', ')):'personne pour l\'instant'}</p></details>`}).join('');
+  $('pl').innerHTML=POLES.map(P=>poleHTML(P,opn.has(poleId(P)))).join('');
 }
 const mbF=m=>form({title:m?m.prenom:'Rejoindre le trombi',val:m?{...m,pole:poleOf(m.pole)}:{prenom:ME,pole:'Actualités'},fields:[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom])},{k:'role',l:'Rôle',max:60,ph:'Ex. : cadreur, respo Lundi Patio'}],onSave:o=>save('membres',m&&m.id,o),onDelete:m?()=>del('membres',m.id):null});
 $('eq-add').addEventListener('click',()=>mbF(null));
@@ -1046,7 +1061,8 @@ $('c-copy').addEventListener('click',e=>{
 
 // ===== pour toi =====
 const mine=t=>{if(!ME)return false;const a=String(t||'').toLowerCase(),b=ME.toLowerCase().split(/\s+/)[0];return !!b&&a.split(/[^a-zà-öø-ÿ]+/i).includes(b)};
-function renderMe(){
+function renderMe(){renderMe0();if($('pf-me'))$('pf-me').innerHTML=$('h-me').innerHTML;renderProfil()}
+function renderMe0(){
   const box=$('h-me');$('h-me-name').textContent=ME?'Changer de prénom':'Indiquer mon prénom';
   if(!ME){box.innerHTML='<p class="mute" style="grid-column:1/-1">Indique ton prénom pour voir ici tes tournages, tes vidéos, ton matériel et les annonces que tu n\'as pas lues.</p>';return}
   const sh=S.insc.filter(i=>i.nom===ME&&i.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
@@ -1286,7 +1302,35 @@ function renderWho(){const m=window.QG_ME;if(!m){$('who-adm').hidden=true;return
   $('who-adm').innerHTML=m.admin?`<b>Bureau</b> Tu es reconnu comme membre du bureau (${esc(m.email)}).`
   :`<b>Pas dans le bureau</b> Ton compte (${esc(m.email)}) n'est pas dans la collection <code>admins</code> de Firebase. Ton identifiant (UID) : <code>${esc(m.uid)}</code> <button type="button" class="btn sm" id="uid-cp">Copier</button>`;
   const c=$('uid-cp');if(c)c.addEventListener('click',e=>copyText(m.uid,e.currentTarget));}
-const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:renderTeam,kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+
+// ===== mon profil =====
+const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
+const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
+function renderProfil(){
+  if(!$('pf-card'))return;
+  const m=myMember(),me=window.QG_ME||{};
+  const poles=m?[poleOf(m.pole),m._raw.pole2?poleOf(m._raw.pole2):''].filter(Boolean):[];
+  const row=(k,v)=>`<dt>${esc(k)}</dt><dd>${v}</dd>`;
+  $('pf-card').innerHTML=m?row('Prénom',esc(m.prenom))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Accès bureau sur le site',me.admin?'Oui':'Non')
+    :row('Mail',esc(me.email||''))+row('Profil','<span class="mute">Pas encore rempli. Clique sur « Modifier mon profil » pour choisir ton pôle et ton rôle.</span>');
+  const opn=new Set([...document.querySelectorAll('#pf-pole details[open]')].map(d=>d.id));
+  const ps=POLES.filter(P=>poles.includes(P.nom));
+  $('pf-pole').innerHTML=ps.length?ps.map(P=>poleHTML(P,opn.size?opn.has('pf-'+poleId(P)):true,'pf-')).join(''):'<p class="mute" style="padding:12px 0">Choisis ton pôle dans ton profil pour voir ici ses missions et les onglets à ouvrir le plus souvent.</p>';
+}
+function pfF(){
+  const m=myMember();const free=S.membres.filter(x=>!x._raw.uid);
+  const f=[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom]),half:1},{k:'pole2',l:'Deuxième pôle',t:'select',o:[['','Aucun']].concat(POLES.map(p=>[p.nom,p.nom])),half:1},{k:'statut',l:'Statut',t:'select',o:STATUTS,half:1},{k:'role',l:'Rôle précis',max:80,ph:'Ex. : head montage, cadreur, rédactrice',half:1}];
+  if(!m&&free.length)f.unshift({k:'claim',l:'Tu es déjà dans la liste de l\'équipe ?',t:'select',o:[['','Non, je crée mon profil']].concat(free.map(x=>[x.id,x.prenom+' ('+poleOf(x.pole)+')']))});
+  const val=m?{prenom:m.prenom,pole:poleOf(m.pole),pole2:m._raw.pole2?poleOf(m._raw.pole2):'',statut:m._raw.statut||'membre',role:m.role}:{prenom:ME,pole:'Actualités',pole2:'',statut:'membre',claim:''};
+  form({title:'Mon profil',val,fields:f,onSave:async o=>{
+    const base=m?m:(o.claim?S.membres.find(x=>x.id===o.claim):null);const id=base?base.id:UID;
+    const d={...(base?base._raw:{}),prenom:o.prenom,pole:o.pole,pole2:o.pole2||'',statut:o.statut,role:o.role||(base&&base._raw.role)||'',uid:UID};
+    await save('membres',id,d);ME=o.prenom;ls.set('esm-nom',ME);showMe();renderMe()}});
+}
+$('pf-edit').addEventListener('click',()=>{if(!UID){alertBox("Connecte-toi pour remplir ton profil.");return}pfF()});
+$('pf-home').addEventListener('click',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),50)});
+$('pf-out').addEventListener('click',()=>{const b=document.getElementById('qg-out');if(b)b.click()});
+const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
 function renderAll(){renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
