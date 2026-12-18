@@ -20,19 +20,19 @@
   try { db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
 
   const css = `
-  #gate{position:fixed;inset:0;z-index:1000;background:#fff;color:#141414;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.5 Archivo,system-ui,sans-serif}
-  #gate .box{max-width:420px;width:100%;border-top:4px solid #141414;padding-top:20px}
-  #gate h1{font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px}
+  #gate{position:fixed;inset:0;z-index:1000;background:#fff;color:#141414;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 20px;font:16px/1.5 Archivo,system-ui,sans-serif}
+  #gate .gbox{max-width:420px;width:100%;margin:auto 0;border-top:4px solid #141414;padding-top:20px}
+  #gate h1{letter-spacing:0;font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px}
   #gate h1 span{background:#FFE600;padding:0 4px}
   #gate p{margin:0 0 14px;color:#444}
   #gate label{display:block;font-weight:700;margin:12px 0 4px}
   #gate input{width:100%;box-sizing:border-box;font:inherit;min-height:46px;padding:0 12px;border:2px solid #141414;border-radius:8px;background:#fff}
   #gate button{font:700 16px Archivo,sans-serif;min-height:48px;width:100%;margin-top:16px;border:2px solid #141414;border-radius:8px;background:#FFE600;color:#141414;cursor:pointer}
   #gate button.plain{background:#fff;font-size:14px;min-height:40px}
-  #gate .err{color:#b00020;font-weight:700;min-height:1.5em;margin-top:10px}
+  #gate .err{color:#b00020;font-weight:700;margin-top:10px}#gate .err:empty{display:none}
   #qg-out{position:fixed;right:10px;bottom:10px;z-index:50;font:600 13px Archivo,sans-serif;background:#fff;border:2px solid #141414;border-radius:8px;padding:6px 10px;cursor:pointer}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const gate = document.createElement('div'); gate.id = 'gate'; gate.innerHTML = '<div class="box"></div>';
+  const gate = document.createElement('div'); gate.id = 'gate'; gate.innerHTML = '<div class="gbox"></div>';
   const box = gate.firstChild;
   const show = html => { box.innerHTML = html; if (!gate.isConnected) document.body.appendChild(gate); };
   const hide = () => gate.remove();
@@ -45,8 +45,8 @@
     'auth/invalid-email': "Cette adresse n'est pas valide.",
     'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse : clique sur « Me connecter ».',
     'auth/weak-password': 'Mot de passe trop court : 6 caractères minimum.',
-    'auth/invalid-credential': 'Adresse ou mot de passe incorrect.',
-    'auth/wrong-password': 'Adresse ou mot de passe incorrect.',
+    'auth/invalid-credential': 'Adresse ou mot de passe incorrect. Première fois ? Clique plutôt sur « Créer mon compte ».',
+    'auth/wrong-password': 'Mot de passe incorrect. Tu peux cliquer sur « Mot de passe oublié ».',
     'auth/user-not-found': "Aucun compte avec cette adresse : clique sur « Créer mon compte ».",
     'auth/too-many-requests': 'Trop d\'essais. Attends quelques minutes.',
     'auth/operation-not-allowed': "La connexion par mail n'est pas encore activée dans Firebase."
@@ -57,12 +57,13 @@
       <label for="g-mail">Ton mail ESSEC</label><input id="g-mail" type="email" autocomplete="username" placeholder="prenom.nom@essec.edu">
       <label for="g-pw">Mot de passe</label><input id="g-pw" type="password" autocomplete="current-password" minlength="6">
       <button type="button" id="g-login">Me connecter</button>
-      <button type="button" class="plain" id="g-new">Créer mon compte</button>
+      <div class="err" id="g-err">${msg ? esc(msg) : ''}</div>
+      <p style="margin:6px 0 0"><b>Première fois ?</b> Écris ton mail ESSEC et choisis un mot de passe (6 caractères minimum), puis :</p>
+      <button type="button" class="plain" id="g-new" style="margin-top:8px">Créer mon compte</button>
       <button type="button" class="plain" id="g-reset">Mot de passe oublié</button>
       <p style="margin-top:18px">Ton compte Google utilise déjà ton adresse @essec.edu ?</p>
-      <button type="button" class="plain" id="g-in">Se connecter avec Google</button>
-      <div class="err">${msg ? esc(msg) : ''}</div>`);
-    const $g = id => box.querySelector('#' + id), say = t => { $g('g-in').parentNode.querySelector('.err').textContent = t; };
+      <button type="button" class="plain" id="g-in" style="margin-top:0">Se connecter avec Google</button>`);
+    const $g = id => box.querySelector('#' + id), say = t => { $g('g-err').textContent = t; $g('g-err').scrollIntoView({block:'nearest'}); };
     const creds = () => { const m = $g('g-mail').value.trim().toLowerCase(), pw = $g('g-pw').value;
       if (!ESSEC.test(m)) { say('Utilise ton adresse qui finit par @essec.edu.'); return null; }
       if (pw.length < 6) { say('Mot de passe : 6 caractères minimum.'); return null; } return [m, pw]; };
