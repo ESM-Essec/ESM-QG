@@ -130,9 +130,12 @@
     try { admin = (await db.collection('admins').doc(u.uid).get()).exists; } catch (e) {}
     hide();
     whenBody(() => {
-      const b = document.createElement('button'); b.id = 'qg-out'; b.type = 'button'; b.textContent = 'Se déconnecter';
+      const b = document.createElement('button'); b.id = 'qg-out'; b.type = 'button'; b.textContent = (admin ? 'Bureau. ' : '') + 'Se déconnecter';
       b.onclick = () => auth.signOut().then(() => location.reload()); document.body.appendChild(b);
     });
+    window.QG_ME = { uid: u.uid, email: u.email || '', admin };
+    // Si le bureau ajoute ou retire cette personne pendant qu'elle est connectée, on recharge.
+    try { db.collection('admins').doc(u.uid).onSnapshot(d => { if (d.exists !== admin) location.reload(); }, () => {}); } catch (e) {}
     resolveReady({ db, user: { can: async () => true, canEdit: async () => admin, id: async () => u.uid } });
   }
 
