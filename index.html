@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG des membres ESM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F1EEE6;--ink:#141414;--soft:#e7e2d6;--mute:#5b574f;--line:#141414;--y:#FFE600;--card:#fffdf7;--rose:#FF4F9A;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0}
+h1,h2{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.hl{background:linear-gradient(transparent 12%,var(--y) 12%,var(--y) 88%,transparent 88%);color:#141414;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.mute{color:var(--mute)}
+.lede{font-size:17px;max-width:64ch;margin-top:10px}
+.hyp{font-size:13px;color:var(--mute);margin-top:12px}
+.hyp b{background:var(--y);color:#141414;padding:0 5px;border-radius:3px;font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:800;border:1.5px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap;line-height:1.6}
+.tag.y{background:var(--y);color:#141414;border-color:var(--y)}
+.tag.ok{background:#141414;color:var(--y);border-color:#141414}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+.status{font-size:13px;color:var(--mute);margin-top:14px}
+.empty{border:2px dashed var(--mute);border-radius:10px;padding:18px;color:var(--mute);text-align:center;font-size:15px}
+
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{font:400 26px/1 'Archivo Black',Archivo,sans-serif;letter-spacing:-.02em;flex:none;text-decoration:none}
+.logo span{background:linear-gradient(transparent 52%,var(--y) 52%,var(--y) 88%,transparent 88%);padding:0 1px}
+nav.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:6px}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{background:var(--y);color:#141414}
+.me{flex:none;font:700 14px Archivo,sans-serif;background:none;border:2px solid var(--ink);border-radius:99px;min-height:40px;padding:0 12px;cursor:pointer;color:var(--ink);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main>section[hidden]{display:none}
+
+.btn{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--bg)}
+.steps-n{margin:8px 0 0 20px;padding:0}.steps-n li{margin:4px 0}
+.btn.y{background:var(--y)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn.ic{width:44px;padding:0;font-size:22px;line-height:1}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.del{border-color:var(--red);color:var(--red);background:transparent}
+.btn.del.sure{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn[hidden]{display:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Archivo,sans-serif;padding:10px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:#141414;min-height:44px}
+input[type=checkbox]{display:inline-block;width:22px;height:22px;min-height:0;margin:0 8px 0 0;vertical-align:-5px;accent-color:#141414}
+input[type=file]{border-style:dashed}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.count{display:flex;align-items:baseline;gap:14px;margin-top:24px;flex-wrap:wrap}
+.count .n{font-size:clamp(72px,12vw,132px);font-weight:900;line-height:.85;letter-spacing:-.04em}
+.count .l{font-weight:800;font-size:18px;max-width:14ch;line-height:1.2}
+.todo{list-style:none;padding:0;margin:14px 0 0;border-top:2px solid var(--line)}
+.todo li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--soft)}
+.box{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:4px;margin-top:2px}
+.who{font-size:14px;color:var(--mute);margin-top:2px}
+.home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.up{list-style:none;margin:12px 0 0;padding:0}
+.up li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #d6d0c2}
+.up time{font-weight:800;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:4px solid var(--ink)}
+.step{padding:16px 16px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.step.now::before{background:var(--y)}
+.step .when{font-weight:800;font-size:14px;margin:10px 0 4px}
+.step h3{margin-bottom:8px}
+.step ul{margin:0;padding-left:18px;font-size:15px}
+.step li{margin-bottom:4px}
+.goal{margin-top:24px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;background:var(--y);color:#141414;border-radius:12px;padding:16px 20px}
+.goal b{font-size:clamp(19px,2.4vw,24px);font-weight:900}
+
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.cal-bar strong{font-size:20px;font-weight:900;flex:1;text-align:center;min-width:12ch}
+.grp{display:flex;gap:6px}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;margin:6px 0 14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;box-sizing:border-box}
+.t-poste::before,.ev.poste{background:var(--y);border:1.5px solid var(--y)}
+.t-live::before,.ev.live{background:var(--rose);border:1.5px solid var(--rose)}
+.t-tournage::before,.ev.tournage{background:#fff;border:1.5px solid var(--ink)}
+.t-montage::before,.ev.montage{background:transparent;border:1.5px dashed var(--ink)}
+.t-reunion::before,.ev.reunion{background:#dcd6c8;border:1.5px solid #dcd6c8}
+.t-deadline::before,.ev.deadline{background:#fff;border:3px solid var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dh{font:900 14px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:baseline;gap:4px;background:none;border:0;padding:4px 2px;color:var(--ink);cursor:pointer;text-align:left;min-height:32px}
+.dh span{color:var(--mute);font-weight:600}
+.wday{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:280px}
+.wday.today{box-shadow:0 0 0 3px var(--y)}
+.wday.past{opacity:.6}
+.ev{display:block;width:100%;text-align:left;font:13.5px/1.3 Archivo,sans-serif;color:#141414;border-radius:7px;padding:6px 8px;cursor:pointer}
+.ev b{display:block;font-size:12px;font-weight:900}
+.ev i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
+.plus{margin-top:auto;background:none;border:1.5px dashed var(--mute);color:var(--mute);border-radius:7px;min-height:36px;font:600 13px Archivo,sans-serif;cursor:pointer}
+.plus:hover{border-color:var(--ink);color:var(--ink)}
+.mh{font-weight:800;font-size:13px;color:var(--mute);text-align:center}
+.cell{background:var(--card);border:1.5px solid #cfc9bb;border-radius:8px;min-height:104px;padding:5px;display:flex;flex-direction:column;gap:3px;cursor:pointer;color:var(--ink)}
+.cell.out{background:transparent;opacity:.55}
+.cell.today{border:2.5px solid var(--ink);box-shadow:0 0 0 3px var(--y)}
+.cell .num{font-weight:800;font-size:14px}
+.cell .ev{padding:2px 5px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{font-size:12px;font-weight:700;color:var(--mute)}
+
+.kan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.col{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.col h3 em{font-style:normal;font-size:30px;line-height:1;font-weight:900}
+.col.review{box-shadow:0 0 0 3px var(--y)}
+.vid{background:var(--bg);border-radius:8px;padding:9px 10px;cursor:pointer;border:1.5px solid transparent;text-align:left;font:inherit;color:inherit;width:100%}
+.vid:hover{border-color:var(--ink)}
+.vid b{display:block;font-size:15px;line-height:1.25}
+.vid span{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.vid .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+
+.shoots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shoot{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px}
+.shoot h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.role{padding:8px 0;border-top:1px solid var(--soft)}
+.role .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.role .rh span{color:var(--mute);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:99px;padding:2px 4px 2px 10px;font-size:14px;margin:6px 4px 0 0;font-weight:600}
+.pill button{background:none;border:0;font-size:18px;line-height:1;cursor:pointer;color:var(--mute);width:28px;height:28px;border-radius:50%}
+.pill button:hover{background:#d6d0c2;color:var(--ink)}
+.pill.mine{background:var(--y)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card p{font-size:15px}
+.card .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.card.out{background:var(--soft)}
+.idea{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.vote{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);cursor:pointer;font:900 22px Archivo,sans-serif;color:var(--ink);min-height:64px}
+.vote small{font-size:11px;font-weight:700}
+.vote[aria-pressed=true]{background:var(--y)}
+.ann{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:16px;margin-bottom:12px}
+.ann.pin{box-shadow:6px 6px 0 var(--y)}
+.ann time{font-weight:800;font-size:13px;color:var(--mute)}
+.ann h3{margin:4px 0 6px}
+.ann .txt{white-space:pre-wrap;font-size:15.5px}
+.ann .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
+.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pp{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--y);display:flex;align-items:center;justify-content:center;font:400 18px 'Archivo Black',sans-serif}
+.pp b{display:block;font-size:15px;line-height:1.2}
+.pp span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.poles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pole{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px}
+.pole h3{margin-bottom:4px}
+.pole p{font-size:15px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.lk{display:block;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px;background:var(--card)}
+a.lk:hover{background:var(--y)}
+.lk b{display:block}
+.lk span{font-size:14px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.rules div{border-radius:12px;padding:16px;background:var(--card);border:2px solid var(--ink)}
+.rules ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+
+dialog{border:2px solid var(--ink);border-radius:14px;padding:18px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:8px 8px 0 var(--y)}
+dialog::backdrop{background:rgba(20,20,20,.45)}
+.d-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.d-head h3{font:400 21px/1.1 'Archivo Black',Archivo,sans-serif;text-transform:uppercase}
+#d-body .ev{margin-bottom:6px;font-size:15px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.d-act{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.d-act .sp{flex:1}
+.err{color:var(--red);font-size:14px;margin:0 0 6px}
+
+footer{font-size:14px;border-top:2px solid var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--soft);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700;background:var(--bg)}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--bg)}
+.sub{margin-top:44px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.fig{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px}
+.fig .v{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.fig .k{font-size:14px;font-weight:700;color:var(--mute)}
+.fig .d{font-size:13px;font-weight:700;margin-top:4px}
+.fig.y{background:var(--y)}
+.bars{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px}
+.bar i{display:block;height:16px;background:var(--ink);border-radius:3px}
+.bar:last-child i{background:var(--y);outline:1.5px solid var(--ink)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.welcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.welcome .card ul{margin:0;padding-left:18px;font-size:15px}
+.welcome .card li{margin-bottom:5px}
+.first{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.first li{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;counter-increment:s;font-size:15px}
+.first li::before{content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;background:var(--y);border:2px solid var(--ink);align-items:center;justify-content:center;font-weight:900;margin-bottom:8px}
+.first a{font-weight:700}
+.steps-list{margin:6px 0 0;padding-left:22px;font-size:15px}
+.steps-list li{margin-bottom:6px}
+.t-couvrir::before,.ev.couvrir{background:#fff;border:2px dotted var(--ink)}
+.qq{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.qq .vote{min-height:56px;font-size:19px}
+.qq.chosen{box-shadow:5px 5px 0 var(--y)}
+
+@media(max-width:1080px){.kan{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.col{scroll-snap-align:start}.ppl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.hero .wrap,.home2{grid-template-columns:minmax(0,1fr)}.cal.week{grid-template-columns:repeat(7,minmax(160px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cal.week>div{scroll-snap-align:start}.steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:22px}.step{border-top:4px solid var(--ink)}.shoots,.cards,.poles,.links{grid-template-columns:repeat(2,minmax(0,1fr))}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.shoots,.cards,.poles,.links,.rules,.ppl{grid-template-columns:minmax(0,1fr)}.cal.week{grid-template-columns:repeat(7,minmax(72%,1fr))}.kan{grid-template-columns:repeat(5,minmax(78%,1fr))}.cell{min-height:64px;padding:3px}.cell .ev{font-size:0;height:7px;padding:0;border-width:1px}.cal.month{gap:3px}.cal-bar strong{order:-1;flex-basis:100%;text-align:left}.up li{grid-template-columns:minmax(0,1fr);gap:0}.me{max-width:96px}.row2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.btn,nav a,.vid{transition:background .15s,border-color .15s}}
+@media(max-width:980px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.first{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs,.first{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}}
+
+/* sobriété : fond blanc, filets plutôt que cartes, pas de pastilles */
+:root{--bg:#ffffff;--soft:#f2f2f2;--card:#ffffff;--mute:#555555}
+.alt{background:var(--soft)}
+.tag,.tag.ok{border:0;border-radius:0;padding:0;background:none;color:var(--ink);font-size:13px;font-weight:800;line-height:inherit}
+.tag.y{background:var(--y);color:#141414;padding:0 4px}
+.card,.ann,.idea,.pole,.lk,.rules div,.fig,.shoot,.welcome .card,.first li,.bars,.pp,.qq{border:0;border-top:2px solid var(--ink);border-radius:0;background:transparent;box-shadow:none;padding:14px 0 0}
+.card.out{background:transparent}
+.ann,.idea,.qq{padding-bottom:14px;margin-bottom:0}
+.ann.pin{border-top-width:5px}
+.fig.y{background:transparent}
+.col{border-radius:0;border:0;border-top:2px solid var(--ink);padding:10px 0 0;box-shadow:none}
+.col.review h3{background:var(--y);padding:2px 4px}
+.vid{border-radius:0;background:var(--soft)}
+.wday{border-radius:0;border:1px solid var(--ink)}
+.wday.today{box-shadow:none}.wday.today .dh{background:var(--y)}
+.cell{border-radius:0}.cell.today{box-shadow:none;border:2px solid var(--ink)}.cell.today .num{background:var(--y);padding:0 3px}
+.ev{border-radius:2px}
+.btn{border-radius:4px}
+.vote{border-radius:0}
+.pill{background:none;padding:0;margin:6px 12px 0 0;border-radius:0;font-weight:700}
+.pill.mine{background:var(--y);padding:0 0 0 4px}
+.pill button{border-radius:0}
+.av{display:none}
+.step::before,.first li::before{display:none}
+.step{padding-top:14px}.steps{border-top:2px solid var(--ink)}
+.first{list-style:none}
+.tbl{border:0;border-top:2px solid var(--ink);border-radius:0}
+.tbl th{background:transparent}
+.bar i{border-radius:0}
+dialog{border-radius:0;box-shadow:none}
+.goal{border-radius:0}
+.empty{border-radius:0}
+input,select,textarea{border-radius:4px}
+.cards,.shoots,.poles,.links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ppl{gap:0 24px}
+@media(max-width:600px){.cards,.shoots,.poles,.links{grid-template-columns:minmax(0,1fr)}}
+.forme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:10px}
+.forme>div{border-top:2px solid var(--ink);padding-top:10px}
+.forme ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.forme li{padding:4px 0}
+.res{list-style:none;margin:10px 0 0;padding:0;max-height:55dvh;overflow:auto}
+.res li{border-top:1px solid #ddd}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 4px;font:15px Archivo,sans-serif;color:var(--ink);cursor:pointer}
+.res button:hover{background:var(--soft)}
+.res small{display:block;color:var(--mute);font-size:13px}
+.copied{font-size:14px;font-weight:700;margin-left:6px}
+@media(max-width:980px){.forme{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.forme{grid-template-columns:minmax(0,1fr)}}
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:520px}
+.tile{aspect-ratio:4/5;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;overflow:hidden;border:1px solid var(--ink)}
+.tile b{font:400 clamp(13px,2.4vw,18px)/1.05 'Archivo Black',sans-serif;text-transform:uppercase}
+.tile.dark{background:#141414;color:#fff}.tile.empty{border-style:dashed;color:var(--mute);justify-content:center;text-align:center}
+.tile.live{background:#fff}.tile.live .k{background:var(--rose);color:#141414;align-self:flex-start;padding:0 4px;font-weight:800}
+.capgen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.chk{list-style:none;padding:0;margin:0 0 10px;columns:2;column-gap:40px}
+.chk li{padding:6px 0;break-inside:avoid}
+.chk label{font-weight:600;font-size:15px;margin:0;cursor:pointer}
+.poll{border-top:2px solid var(--ink);padding:14px 0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}
+.opt .ob{position:relative;border:1.5px solid var(--ink);border-radius:4px;background:#fff;text-align:left;font:15px Archivo,sans-serif;padding:9px 10px;cursor:pointer;color:var(--ink);overflow:hidden;min-height:44px}
+.opt .ob i{position:absolute;inset:0 auto 0 0;background:var(--soft);z-index:0}
+.opt .ob span{position:relative}
+.opt .ob[aria-pressed=true]{border-width:3px}
+.opt .ob[aria-pressed=true] i{background:var(--y)}
+.opt small{font-size:13px;color:var(--mute);min-width:5em;text-align:right}
+.faq details{border-top:2px solid var(--ink);padding:12px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq p{margin-top:8px;font-size:15.5px;white-space:pre-wrap}
+@media(max-width:700px){.capgen{grid-template-columns:minmax(0,1fr)}.chk{columns:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="apple-mobile-web-app-title" content="QG ESM">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="qg.js"></script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil" aria-label="ESM, accueil">ES<span>M</span></a>
+  <nav class="scroll" aria-label="Onglets" id="nav">
+    <a href="#accueil">Accueil</a>
+    <a href="#bienvenue">Bienvenue</a>
+    <a href="#calendrier">Calendrier</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#tournages">Tournages</a>
+    <a href="#materiel">Matériel</a>
+    <a href="#idees">Idées</a>
+    <a href="#journal">Journal</a>
+    <a href="#annonces">Annonces</a>
+    <a href="#equipe">Équipe</a>
+    <a href="#bureau">Bureau</a>
+    <a href="#kit">Kit et liens</a>
+  </nav>
+  <button type="button" class="me" id="find-btn" aria-label="Rechercher dans le site">Rechercher</button>
+  <button type="button" class="me" id="me-btn" title="Ton prénom, utilisé pour tes inscriptions et tes votes">Ton prénom ?</button>
+</div></header>
+
+<main>
+<section data-view="accueil">
+  <div class="band" id="inst" hidden style="padding:14px 0;border-bottom:2px solid var(--ink)"><div class="wrap">
+    <div class="head" style="margin:0;flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Mets le QG sur ton écran d'accueil</h3><p class="mute" style="margin:4px 0 0">Il s'ouvre ensuite comme une appli, en un geste.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn y" id="inst-go">Ajouter à l'écran d'accueil</button><button type="button" class="btn sm" id="inst-no">C'est fait</button></div></div>
+    <div id="inst-how" hidden style="margin-top:12px"></div>
+  </div></div>
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Nouvelle ère ESM : retour le <span class="hl">4 janvier</span></h1>
+      <p class="lede">Tout ce qu'il faut pour faire tourner l'asso : le calendrier, le suivi des vidéos, les tournages, le matériel, les idées et les annonces. Chaque membre peut ajouter et modifier.</p>
+      <div class="count"><span class="n" id="jj">J-20</span><span class="l" id="jl">avant le lancement sur Insta</span></div>
+    </div>
+    <div>
+      <h3>À faire cette semaine <span class="mute" style="font-weight:600">(14 au 20 déc.)</span></h3>
+      <ul class="todo">
+        <li><span class="box"></span><div><b>Lister le noyau dur</b> (5 à 10 personnes) et répartir les rôles.<div class="who">Bureau, piloté par Ya</div></div></li>
+        <li><span class="box"></span><div><b>Valider qui reste et qui part.</b> Message aux partants avant le 28 déc.<div class="who">Bureau</div></div></li>
+        <li><span class="box"></span><div><b>Nommer le référent montage</b>, qui formera le pôle.<div class="who">Bureau</div></div></li>
+        <li><span class="box"></span><div><b>Faire le retour DA à Charles.</b><div class="who">Ya</div></div></li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="head" style="margin:0"><h3>Pour toi</h3><button type="button" class="btn sm" id="h-me-name">Changer de prénom</button></div>
+    <div id="h-me" class="forme"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap home2">
+    <div>
+      <div class="head" style="margin:0"><h3>Prochainement</h3><a class="btn sm" href="#calendrier">Tout le calendrier</a></div>
+      <ul class="up" id="h-up"><li><span class="mute">Chargement des données en cours…</span></li></ul>
+    </div>
+    <div>
+      <div class="head" style="margin:0"><h3>Dernière annonce</h3><a class="btn sm" href="#annonces">Toutes les annonces</a></div>
+      <div id="h-ann" style="margin-top:12px"><p class="mute">Chargement des données en cours…</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Les objectifs</h2>
+    <p class="lede">Un seul rythme tant qu'il ne tient pas : chaque semaine, un Lundi Patio et une vidéo « Découvre ton asso ».</p>
+    <div class="steps" id="steps"></div>
+    <div class="goal"><b>Objectif de juin : la nouvelle DA est créée et installée.</b><span>Logo unique, modèles Canva, kit montage et charte d'une page, prêts pour la passation.</span></div>
+  <div class="sub"><div class="head"><div><h2>Mur des réussites</h2><p class="lede">Une vidéo qui a bien marché, un message d'une asso, un tournage sauvé de justesse : on note ce qui fait plaisir.</p></div><button type="button" class="btn y" id="win-add">+ Ajouter une réussite</button></div>
+  <div id="wins"></div></div>
+  </div></div>
+</section>
+
+<section data-view="bienvenue" class="band" hidden><div class="wrap">
+  <h2>Bienvenue à ESM</h2>
+  <p class="lede">Tu viens d'arriver ? Voici l'asso, ses règles et la DA en deux minutes, puis ce qu'il faut faire avant ton premier tournage.</p>
+  <ul class="first">
+    <li><b>Ajoute-toi</b> dans l'onglet <a href="#equipe">Équipe</a>, avec ton pôle.</li>
+    <li><b>Signe la charte matériel</b> avant d'emprunter quoi que ce soit (<a href="#materiel">Matériel</a>).</li>
+    <li><b>Inscris-toi</b> à un Lundi Patio dans <a href="#tournages">Tournages</a>, d'abord comme cadreur.</li>
+    <li><b>Lis un tuto montage</b> et le kit DA dans <a href="#kit">Kit et liens</a>.</li>
+    <li><b>Propose une idée</b> ou une question dans <a href="#idees">Idées</a>.</li>
+  </ul>
+  <div class="welcome">
+    <div class="card"><h3>L'asso en bref</h3><ul>
+      <li>ESSEC Student Media est une association loi 1901, anciennement ESSEC TV puis ESSEC Media. Ses statuts actuels datent de l'AG du 12 juin 2022.</li>
+      <li>Deux branches historiques : The ESSEC Tonight Show (talk-shows, ESSEC Comedy Club) et ESSEC Student News (la vie du campus en vidéo).</li>
+      <li>Aujourd'hui : Lundi Patio chaque semaine, les interviews « Découvre ton asso », la couverture des events et l'ESSEC Comedy Club une fois par semestre.</li>
+      <li>Le 4 janvier 2027, on relance tout avec une nouvelle DA.</li>
+    </ul></div>
+    <div class="card"><h3>Les règles</h3><ul>
+      <li>On contribue : les statuts (article 8) prévoient la radiation d'un membre qui ne contribue pas.</li>
+      <li>Le matériel ne sert qu'aux projets ESM, et tu en es responsable tant que tu l'as.</li>
+      <li>Pas de tournage sans autorisation écrite de droit à l'image des personnes filmées (article 9).</li>
+      <li>En interview, on ne parle ni d'alcool, ni d'amour, ni de drogue (règle de l'AG d'octobre).</li>
+      <li>En cas de doute avant une diffusion, on demande au bureau.</li>
+    </ul></div>
+    <div class="card"><h3>La DA en 2 minutes</h3><ul>
+      <li>Fond blanc, texte noir, titres en capitales.</li>
+      <li>Un seul mot surligné en jaune par visuel.</li>
+      <li>Le rose seulement pour le live de Lundi Patio.</li>
+      <li>Des photos d'étudiants du campus, une seule blague par légende.</li>
+      <li>Tout le détail est dans l'onglet <a href="#kit">Kit et liens</a>.</li>
+    </ul></div>
+    <div class="card"><h3>Qui fait quoi</h3><ul>
+      <li><b>Bureau</b> : président, VP, secrétaire et trésorier.</li>
+      <li><b>Lundi Patio</b> et <b>Interviews</b> : questions, tournages et textes.</li>
+      <li><b>Montage</b> : le head forme les autres chaque semaine.</li>
+      <li><b>Réseaux sociaux</b> et <b>Journal</b> : ce qui sort, dans la DA.</li>
+      <li><b>Ambassadeurs</b>, <b>Events</b>, <b>Intercampus</b> et <b>Anciens</b> : partenaires, soirées, autres campus, anciens.</li>
+      <li>Les noms sont dans l'onglet <a href="#equipe">Équipe</a>.</li>
+    </ul></div>
+  </div>
+  <div class="sub"><div class="head"><div><h2>Questions fréquentes</h2><p class="lede">Les réponses aux questions que tout le monde pose en arrivant.</p></div><button type="button" class="btn y" id="faq-add">+ Ajouter une question</button></div>
+  <div id="faq"></div></div>
+</div></section>
+
+<section data-view="calendrier" class="band" hidden><div class="wrap">
+  <div class="head"><h2>Calendrier</h2><span class="chips"><button type="button" class="btn" id="c-copy">Copier pour WhatsApp</button><button type="button" class="btn y" id="c-add">+ Ajouter un événement</button></span></div>
+  <div class="cal-bar">
+    <div class="grp">
+      <button type="button" class="btn" id="c-prev" aria-label="Période précédente">Précédent</button>
+      <button type="button" class="btn" id="c-today">Aujourd'hui</button>
+      <button type="button" class="btn" id="c-next" aria-label="Période suivante">Suivant</button>
+    </div>
+    <strong id="c-title" aria-live="polite">Semaine</strong>
+    <div class="grp" role="group" aria-label="Affichage">
+      <button type="button" class="btn" id="v-week" aria-pressed="true">Semaine</button>
+      <button type="button" class="btn" id="v-month" aria-pressed="false">Mois</button>
+    </div>
+  </div>
+  <div class="legend"><span class="t-poste">On poste</span><span class="t-live">Live</span><span class="t-tournage">Tournage</span><span class="t-montage">Montage</span><span class="t-reunion">Réunion</span><span class="t-deadline">Deadline</span><span class="t-couvrir">Event ESSEC à couvrir</span></div>
+  <div id="cal" class="cal"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Events ESSEC à couvrir</h2><p class="lede">Les soirées, tournois et campagnes des autres assos : on les note ici pour ne rater aucune occasion de contenu, et on désigne qui y va.</p></div><button type="button" class="btn y" id="cv-add">+ Ajouter un event</button></div>
+  <div id="cv"></div></div>
+</div></section>
+
+<section data-view="videos" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Suivi des vidéos</h2><p class="lede">Chaque vidéo avance d'une colonne à l'autre. Une vidéo montée passe par « À valider » : le monteur colle le lien de sa version, le bureau écrit ses retours puis coche « Validé ».</p></div><button type="button" class="btn y" id="vd-add">+ Ajouter une vidéo</button></div>
+  <div class="filters" id="vd-f" role="group" aria-label="Filtrer par format"></div>
+  <div class="kan" id="kan"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Aperçu de la grille Insta</h2><p class="lede">Les 9 prochains posts prévus dans le calendrier, dans l'ordre où ils apparaîtront sur le profil. De quoi vérifier que la DA tient.</p></div></div>
+  <div id="grid" class="igrid"></div></div>
+  <div class="sub"><div class="head"><div><h2>Générateur de légendes</h2><p class="lede">Remplis les champs : la légende suit les règles de la DA (des faits, des noms, une seule blague, à la fin).</p></div></div>
+  <div class="capgen"><div>
+    <label>Format<select id="cg-format"><option value="asso">Découvre ton asso</option><option value="patio">Lundi Patio</option><option value="event">Event</option><option value="autre">Autre</option></select></label>
+    <label>Sujet (asso, question, event)<input id="cg-sujet" maxlength="120" placeholder="Ex. : Peak, l'asso d'escalade"></label>
+    <div class="row2"><label>Invité<input id="cg-invite" maxlength="80" placeholder="Ex. : Maël, président"></label><label>Interview par<input id="cg-itw" maxlength="80"></label></div>
+    <label>La chute (une seule blague)<input id="cg-chute" maxlength="160" placeholder="Ex. : Personne n'est tombé. Enfin, presque."></label>
+  </div><div><label>Légende<textarea id="cg-out" rows="9" readonly></textarea></label><button type="button" class="btn y" id="cg-copy">Copier la légende</button></div></div></div>
+
+</div></section>
+
+<section data-view="tournages" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Inscriptions aux tournages</h2><p class="lede">Lundi Patio, chaque lundi à 12h30 au Patio. Prends un rôle : il faut au moins 1 intervieweur, 1 cadreur et 1 monteur pour que le tournage ait lieu.</p></div></div>
+  <div class="shoots" id="shoots"></div>
+  <p class="hyp"><b>Proposition</b> Nombre de places repris du planning d'octobre : 3 intervieweurs, 4 cadreurs, 1 monteur.</p>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Banque de questions</h2><p class="lede">Propose des questions pour Lundi Patio et vote pour tes préférées. Le bureau choisit la question de chaque lundi parmi les plus votées.</p></div><button type="button" class="btn y" id="q-add">+ Proposer une question</button></div>
+  <div id="qs"></div></div>
+  <div class="sub"><div class="head"><div><h2>Check-list du jour de tournage</h2><p class="lede">À cocher avant de partir. Les cases sont enregistrées sur ton téléphone seulement.</p></div></div>
+  <ul class="chk" id="chk"></ul><button type="button" class="btn sm" id="chk-reset">Tout décocher</button></div>
+  <div class="sub"><div class="head"><div><h2>Autorisations de droit à l'image</h2><p class="lede">Les statuts (article 9) imposent une autorisation écrite de chaque personne filmée. Le document signé reste sur le Drive : ici, on note seulement qui a signé.</p></div><button type="button" class="btn y" id="dr-add">+ Ajouter une autorisation</button></div>
+  <div id="dr"></div></div>
+</div></section>
+
+<section data-view="materiel" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Matériel</h2><p class="lede">Qui a quoi, et jusqu'à quand. Avant d'emprunter, il faut avoir signé la <a href="https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ" target="_blank" rel="noopener">charte de responsabilité du matériel</a>.</p></div><button type="button" class="btn y" id="mt-add">+ Ajouter du matériel</button></div>
+  <div class="cards" id="mt"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+</div></section>
+
+<section data-view="idees" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Boîte à idées</h2><p class="lede">Une idée de concept ou de format ? Ajoute-la, et vote pour celles que tu veux voir tournées. Les plus demandées remontent en tête.</p></div><button type="button" class="btn y" id="id-add">+ Proposer une idée</button></div>
+  <div id="ideas"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Veille</h2><p class="lede">Les comptes d'autres médias étudiants ou créateurs à suivre, et ce qu'on aimerait leur emprunter.</p></div><button type="button" class="btn y" id="vl-add">+ Ajouter un compte</button></div>
+  <div id="vl"></div></div>
+
+</div></section>
+
+<section data-view="journal" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Journal</h2><p class="lede">Les articles du fanzine du Patio, de l'idée à la publication. Chaque article a un auteur, une rubrique et un numéro.</p></div><button type="button" class="btn y" id="fz-add">+ Proposer un article</button></div>
+  <div id="fz"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+</div></section>
+
+<section data-view="annonces" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Annonces du bureau</h2><p class="lede">Les infos importantes. Clique sur « J'ai lu » pour que le bureau sache qui est au courant.</p></div><button type="button" class="btn y" id="an-add" hidden>+ Publier une annonce</button></div>
+  <div id="anns"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Comptes rendus de réunion</h2><p class="lede">Les décisions prises et qui fait quoi, pour que les absents soient au courant.</p></div><button type="button" class="btn y" id="cr-add">+ Nouveau compte rendu</button></div>
+  <div id="crs"></div></div>
+  <div class="sub"><div class="head"><div><h2>Sondages et disponibilités</h2><p class="lede">Une question avec des choix, ou des créneaux pour trouver quand tout le monde est libre.</p></div><button type="button" class="btn y" id="po-add">+ Nouveau sondage</button></div>
+  <div id="polls"></div></div>
+  <div class="sub"><div class="head"><div><h2>Ordre du jour</h2><p class="lede">Ajoute un point avant la prochaine réunion. Le bureau le coche une fois traité.</p></div><button type="button" class="btn y" id="oj-add">+ Ajouter un point</button></div>
+  <div id="odj"></div></div>
+  <div class="sub"><div class="head"><div><h2>Boîte à suggestions</h2><p class="lede">Une remarque, une critique, une idée que tu préfères ne pas dire en réunion. Seul le bureau la lit, et ton nom ne s'affiche pas. Elle reste quand même liée à ton compte, ce n'est pas un anonymat total.</p></div></div>
+  <div id="sug"><label>Ta suggestion<textarea id="sg-t" rows="3" maxlength="1500"></textarea></label><button type="button" class="btn y" id="sg-send">Envoyer au bureau</button><span class="copied" id="sg-ok" aria-live="polite"></span><div id="sg-list"></div></div></div>
+</div></section>
+
+<section data-view="equipe" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>L'équipe</h2><p class="lede">Ajoute-toi avec ton prénom, ton pôle et ton rôle. Pas de téléphone ni d'adresse ici.</p></div><button type="button" class="btn y" id="eq-add">+ M'ajouter</button></div>
+  <div class="ppl" id="ppl"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Contributions</h2><p class="lede">Qui a tourné, monté, posté ou aidé. Les tournages passés sont comptés tout seuls depuis l'onglet Tournages. Le reste se note à la main.</p></div><button type="button" class="btn y" id="ct-add">+ Noter une contribution</button></div>
+  <p id="quota" style="margin-bottom:12px"></p><div style="overflow-x:auto"><table class="tbl stack" id="ct"></table></div>
+  <p class="hyp"><b>À savoir</b> C'est un outil d'aide pour le bureau, pas un jugement automatique : un départ se décide en bureau, comme le prévoit l'article 8 des statuts.</p>
+  <div id="ctlog"></div></div>
+  <h2 class="sub">Les pôles</h2>
+  <div class="poles" id="pl"></div>
+</div></section>
+
+<section data-view="bureau" class="band" hidden><div class="wrap">
+  <h2>Espace bureau</h2>
+  <p class="lede">Les stats Insta, les partenariats et le budget. Tout se remplit à la main : rien n'est relié automatiquement à Instagram ou au compte en banque.</p>
+
+  <div class="sub" style="margin-top:28px"><div class="head"><div><h3 style="font-size:24px">Stats Insta</h3><p class="mute" style="margin-top:4px">À remplir chaque lundi avec les chiffres de la semaine passée.</p></div><button type="button" class="btn y" id="sx-add">+ Ajouter une semaine</button></div>
+  <div id="sx"></div></div>
+
+  <div class="sub"><div class="head"><div><h3 style="font-size:24px">Partenariats</h3><p class="mute" style="margin-top:4px">Assos, sponsors et intervenants contactés, avec les réponses et les relances.</p></div><button type="button" class="btn y" id="pt-add">+ Ajouter un contact</button></div>
+  <div id="pt"></div></div>
+
+  <div class="sub"><div class="head"><div><h3 style="font-size:24px">Mini-budget</h3><p class="mute" style="margin-top:4px">La trésorerie, les dépenses et ce qui reste. Seul le bureau peut modifier.</p></div><button type="button" class="btn y" id="bg-add" hidden>+ Ajouter une ligne</button></div>
+  <div id="bg"></div></div>
+  <div class="sub"><div class="head"><div><h3 style="font-size:24px">Objectifs du mois</h3><p class="mute" style="margin-top:4px">Le bureau fixe les objectifs, et le site les compare aux stats saisies et aux vidéos postées.</p></div><button type="button" class="btn y" id="ob-add">+ Fixer un objectif</button></div>
+  <div id="obj"></div></div>
+  <div class="sub"><div class="head"><div><h3 style="font-size:24px">Annuaire des assos</h3><p class="mute" style="margin-top:4px">Les assos de l'ESSEC, leur président et où on en est avec elles.</p></div><button type="button" class="btn y" id="as-add">+ Ajouter une asso</button></div>
+  <div id="assos"></div></div>
+  <div class="sub"><div class="head"><div><h3 style="font-size:24px">Passation</h3><p class="mute" style="margin-top:4px">Ce que chaque poste doit savoir pour le mandat suivant. À remplir au fil de l'année, pas la veille de partir.</p></div><button type="button" class="btn y" id="ps-add">+ Ajouter une fiche</button></div>
+  <div id="pass"></div></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+</div></section>
+
+<section data-view="kit" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Kit DA et montage</h2><p class="lede">Logo, modèles, intro et outro, sous-titres, musiques : tout ce qu'il faut pour que chaque vidéo ait le même style.</p></div><button type="button" class="btn y" id="kt-add" hidden>+ Ajouter au kit</button></div>
+  <div class="cards" id="kt"></div>
+  <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Tutos montage</h2><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
+  <div class="cards" id="tus"></div></div>
+  <h2 style="margin-top:40px">La DA en bref</h2>
+  <div class="rules">
+    <div><h3>On fait</h3><ul>
+      <li>Fond blanc, texte noir, titres en Archivo Black et en capitales.</li>
+      <li>Un seul mot surligné en jaune Stabilo, ou un numéro d'épisode.</li>
+      <li>Le rose uniquement pour le live de Lundi Patio.</li>
+      <li>Des photos d'étudiants du campus, pas de mascottes au premier plan.</li>
+      <li>Des faits, des noms, des dates, et une seule blague, en fin de légende.</li>
+    </ul></div>
+    <div><h3>On évite</h3><ul>
+      <li>Plus d'un mot surligné.</li>
+      <li>Les grands aplats noirs, le feutre, les textures et les effets.</li>
+      <li>Les emojis en rafale.</li>
+      <li>L'ancien badge micro : un seul logo, ES<b>M</b> avec le M surligné.</li>
+      <li>Un post sans rubrique.</li>
+    </ul></div>
+  </div>
+  <h2 style="margin-top:40px">Liens utiles</h2>
+  <div class="links" id="lk"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <span><b>ESSEC Student Media</b>, page réservée aux membres, merci de ne pas la partager hors de l'asso.</span>
+  <span>Données partagées entre tous les membres connectés.</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="d-head"><h3 id="d-title">Détail</h3><button type="button" class="btn ic" id="d-x" aria-label="Fermer">×</button></div>
+  <div id="d-body"></div>
+</dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(x,n)=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);
+const monday=x=>addD(x,-((x.getDay()+6)%7));
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),TODAY=ymd(t0);
+const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const fmtD=s=>{if(!isD(s))return '';const x=parse(s);return `${JOURS[(x.getDay()+6)%7].toLowerCase()}. ${x.getDate()} ${MC[x.getMonth()]}`};
+const safeUrl=u=>/^https:\/\//i.test(u||'')||/^\/_blob\//.test(u||'')?u:'';
+const strip=o=>{const r={...o};delete r.id;delete r.maj;delete r._raw;return r};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+{const d=Math.round((new Date(2027,0,4)-t0)/864e5);const jj=$('jj'),jl=$('jl');
+ if(d>0)jj.textContent='J-'+d;else if(d===0){jj.textContent='Jour J';jl.textContent="c'est aujourd'hui"}else{jj.textContent='J+'+(-d);jl.textContent='depuis le lancement'}}
+
+let ME=ls.get('esm-nom')||'';
+let VID=ls.get('esm-vid');if(!VID){VID='v'+Math.random().toString(36).slice(2,12);ls.set('esm-vid',VID)}
+const meBtn=$('me-btn');const showMe=()=>{meBtn.textContent=ME||'Ton prénom ?'};showMe();
+
+const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[]};
+const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
+
+// onglets
+const VIEWS=['accueil','bienvenue','calendrier','videos','tournages','materiel','idees','journal','annonces','equipe','bureau','kit'];
+function route(){
+  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
+  for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
+  for(const a of document.querySelectorAll('#nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(VIEWS.includes(h))window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+// dialogue
+const dlg=$('dlg'),dBody=$('d-body');
+let onClose=null;
+function openDlg(title,html){$('d-title').textContent=title;dBody.innerHTML=html;if(!dlg.open)dlg.showModal()}
+const closeDlg=()=>{if(dlg.open)dlg.close()};
+$('d-x').addEventListener('click',closeDlg);
+dlg.addEventListener('close',()=>{const f=onClose;onClose=null;if(f)f();else renderAll()});
+
+function form({title,fields,val={},onSave,onDelete,saveLabel='Enregistrer',force=false,extra=''}){
+  const ro=!canWrite&&!force;onClose=null;
+  let html='<form id="gf" novalidate>'+extra,half=[];
+  const fld=f=>{const v=val[f.k]??'';const id='g-'+f.k;
+    if(f.t==='check')return `<label><input type="checkbox" id="${id}" ${v?'checked':''} ${ro?'disabled':''}>${esc(f.l)}</label>`;
+    let inp;
+    if(f.t==='select')inp=`<select id="${id}" ${ro?'disabled':''}>${f.o.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+    else if(f.t==='textarea')inp=`<textarea id="${id}" rows="${f.rows||3}" maxlength="${f.max||1500}" ${ro?'readonly':''} placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+    else inp=`<input id="${id}" type="${f.t==='number'?'text" inputmode="decimal':f.t||'text'}" value="${esc(v)}" maxlength="${f.max||200}" autocomplete="off" ${ro?'readonly':''} placeholder="${esc(f.ph||'')}">`;
+    return `<label>${esc(f.l)}${f.req&&!ro?' *':''}${inp}</label>`};
+  for(const f of fields){
+    if(f.half){half.push(fld(f));if(half.length===2){html+=`<div class="row2">${half.join('')}</div>`;half=[]}continue}
+    if(half.length){html+=`<div class="row2">${half.join('')}</div>`;half=[]}
+    html+=fld(f);
+  }
+  if(half.length)html+=`<div class="row2">${half.join('')}</div>`;
+  html+=`<p class="err" id="g-err" role="alert"></p><div class="d-act">${onDelete&&!ro?'<button type="button" class="btn del" id="g-del">Supprimer</button>':''}<span class="sp"></span><button type="button" class="btn" id="g-cancel">${ro?'Fermer':'Annuler'}</button>${ro?'':`<button type="submit" class="btn y" id="g-save">${esc(saveLabel)}</button>`}</div></form>`;
+  openDlg(title,html);
+  $('g-cancel').addEventListener('click',closeDlg);
+  const err=m=>{$('g-err').textContent=m};
+  if(ro)return;
+  const first=dBody.querySelector('input:not([type=checkbox]):not([type=file]),textarea');if(first)first.focus();
+  $('gf').addEventListener('submit',async e=>{
+    e.preventDefault();const out={};
+    for(const f of fields){const el=$('g-'+f.k);out[f.k]=f.t==='check'?el.checked:el.value.trim();if(f.t==='number'&&out[f.k]!==''){const n=Number(out[f.k].replace(',','.'));if(!isFinite(n)){err(`Nombre invalide : ${f.l.toLowerCase()}.`);el.focus();return}out[f.k]=n}
+      if(f.req&&!out[f.k]){err(`Il manque : ${f.l.toLowerCase()}.`);el.focus();return}
+      if(f.t==='url'&&out[f.k]&&!safeUrl(out[f.k])){err('Le lien doit commencer par https://');el.focus();return}
+      if(f.t==='date'&&out[f.k]&&!isD(out[f.k])){err('Date invalide.');el.focus();return}}
+    const b=$('g-save');b.disabled=true;b.textContent='Enregistrement…';
+    try{await onSave(out);closeDlg()}catch(x){err(wErr(x));b.disabled=false;b.textContent=saveLabel}
+  });
+  if(onDelete)$('g-del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirmer ?';return}
+    b.disabled=true;try{await onDelete();closeDlg()}catch(x){err(wErr(x));b.disabled=false}});
+}
+function wErr(x){
+  const c=x&&x.code,m=x&&x.message;
+  if(c==='invalid_argument'||c==='permission-denied')return "Tu n'as pas le droit de modifier cette partie. Seul le bureau peut le faire.";
+  if(c==='quota_exceeded')return 'Le stockage est plein : supprime quelques anciens éléments.';
+  if(m==='nodb')return "Le site n'est pas connecté : recharge la page et reconnecte-toi.";
+  if(m==='charte')return 'Coche la case de la charte matériel pour emprunter.';
+  if(m==='big')return 'Fichier trop lourd (32 Mo maximum) : mets-le sur le Drive et colle le lien.';
+  if(m==='nofile')return 'Choisis un fichier ou colle un lien.';
+  if(x&&x.message&&/unsupported/i.test(x.code||''))return x.message;
+  return "L'enregistrement n'a pas marché. Réessaie dans un instant.";
+}
+const col=c=>{if(!db)throw new Error('nodb');return db.collection(c)};
+const save=async(c,id,data)=>{const ref=id?col(c).doc(id):col(c).doc();await ref.set({...strip(data),maj:new Date().toISOString()})};
+const del=async(c,id)=>{await col(c).doc(id).delete()};
+function alertBox(m){onClose=null;openDlg('Oups',`<p>${esc(m)}</p><div class="d-act" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn y" id="ab-ok">OK</button></div>`);$('ab-ok').addEventListener('click',closeDlg)}
+
+// prénom
+function askName(then){
+  form({title:'Ton prénom',force:true,fields:[{k:'nom',l:'Prénom (et initiale du nom si besoin)',req:1,max:40,ph:'Ex. : Léa M.'}],val:{nom:ME},saveLabel:'Valider',
+    onSave:async o=>{ME=o.nom;ls.set('esm-nom',ME);showMe();renderMe();if(then)setTimeout(then,30)}});
+}
+meBtn.addEventListener('click',()=>askName());
+const needName=fn=>{if(ME)fn();else askName(fn)};
+
+// accueil
+const STEPS=[
+ {w:'14 au 20 déc.',h:"L'équipe et le brief",now:1,l:['Noyau dur de 5 à 10 personnes','Référent montage nommé','Retour DA à Charles']},
+ {w:'21 au 27 déc.',h:'DA v1 et kit montage',l:['Logo, couleurs, photo de profil','Modèles Canva : Lundi Patio, Découvre ton asso, annonce','Kit montage partagé','Finir Pool et Genius']},
+ {w:'28 déc. au 3 janv.',h:'Préparer le jour J',l:['Sauvegarder le compte Insta','Programmer les 3 premiers posts et le teaser','Supprimer les anciens posts, nouvelle photo et bio']},
+ {w:'Dès le 4 janv.',h:'Lancer et tenir',l:['1 Lundi Patio + 1 Découvre ton asso par semaine','Atelier montage chaque semaine','Bilan fin janvier, recrutement début février']}
+];
+$('steps').innerHTML=STEPS.map(s=>`<div class="step${s.now?' now':''}"><div class="when">${esc(s.w)}${s.now?' <span class="tag y">en cours</span>':''}</div><h3>${esc(s.h)}</h3><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+function renderHome(){
+  if(loaded.events){
+    const up=S.events.filter(e=>e.date>=TODAY).sort((a,b)=>(a.date+(a.heure||'99')).localeCompare(b.date+(b.heure||'99'))).slice(0,6);
+    $('h-up').innerHTML=up.length?up.map(e=>`<li><time>${esc(fmtD(e.date))}${e.heure?', '+esc(e.heure):''}</time><div><b>${esc(e.titre)}</b>${e.qui?`<div class="who">${esc(e.qui)}</div>`:''}</div></li>`).join(''):'<li><span class="mute">Rien de prévu pour l\'instant.</span></li>';
+  }
+  if(loaded.annonces){const a=sortedAnn()[0];$('h-ann').innerHTML=a?annHtml(a):'<p class="mute">Aucune annonce pour l\'instant.</p>'}
+}
+
+// calendrier
+const TYPES={poste:'On poste',live:'Live',tournage:'Tournage',montage:'Montage',reunion:'Réunion',deadline:'Deadline',couvrir:'Event à couvrir'};
+const cal=$('cal');let view=ls.get('esm-cal-view')==='month'?'month':'week',cur=t0,dayOpen=null;
+const ofDay=k=>S.events.filter(e=>e.date===k).sort((a,b)=>(a.heure||'99').localeCompare(b.heure||'99')||a.titre.localeCompare(b.titre));
+const evBtn=(e,short)=>`<button type="button" class="ev ${TYPES[e.type]?e.type:'reunion'}" data-ev="${esc(e.id)}" title="${esc(e.titre)}">${short?'':`<b>${esc(TYPES[e.type]||'Autre')}${e.heure?', '+esc(e.heure):''}</b>`}${short&&e.heure?esc(e.heure)+' ':''}${esc(e.titre)}${!short&&e.qui?`<i>${esc(e.qui)}</i>`:''}</button>`;
+function renderCal(){
+  $('v-week').setAttribute('aria-pressed',view==='week');$('v-month').setAttribute('aria-pressed',view==='month');
+  if(view==='week'){
+    const m=monday(cur),e=addD(m,6);
+    $('c-title').textContent=m.getMonth()===e.getMonth()?`${m.getDate()} au ${e.getDate()} ${MOIS[e.getMonth()]} ${e.getFullYear()}`:`${m.getDate()} ${MC[m.getMonth()]} au ${e.getDate()} ${MC[e.getMonth()]} ${e.getFullYear()}`;
+    cal.className='cal week';
+    cal.innerHTML=[0,1,2,3,4,5,6].map(i=>{const x=addD(m,i),k=ymd(x);return `<div class="wday${k===TODAY?' today':''}${k<TODAY?' past':''}"><button type="button" class="dh" data-day="${k}">${JOURS[i]} <span>${x.getDate()} ${MC[x.getMonth()]}</span></button>${ofDay(k).map(e=>evBtn(e)).join('')}${canWrite?`<button type="button" class="plus" data-addev="${k}">+ Ajouter</button>`:''}</div>`}).join('');
+  }else{
+    const f=new Date(cur.getFullYear(),cur.getMonth(),1),s0=monday(f),last=new Date(f.getFullYear(),f.getMonth()+1,0);
+    $('c-title').textContent=MOIS[f.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+f.getFullYear();
+    const n=Math.ceil((Math.round((last-s0)/864e5)+1)/7)*7;
+    cal.className='cal month';
+    cal.innerHTML=JOURS.map(j=>`<div class="mh">${j}</div>`).join('')+Array.from({length:n},(_,i)=>{const x=addD(s0,i),k=ymd(x),l=ofDay(k);return `<div class="cell${x.getMonth()!==f.getMonth()?' out':''}${k===TODAY?' today':''}" role="button" tabindex="0" data-day="${k}" aria-label="${x.getDate()} ${MOIS[x.getMonth()]}, ${l.length} événement${l.length>1?'s':''}"><span class="num">${x.getDate()}</span>${l.slice(0,3).map(e=>evBtn(e,1)).join('')}${l.length>3?`<span class="more">+${l.length-3}</span>`:''}</div>`}).join('');
+  }
+}
+function openDay(k){
+  dayOpen=k;const x=parse(k),l=ofDay(k);
+  openDlg(`${JOURS[(x.getDay()+6)%7]} ${x.getDate()} ${MOIS[x.getMonth()]}`,(l.length?l.map(e=>evBtn(e)).join(''):'<p class="mute" style="margin-bottom:10px">Rien de prévu ce jour-là.</p>')+(canWrite?`<button type="button" class="btn y" data-addev="${k}" style="width:100%;margin-top:6px">+ Ajouter ce jour</button>`:''));
+  onClose=()=>{dayOpen=null;renderAll()};
+}
+function evForm(e,day){
+  const back=dayOpen;dayOpen=null;
+  form({title:e?(canWrite?'Modifier':'Détail'):'Nouvel événement',val:e||{date:day||(view==='week'&&monday(cur)>t0?ymd(monday(cur)):TODAY),type:'poste'},
+    fields:[{k:'titre',l:'Titre',req:1,max:120},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'heure',l:'Heure',t:'time',half:1},{k:'type',l:'Type',t:'select',o:Object.entries(TYPES)},{k:'qui',l:'Qui',max:120,ph:'Ex. : Ulysse, pôle montage'},{k:'note',l:'Note',t:'textarea',max:600}],
+    onSave:async o=>{await save('events',e&&e.id,o);cur=parse(o.date)},
+    onDelete:e?()=>del('events',e.id):null});
+  if(back)onClose=()=>{renderAll();openDay(back)};
+}
+function calClick(ev){
+  const b=ev.target.closest('[data-ev],[data-addev],[data-day]');if(!b)return;
+  if(b.dataset.ev){const e=S.events.find(x=>x.id===b.dataset.ev);if(e)evForm(e);return}
+  if(b.dataset.addev){evForm(null,b.dataset.addev);return}
+  if(b.dataset.day)openDay(b.dataset.day);
+}
+cal.addEventListener('click',calClick);
+dBody.addEventListener('click',e=>{if(dayOpen&&e.target.closest('[data-ev],[data-addev]'))calClick(e)});
+cal.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('cell')){ev.preventDefault();openDay(ev.target.dataset.day)}});
+$('c-add').addEventListener('click',()=>evForm(null));
+$('c-prev').addEventListener('click',()=>{cur=view==='week'?addD(cur,-7):new Date(cur.getFullYear(),cur.getMonth()-1,1);renderCal()});
+$('c-next').addEventListener('click',()=>{cur=view==='week'?addD(cur,7):new Date(cur.getFullYear(),cur.getMonth()+1,1);renderCal()});
+$('c-today').addEventListener('click',()=>{cur=t0;renderCal()});
+const setView=v=>{view=v;ls.set('esm-cal-view',v);renderCal()};
+$('v-week').addEventListener('click',()=>setView('week'));$('v-month').addEventListener('click',()=>setView('month'));
+document.addEventListener('keydown',ev=>{if(dlg.open||/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)||location.hash!=='#calendrier')return;if(ev.key==='ArrowLeft')$('c-prev').click();if(ev.key==='ArrowRight')$('c-next').click()});
+
+// vidéos
+const ST=[['todo','À tourner'],['shot','Tourné'],['cut','En montage'],['review','À valider'],['posted','Posté']];
+const FMT=[['asso','Découvre ton asso'],['patio','Lundi Patio'],['event','Event'],['autre','Autre']];
+let vf='all';
+function renderVideos(){
+  $('vd-f').innerHTML=[['all','Tout']].concat(FMT).map(f=>`<button type="button" class="btn sm" data-vf="${f[0]}" aria-pressed="${vf===f[0]}">${esc(f[1])}</button>`).join('');
+  const list=S.videos.filter(v=>vf==='all'||v.format===vf);
+  $('kan').innerHTML=ST.map(([k,l])=>{const vs=list.filter(v=>(ST.some(s=>s[0]===v.statut)?v.statut:'todo')===k).sort((a,b)=>(a.sortie||'9').localeCompare(b.sortie||'9')||a.titre.localeCompare(b.titre));
+    return `<div class="col ${k}"><h3>${esc(l)} <em>${vs.length}</em></h3>${vs.map(v=>`<button type="button" class="vid" data-vd="${esc(v.id)}"><b>${esc(v.titre)}</b>${v.monteur&&k!=='todo'&&k!=='posted'?`<span>Montage : ${esc(v.monteur)}</span>`:''}${k==='todo'&&v.itw?`<span>Interview : ${esc(v.itw)}</span>`:''}${v.sortie?`<span>Sortie : ${esc(fmtD(v.sortie))}</span>`:''}<span class="tags">${v.valide?'<span class="tag ok">Validé</span>':''}${k==='review'&&!v.valide?'<span class="tag y">Retours à faire</span>':''}${/refaire/i.test(v.note||'')?'<span class="tag">À refaire ?</span>':''}</span></button>`).join('')||'<p class="mute" style="font-size:14px">Aucune vidéo à cette étape.</p>'}</div>`}).join('');
+}
+$('vd-f').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){vf=b.dataset.vf;renderVideos()}});
+function vdForm(v){
+  const extra=v&&safeUrl(v.lien)?`<p style="margin-bottom:12px"><a class="btn sm" href="${esc(v.lien)}" target="_blank" rel="noopener">Ouvrir la version</a></p>`:'';
+  form({title:v?v.titre:'Nouvelle vidéo',val:v||{statut:'todo',format:'asso'},extra,
+    fields:[{k:'titre',l:'Titre',req:1,max:120,ph:'Ex. : Peak, avec Maël'},{k:'format',l:'Format',t:'select',o:FMT,half:1},{k:'statut',l:'Étape',t:'select',o:ST,half:1},
+      {k:'itw',l:'Interview',half:1},{k:'cam',l:'Caméra',half:1},{k:'monteur',l:'Monteur',half:1},{k:'sortie',l:'Sortie prévue',t:'date',half:1},
+      {k:'tournage',l:'Date de tournage',t:'date',half:1},{k:'lieu',l:'Lieu',max:80,half:1},{k:'script',l:'Questions ou script',t:'textarea',rows:4,max:3000},{k:'droits',l:'Autorisations de droit à l\'image signées',t:'check'},
+      {k:'lien',l:'Lien de la version à valider (Drive, YouTube…)',t:'url',max:500,ph:'https://'},
+      {k:'retours',l:'Retours du bureau',t:'textarea',max:1500},{k:'valide',l:'Validé par le bureau, prêt à poster',t:'check'},{k:'note',l:'Note',t:'textarea',rows:2,max:600}],
+    onSave:o=>save('videos',v&&v.id,o),onDelete:v?()=>del('videos',v.id):null});
+  if(v){const lb=document.createElement('button');lb.type='button';lb.className='btn';lb.textContent='Écrire la légende';lb.addEventListener('click',()=>{closeDlg();fillCaption(v)});const a0=dBody.querySelector('.d-act');a0.insertBefore(lb,a0.querySelector('.sp'))}
+  const i=v?ST.findIndex(x=>x[0]===v.statut):-1;
+  if(v&&canWrite&&i>=0&&i<ST.length-1){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Passer à « '+ST[i+1][1]+' »';
+    b.addEventListener('click',async()=>{b.disabled=true;try{await save('videos',v.id,{...v._raw,statut:ST[i+1][0]});closeDlg()}catch(x){$('g-err').textContent=wErr(x);b.disabled=false}});
+    const act=dBody.querySelector('.d-act');act.insertBefore(b,act.querySelector('.sp'))}
+}
+$('kan').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b){const v=S.videos.find(x=>x.id===b.dataset.vd);if(v)vdForm(v)}});
+$('vd-add').addEventListener('click',()=>vdForm(null));
+
+// tournages
+const ROLES=[['itw','Intervieweur',3],['cam','Cadreur',4],['mont','Monteur',1]];
+function shootDates(){let x=parse(TODAY<'2027-01-04'?'2027-01-04':TODAY);x=addD(x,(8-x.getDay())%7);return [0,1,2,3,4,5].map(i=>ymd(addD(x,7*i)))}
+function renderShoots(){
+  $('shoots').innerHTML=shootDates().map(d=>{const ins=S.insc.filter(i=>i.date===d);const ok=ROLES.every(r=>ins.some(i=>i.role===r[0]));
+    return `<div class="shoot"><h3>${esc(fmtD(d))} ${ok?'<span class="tag ok">Équipe complète</span>':'<span class="tag">Il manque du monde</span>'}</h3><p class="mute" style="font-size:14px">Lundi Patio, 12h30, au Patio</p>${(()=>{const q=S.questions.find(x=>x.choisie===d);return q?`<p style="font-size:15px;margin-top:4px">Question : <b>${esc(q.texte)}</b></p>`:''})()}${ROLES.map(([k,l,n])=>{const p=ins.filter(i=>i.role===k);const mine=!!ME&&p.some(i=>i.nom===ME);
+      return `<div class="role"><div class="rh">${esc(l)} <span>${p.length}/${n}</span></div><div>${p.map(i=>`<span class="pill${ME&&i.nom===ME?' mine':''}">${esc(i.nom)}${canWrite?`<button type="button" data-unins="${esc(i.id)}" aria-label="Retirer ${esc(i.nom)}">×</button>`:''}</span>`).join('')}${canWrite&&p.length<n&&!mine?`<button type="button" class="btn sm" style="margin-top:6px" data-ins="${d}|${k}">Je m'inscris</button>`:''}</div></div>`}).join('')}</div>`}).join('');
+}
+$('shoots').addEventListener('click',e=>{
+  const a=e.target.closest('[data-ins]'),r=e.target.closest('[data-unins]');
+  if(a){const [date,role]=a.dataset.ins.split('|');needName(async()=>{a.disabled=true;try{await save('inscriptions',null,{date,role,nom:ME})}catch(x){a.disabled=false;alertBox(wErr(x))}})}
+  if(r){r.disabled=true;del('inscriptions',r.dataset.unins).catch(x=>{r.disabled=false;alertBox(wErr(x))})}
+});
+
+// matériel
+function renderMat(){
+  const l=[...S.materiel].sort((a,b)=>a.nom.localeCompare(b.nom));
+  $('mt').innerHTML=l.length?l.map(m=>{const out=!!m.emprunteur,late=out&&m.retour&&m.retour<TODAY;
+    return `<div class="card${out?' out':''}"><div class="row"><h3>${esc(m.nom)}</h3>${out?`<span class="tag${late?' y':''}">${late?'En retard':'Emprunté'}</span>`:'<span class="tag ok">Dispo</span>'}</div>${m.note?`<p class="mute">${esc(m.note)}</p>`:''}${out?`<p><b>${esc(m.emprunteur)}</b>${m.retour?` (retour le ${esc(fmtD(m.retour))})`:''}</p>`:''}<div class="act">${canWrite?(out?`<button type="button" class="btn sm y" data-ret="${esc(m.id)}">Rendu</button>`:`<button type="button" class="btn sm y" data-emp="${esc(m.id)}">Emprunter</button>`):''}<button type="button" class="btn sm" data-mted="${esc(m.id)}">${canWrite?'Modifier':'Détail'}</button></div></div>`}).join(''):'<div class="empty" style="grid-column:1/-1">Aucun matériel enregistré. Ajoute les caméras, micros et trépieds de l\'asso.</div>';
+}
+const matF=m=>form({title:m?m.nom:'Nouveau matériel',val:m||{},fields:[{k:'nom',l:'Nom',req:1,max:80,ph:'Ex. : caméra, micro-cravate, trépied'},{k:'note',l:'Note (où il est rangé, accessoires…)',t:'textarea',rows:2,max:300},{k:'emprunteur',l:'Emprunté par',max:60,half:1},{k:'retour',l:'Retour prévu',t:'date',half:1}],onSave:o=>save('materiel',m&&m.id,o),onDelete:m?()=>del('materiel',m.id):null});
+$('mt-add').addEventListener('click',()=>matF(null));
+$('mt').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-mted]'),em=e.target.closest('[data-emp]'),rt=e.target.closest('[data-ret]');
+  if(ed){const m=S.materiel.find(x=>x.id===ed.dataset.mted);if(m)matF(m)}
+  if(em){const m=S.materiel.find(x=>x.id===em.dataset.emp);if(m)needName(()=>form({title:'Emprunter : '+m.nom,val:{emprunteur:ME,retour:ymd(addD(t0,3))},fields:[{k:'emprunteur',l:'Emprunté par',req:1,max:60},{k:'retour',l:'Je le rends le',t:'date',req:1},{k:'ok',l:"J'ai signé la charte matériel et j'en prends soin",t:'check'}],saveLabel:'Emprunter',onSave:async o=>{if(!o.ok)throw new Error('charte');await save('materiel',m.id,{...m._raw,emprunteur:o.emprunteur,retour:o.retour})}}))}
+  if(rt){const m=S.materiel.find(x=>x.id===rt.dataset.ret);if(!m)return;rt.disabled=true;save('materiel',m.id,{...m._raw,emprunteur:'',retour:''}).catch(x=>{rt.disabled=false;alertBox(wErr(x))})}
+});
+
+// idées
+function renderIdeas(){
+  const cnt={},mine=new Set();for(const v of S.votes){cnt[v.idee]=(cnt[v.idee]||0)+1;if(v.voter===VID)mine.add(v.idee)}
+  const l=[...S.idees].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)||a.titre.localeCompare(b.titre));
+  $('ideas').innerHTML=l.length?l.map(i=>`<div class="idea"><button type="button" class="vote" data-vote="${esc(i.id)}" aria-pressed="${mine.has(i.id)}" aria-label="Voter pour ${esc(i.titre)}" ${canWrite?'':'disabled'}>${cnt[i.id]||0}<small>${mine.has(i.id)?'voté':'voter'}</small></button><div><div class="row"><h3>${esc(i.titre)}</h3><button type="button" class="btn sm" data-ided="${esc(i.id)}">${canWrite?'Modifier':'Détail'}</button></div>${i.desc?`<p style="font-size:15px;margin-top:4px">${esc(i.desc)}</p>`:''}<p class="who">${i.auteur?'Proposée par '+esc(i.auteur)+', ':''}<span class="tag${i.statut==='Retenue'||i.statut==='En tournage'?' y':''}">${esc(i.statut||'Proposée')}</span></p></div></div>`).join(''):'<div class="empty">Aucune idée pour l\'instant, propose la première avec le bouton ci-dessus.</div>';
+}
+const IST=['Proposée','Retenue','En tournage','Faite','Abandonnée'].map(s=>[s,s]);
+const idF=i=>form({title:i?i.titre:'Nouvelle idée',val:i||{auteur:ME,statut:'Proposée'},fields:[{k:'titre',l:'Idée',req:1,max:120},{k:'desc',l:'Description',t:'textarea',max:800},{k:'auteur',l:'Proposée par',max:60,half:1},{k:'statut',l:'Statut',t:'select',o:IST,half:1}],onSave:o=>save('idees',i&&i.id,o),onDelete:i?()=>del('idees',i.id):null});
+$('id-add').addEventListener('click',()=>idF(null));
+$('ideas').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-ided]'),vt=e.target.closest('[data-vote]');
+  if(ed){const i=S.idees.find(x=>x.id===ed.dataset.ided);if(i)idF(i)}
+  if(vt){const id=vt.dataset.vote,doc=id+'_'+VID,has=S.votes.some(v=>v.id===doc);vt.disabled=true;
+    (has?del('votes',doc):save('votes',doc,{idee:id,voter:VID})).catch(x=>alertBox(wErr(x))).finally(()=>{vt.disabled=false})}
+});
+
+// annonces
+const sortedAnn=()=>[...S.annonces].sort((a,b)=>(b.epingle?1:0)-(a.epingle?1:0)||(b.date||'').localeCompare(a.date||''));
+function annHtml(a,full){
+  const lus=S.lus.filter(l=>l.annonce===a.id),me=lus.some(l=>l.voter===VID);
+  return `<article class="ann${a.epingle?' pin':''}"><time>${esc(fmtD(a.date))}${a.auteur?', '+esc(a.auteur):''}</time><h3>${esc(a.titre)}</h3><p class="txt">${esc(a.texte)}</p><div class="foot"><span>${lus.length?`Lu par ${lus.length} : ${esc(lus.map(l=>l.nom).join(', '))}`:'Personne ne l\'a encore lue'}</span><span class="chips">${canWrite?`<button type="button" class="btn sm${me?'':' y'}" data-lu="${esc(a.id)}" aria-pressed="${me}">${me?'Lu':"J'ai lu"}</button>`:''}${full?`<button type="button" class="btn sm" data-ancp="${esc(a.id)}">Copier</button>`:''}${full&&isAdmin?`<button type="button" class="btn sm" data-aned="${esc(a.id)}">Modifier</button>`:''}</span></div></article>`;
+}
+function renderAnn(){const l=sortedAnn();$('anns').innerHTML=l.length?l.map(a=>annHtml(a,1)).join(''):'<div class="empty">Aucune annonce pour l\'instant.</div>';$('an-add').hidden=!isAdmin}
+const anF=a=>form({title:a?'Modifier l\'annonce':'Nouvelle annonce',val:a||{date:TODAY,auteur:'Le bureau'},fields:[{k:'titre',l:'Titre',req:1,max:120},{k:'texte',l:'Texte',t:'textarea',req:1,rows:5,max:2000},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'auteur',l:'Signée',max:60,half:1},{k:'epingle',l:'Épingler en haut',t:'check'}],saveLabel:'Publier',onSave:o=>save('annonces',a&&a.id,o),onDelete:a?()=>del('annonces',a.id):null});
+$('an-add').addEventListener('click',()=>anF(null));
+function annClick(e){
+  const cp=e.target.closest('[data-ancp]');if(cp){const a=S.annonces.find(x=>x.id===cp.dataset.ancp);if(a)copyText(`*${a.titre}*\n${a.texte}\n\n${a.auteur||'Le bureau'}, ${fmtD(a.date)}`,cp);return}
+  const lu=e.target.closest('[data-lu]'),ed=e.target.closest('[data-aned]');
+  if(ed){const a=S.annonces.find(x=>x.id===ed.dataset.aned);if(a)anF(a)}
+  if(lu){const id=lu.dataset.lu,doc=id+'_'+VID,has=S.lus.some(l=>l.id===doc);
+    needName(()=>{lu.disabled=true;(has?del('lus',doc):save('lus',doc,{annonce:id,voter:VID,nom:ME})).catch(x=>alertBox(wErr(x))).finally(()=>{lu.disabled=false})})}
+}
+$('anns').addEventListener('click',annClick);$('h-ann').addEventListener('click',annClick);
+
+// équipe
+const POLES=[['Bureau','Président, VP, secrétaire et trésorier : valident, tiennent le calendrier, publient les annonces.'],['Lundi Patio','Questions, tournage et textes du Lundi Patio chaque semaine.'],['Interviews','« Découvre ton asso » et les autres interviews, avec leurs textes.'],['Montage','Monte tout ce qui est tourné, sous 3 jours. Le head forme les autres.'],['Réseaux sociaux','Posts, stories, bio et highlights, dans la DA.'],['Journal','Le journal de l\'asso.'],['Ambassadeurs','Partenariats, sponsors et intervenants.'],['Events','ESSEC Comedy Club et couvertures d\'events des autres assos.'],['Intercampus','Le lien avec les autres campus de l\'ESSEC.'],['Anciens','Le lien avec les anciens membres.']];
+function renderTeam(){
+  const pi=p=>{const i=POLES.findIndex(x=>x[0]===p);return i<0?99:i};
+  const l=[...S.membres].sort((a,b)=>pi(a.pole)-pi(b.pole)||a.prenom.localeCompare(b.prenom));
+  $('ppl').innerHTML=l.length?l.map(m=>`<button type="button" class="pp" data-mb="${esc(m.id)}"><span><b>${esc(m.prenom)}</b><span>${esc(m.pole)}${m.role?', '+esc(m.role):''}</span></span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Personne pour l\'instant, ajoute-toi avec le bouton ci-dessus.</div>';
+  $('pl').innerHTML=POLES.map(([p,d])=>{const n=S.membres.filter(m=>m.pole===p);return `<div class="pole"><h3>${esc(p)}</h3><p>${esc(d)}</p><p class="who" style="margin-top:8px">${n.length?esc(n.map(m=>m.prenom).join(', ')):'Personne pour l\'instant'}</p></div>`}).join('');
+}
+const mbF=m=>form({title:m?m.prenom:'Rejoindre le trombi',val:m||{prenom:ME,pole:'Lundi Patio'},fields:[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p[0],p[0]])},{k:'role',l:'Rôle',max:60,ph:'Ex. : cadreur, respo Lundi Patio'}],onSave:o=>save('membres',m&&m.id,o),onDelete:m?()=>del('membres',m.id):null});
+$('eq-add').addEventListener('click',()=>mbF(null));
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){const m=S.membres.find(x=>x.id===b.dataset.mb);if(m)mbF(m)}});
+
+// kit
+const KCAT=[['logo','Logo'],['modele','Modèle Canva'],['montage','Montage'],['musique','Musique'],['police','Police'],['autre','Autre']];
+const size=b=>b>1048576?(b/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(b/1024))+' Ko';
+function renderKit(){
+  const ci=c=>{const i=KCAT.findIndex(x=>x[0]===c);return i<0?99:i};
+  const l=[...S.kit].sort((a,b)=>ci(a.cat)-ci(b.cat)||a.nom.localeCompare(b.nom));
+  $('kt').innerHTML=l.length?l.map(k=>{const u=safeUrl(k.url);return `<div class="card"><div class="row"><h3>${esc(k.nom)}</h3><span class="tag">${esc((KCAT.find(c=>c[0]===k.cat)||['','Autre'])[1])}</span></div>${k.desc?`<p class="mute">${esc(k.desc)}</p>`:''}<div class="act">${u?`<a class="btn sm y" href="${esc(u)}" target="_blank" rel="noopener">${k.taille?'Ouvrir ('+esc(size(Number(k.taille)))+')':'Ouvrir le lien'}</a>`:''}${isAdmin?`<button type="button" class="btn sm" data-kted="${esc(k.id)}">Modifier</button>`:''}</div></div>`}).join(''):'<div class="empty" style="grid-column:1/-1">Le kit arrive avec la DA v1, fin décembre.</div>';
+  $('kt-add').hidden=!isAdmin;
+}
+function ktF(k){
+  const up=!k&&assets?`<label>Fichier (32 Mo maximum)<input type="file" id="g-file"></label><p class="mute" style="font-size:13px;margin:-4px 0 10px">Ou colle un lien ci-dessous pour un fichier plus lourd (Drive, Canva…).</p>`:'';
+  form({title:k?k.nom:'Ajouter au kit',val:k||{cat:'logo'},extra:up,fields:[{k:'nom',l:'Nom',req:1,max:100},{k:'cat',l:'Catégorie',t:'select',o:KCAT},{k:'desc',l:'Description',t:'textarea',rows:2,max:300},{k:'url',l:'Lien',t:'url',max:500,ph:'https://'}],
+    onSave:async o=>{const fi=$('g-file'),f=fi&&fi.files[0];let ex={};
+      if(f){if(f.size>32*1048576)throw new Error('big');const r=await assets.upload(f);ex={url:r.url,assetId:r.id,taille:r.sizeBytes}}
+      else if(!o.url&&!(k&&k.url))throw new Error('nofile');
+      await save('kit',k&&k.id,{...(k?k._raw:{}),...o,...ex,url:ex.url||o.url||(k&&k.url)||''})},
+    onDelete:k?async()=>{if(k.assetId&&assets){try{await assets.delete(k.assetId)}catch(e){}}await del('kit',k.id)}:null});
+}
+$('kt-add').addEventListener('click',()=>ktF(null));
+$('kt').addEventListener('click',e=>{const b=e.target.closest('[data-kted]');if(b){const k=S.kit.find(x=>x.id===b.dataset.kted);if(k)ktF(k)}});
+const LINKS=[['Instagram @esmessec','Le compte, remis à zéro le 4 janv.','https://www.instagram.com/esmessec/'],['Plan de relance','État des lieux et plan daté','https://claude.ai/artifact/2zRDkNnN2Aby8aBX9qRVH6'],['Charte DA « Journal du Patio »','Couleurs, typos, logo','https://claude.ai/artifact/Kpy4e2VdmdsacvHNqPHr8d'],['Calendrier Général','L\'ancien planning et les quotas','https://docs.google.com/spreadsheets/d/1w3KdGpNrv02T8G0IaBDuP6MtITqrzMDF4LZcSYThlDo'],['Charte matériel','À signer avant d\'emprunter','https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ'],['Statuts ESM','Bureau, membres, règles','https://drive.google.com/file/d/1NeqA4DedziioW_c5PZo89D5AeSEg2jwZ']];
+$('lk').innerHTML=LINKS.map(k=>`<a class="lk" href="${esc(k[2])}" target="_blank" rel="noopener"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></a>`).join('');
+
+
+// ===== ajouts : events à couvrir =====
+function renderCouvrir(){
+  const l=S.events.filter(e=>e.type==='couvrir'&&e.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
+  $('cv').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Date</th><th>Event</th><th>Qui y va</th><th>Note</th></tr></thead><tbody>${l.map(e=>`<tr class="click" data-ev="${esc(e.id)}" tabindex="0"><td><b>${esc(fmtD(e.date))}</b>${e.heure?', '+esc(e.heure):''}</td><td>${esc(e.titre)}</td><td>${e.qui?esc(e.qui):'<span class="tag y">Personne</span>'}${canWrite&&!mine(e.qui)?` <button type="button" class="btn sm" data-go="${esc(e.id)}">J'y vais</button>`:''}</td><td class="mute">${esc(e.note)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun event à couvrir pour l\'instant. Ajoute les prochaines soirées et campagnes des assos dès qu\'elles sont annoncées.</div>';
+  $('cv-add').hidden=!canWrite;
+}
+$('cv').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const v=S.events.find(x=>x.id===g.dataset.go);if(v)needName(()=>{g.disabled=true;save('events',v.id,{...v._raw,qui:v.qui?v.qui+', '+ME:ME}).catch(x=>{g.disabled=false;alertBox(wErr(x))})});return}const r=e.target.closest('[data-ev]');if(r){const v=S.events.find(x=>x.id===r.dataset.ev);if(v)evForm(v)}});
+$('cv').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('[data-ev]');if(r)r.click()}});
+$('cv-add').addEventListener('click',()=>{form({title:'Event à couvrir',val:{date:TODAY,type:'couvrir'},fields:[{k:'titre',l:'Event',req:1,max:120,ph:'Ex. : soirée de campagne BDE'},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'heure',l:'Heure',t:'time',half:1},{k:'qui',l:'Qui y va',max:120},{k:'note',l:'Note (asso, lieu, idée de format)',t:'textarea',max:600}],onSave:o=>save('events',null,{...o,type:'couvrir'})})});
+
+// ===== questions Lundi Patio =====
+function renderQs(){
+  const cnt={},mine=new Set();for(const v of S.qvotes){cnt[v.q]=(cnt[v.q]||0)+1;if(v.voter===VID)mine.add(v.q)}
+  const l=[...S.questions].sort((a,b)=>(a.choisie?0:1)-(b.choisie?0:1)||(a.choisie||'').localeCompare(b.choisie||'')||(cnt[b.id]||0)-(cnt[a.id]||0)||a.texte.localeCompare(b.texte));
+  $('qs').innerHTML=l.length?l.map(q=>`<div class="qq${q.choisie?' chosen':''}"><button type="button" class="vote" data-qv="${esc(q.id)}" aria-pressed="${mine.has(q.id)}" aria-label="Voter pour cette question" ${canWrite?'':'disabled'}>${cnt[q.id]||0}<small>${mine.has(q.id)?'voté':'voter'}</small></button><div><div class="row"><b style="font-size:16px">${esc(q.texte)}</b><button type="button" class="btn sm" data-qed="${esc(q.id)}">${canWrite?'Modifier':'Détail'}</button></div><p class="who">${q.auteur?'Proposée par '+esc(q.auteur):''}${q.choisie?` <span class="tag y">Choisie pour le ${esc(fmtD(q.choisie))}</span>`:''}</p></div></div>`).join(''):'<div class="empty">Aucune question pour l\'instant, propose la première avec le bouton ci-dessus.</div>';
+  $('q-add').hidden=!canWrite;
+}
+const qF=q=>form({title:q?'Question':'Nouvelle question',val:q||{auteur:ME},fields:[{k:'texte',l:'Question',req:1,max:200,ph:'Ex. : Ton pire oral ?'},{k:'auteur',l:'Proposée par',max:60,half:1},{k:'choisie',l:'Choisie pour le lundi',t:'date',half:1}],onSave:o=>save('questions',q&&q.id,o),onDelete:q?()=>del('questions',q.id):null});
+$('q-add').addEventListener('click',()=>qF(null));
+$('qs').addEventListener('click',e=>{const ed=e.target.closest('[data-qed]'),vt=e.target.closest('[data-qv]');
+  if(ed){const q=S.questions.find(x=>x.id===ed.dataset.qed);if(q)qF(q)}
+  if(vt){const id=vt.dataset.qv,doc=id+'_'+VID,has=S.qvotes.some(v=>v.id===doc);vt.disabled=true;(has?del('qvotes',doc):save('qvotes',doc,{q:id,voter:VID})).catch(x=>alertBox(wErr(x))).finally(()=>{vt.disabled=false})}});
+
+// ===== contributions =====
+const CTYPES=[['tournage','Tournage'],['montage','Montage'],['post','Post'],['event','Event'],['autre','Autre']];
+function renderContrib(){
+  const P={};const add=(nom,t,date)=>{const k=nom.trim();if(!k||k==='?')return;const key=k.toLowerCase();P[key]=P[key]||{nom:k,tournage:0,montage:0,post:0,event:0,autre:0,last:''};P[key][t]=(P[key][t]||0)+1;if(date>P[key].last)P[key].last=date};
+  for(const i of S.insc)if(i.date<TODAY)add(i.nom,i.role==='mont'?'montage':'tournage',i.date);
+  for(const c of S.contribs)add(c.nom,CTYPES.some(t=>t[0]===c.type)?c.type:'autre',c.date||'');
+  const l=Object.values(P).map(p=>({...p,tot:p.tournage+p.montage+p.post+p.event+p.autre})).sort((a,b)=>b.tot-a.tot||a.nom.localeCompare(b.nom));
+  const qd=(S.cfg.find(c=>c.id==='quotas')||{}),qmin=Number(qd.min)||0,qdeb=isD(qd.debut)?qd.debut:'';
+  if(qmin&&qdeb){const since={};for(const i of S.insc)if(i.date<TODAY&&i.date>=qdeb){const k=i.nom.trim().toLowerCase();since[k]=(since[k]||0)+1}for(const c of S.contribs)if((c.date||'')>=qdeb){const k=c.nom.trim().toLowerCase();since[k]=(since[k]||0)+1}for(const p of l)p.since=since[p.nom.toLowerCase()]||0}
+  $('quota').innerHTML=(qmin&&qdeb?`Quota fixé par le bureau : <b>${qmin} contribution${qmin>1?'s':''}</b> depuis le ${esc(fmtD(qdeb)).replace(/\.$/,"")}.`:'Aucun quota fixé pour l\'instant.')+(isAdmin?' <button type="button" class="btn sm" id="q-set">Fixer le quota</button>':'');
+  if($('q-set'))$('q-set').addEventListener('click',()=>form({title:'Quota de contributions',val:{min:qd.min||'',debut:qdeb||TODAY},fields:[{k:'min',l:'Nombre minimum de contributions',t:'number',req:1,half:1},{k:'debut',l:'Compté depuis le',t:'date',req:1,half:1}],onSave:o=>save('config','quotas',o)}));
+  const qcol=qmin&&qdeb;
+  $('ct').innerHTML=l.length?`<thead><tr><th>Membre</th><th class="n">Tournages</th><th class="n">Montages</th><th class="n">Posts</th><th class="n">Events</th><th class="n">Autres</th><th class="n">Total</th>${qcol?'<th>Quota</th>':''}<th>Dernière fois</th></tr></thead><tbody>${l.map(p=>`<tr><td><b>${esc(p.nom)}</b></td><td class="n">${p.tournage}</td><td class="n">${p.montage}</td><td class="n">${p.post}</td><td class="n">${p.event}</td><td class="n">${p.autre}</td><td class="n"><b>${p.tot}</b></td>${qcol?`<td>${p.since>=qmin?'Atteint':`<span class="tag y">${p.since} sur ${qmin}</span>`}</td>`:''}<td>${esc(fmtD(p.last))}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td style="text-align:center;color:var(--mute)">Aucune contribution pour l\'instant. Le tableau se remplit après les premiers tournages de janvier.</td></tr></tbody>';
+  const log=[...S.contribs].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,12);
+  $('ctlog').innerHTML=log.length?`<h3 style="margin:22px 0 8px">Dernières contributions notées</h3><ul class="up">${log.map(c=>`<li class="click" data-ct="${esc(c.id)}" style="cursor:pointer"><time>${esc(fmtD(c.date))}</time><div><b>${esc(c.nom)}</b>, ${esc((CTYPES.find(t=>t[0]===c.type)||['','Autre'])[1])}${c.detail?`<div class="who">${esc(c.detail)}</div>`:''}</div></li>`).join('')}</ul>`:'';
+  $('ct-add').hidden=!canWrite;
+}
+const ctF=c=>form({title:c?'Contribution':'Noter une contribution',val:c||{nom:ME,date:TODAY,type:'montage'},fields:[{k:'nom',l:'Membre',req:1,max:60,half:1},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'type',l:'Type',t:'select',o:CTYPES},{k:'detail',l:'Détail',max:160,ph:'Ex. : montage de Découvre ton asso Rotaract'}],onSave:o=>save('contribs',c&&c.id,o),onDelete:c?()=>del('contribs',c.id):null});
+$('ct-add').addEventListener('click',()=>ctF(null));
+$('ctlog').addEventListener('click',e=>{const r=e.target.closest('[data-ct]');if(r){const c=S.contribs.find(x=>x.id===r.dataset.ct);if(c)ctF(c)}});
+
+// ===== tutos =====
+const LOGS=[['CapCut','CapCut'],['Premiere Pro','Premiere Pro'],['DaVinci Resolve','DaVinci Resolve'],['Autre','Autre']];
+const NIV=[['Débutant','Débutant'],['Intermédiaire','Intermédiaire'],['Avancé','Avancé']];
+function renderTutos(){
+  const l=[...S.tutos].sort((a,b)=>a.logiciel.localeCompare(b.logiciel)||a.titre.localeCompare(b.titre));
+  $('tus').innerHTML=l.length?l.map(t=>{const st=t.etapes.split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card"><div class="row"><h3>${esc(t.titre)}</h3><span class="tag">${esc(t.logiciel||'Autre')}</span></div><p class="mute">${esc(t.niveau||'')}${t.auteur?', par '+esc(t.auteur):''}, ${st.length} étape${st.length>1?'s':''}</p><div class="act"><button type="button" class="btn sm y" data-tuv="${esc(t.id)}">Lire le tuto</button>${canWrite?`<button type="button" class="btn sm" data-tue="${esc(t.id)}">Modifier</button>`:''}</div></div>`}).join(''):'<div class="empty" style="grid-column:1/-1">Aucun tuto pour l\'instant. Le référent montage écrira les premiers : importer les rushes, couper, sous-titrer, exporter pour Insta.</div>';
+  $('tu-add').hidden=!canWrite;
+}
+const tuF=t=>form({title:t?'Modifier le tuto':'Nouveau tuto',val:t||{logiciel:'CapCut',niveau:'Débutant',auteur:ME},fields:[{k:'titre',l:'Titre',req:1,max:120,ph:'Ex. : Ajouter les sous-titres automatiques'},{k:'logiciel',l:'Logiciel',t:'select',o:LOGS,half:1},{k:'niveau',l:'Niveau',t:'select',o:NIV,half:1},{k:'etapes',l:'Étapes (une par ligne)',t:'textarea',req:1,rows:8,max:4000},{k:'lien',l:'Lien vers une vidéo tuto (facultatif)',t:'url',max:500,ph:'https://'},{k:'auteur',l:'Écrit par',max:60}],onSave:o=>save('tutos',t&&t.id,o),onDelete:t?()=>del('tutos',t.id):null});
+$('tu-add').addEventListener('click',()=>tuF(null));
+$('tus').addEventListener('click',e=>{const v=e.target.closest('[data-tuv]'),ed=e.target.closest('[data-tue]');
+  if(ed){const t=S.tutos.find(x=>x.id===ed.dataset.tue);if(t)tuF(t)}
+  if(v){const t=S.tutos.find(x=>x.id===v.dataset.tuv);if(!t)return;onClose=null;const st=t.etapes.split('\n').map(x=>x.trim()).filter(Boolean);const u=safeUrl(t.lien);
+    openDlg(t.titre,`<p class="mute" style="margin-bottom:8px">${esc(t.logiciel)}, ${esc(t.niveau)}${t.auteur?', par '+esc(t.auteur):''}</p><ol class="steps-list">${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${u?`<p style="margin-top:12px"><a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">Voir la vidéo</a></p>`:''}<div class="d-act" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn y" id="tu-ok">Fermer</button></div>`);$('tu-ok').addEventListener('click',closeDlg)}});
+
+// ===== comptes rendus =====
+function renderCR(){
+  const l=[...S.cr].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('crs').innerHTML=l.length?l.map(c=>{const acts=c.actions.split('\n').map(x=>x.trim()).filter(Boolean);return `<article class="ann"><time>${esc(fmtD(c.date))}${c.presents?', présents : '+esc(c.presents):''}</time><h3>${esc(c.titre)}</h3>${c.decisions?`<p style="font-weight:700;font-size:14px;margin-top:8px">Décisions</p><p class="txt">${esc(c.decisions)}</p>`:''}${acts.length?`<p style="font-weight:700;font-size:14px;margin-top:10px">Qui fait quoi</p><ul class="steps-list" style="padding-left:18px">${acts.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}<div class="foot"><span></span>${canWrite?`<button type="button" class="btn sm" data-cre="${esc(c.id)}">Modifier</button>`:''}</div></article>`}).join(''):'<div class="empty">Aucun compte rendu pour l\'instant.</div>';
+  $('cr-add').hidden=!canWrite;
+}
+const crF=c=>form({title:c?'Modifier le compte rendu':'Nouveau compte rendu',val:c||{date:TODAY,titre:'Réunion de bureau'},fields:[{k:'titre',l:'Réunion',req:1,max:120},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'presents',l:'Présents',max:300,half:1},{k:'decisions',l:'Décisions',t:'textarea',rows:5,max:3000},{k:'actions',l:'Qui fait quoi (une ligne par action, ex. « Ya : message aux partants »)',t:'textarea',rows:5,max:3000}],onSave:o=>save('cr',c&&c.id,o),onDelete:c?()=>del('cr',c.id):null});
+$('cr-add').addEventListener('click',()=>crF(null));
+$('crs').addEventListener('click',e=>{const b=e.target.closest('[data-cre]');if(b){const c=S.cr.find(x=>x.id===b.dataset.cre);if(c)crF(c)}});
+
+// ===== stats Insta =====
+const nf=n=>Number(n||0).toLocaleString('fr-FR');
+const delta=(a,b,u='')=>{if(b==null)return '';const d=a-b;return d===0?'= semaine d\'avant':`${d>0?'+':'−'}${nf(Math.abs(d))}${u} sur une semaine`};
+function renderStats(){
+  const l=[...S.stats].filter(x=>isD(x.semaine)).sort((a,b)=>a.semaine.localeCompare(b.semaine));
+  if(!l.length){$('sx').innerHTML='<div class="empty">Aucune semaine saisie. Le premier relevé se fait le lundi 11 janvier, une semaine après la relance.</div>';$('sx-add').hidden=!canWrite;return}
+  const L=l[l.length-1],P=l.length>1?l[l.length-2]:null;
+  const max=Math.max(...l.map(x=>Number(x.abonnes)||0),1);
+  $('sx').innerHTML=`<div class="figs"><div class="fig y"><div class="k">Abonnés</div><div class="v">${nf(L.abonnes)}</div><div class="d">${esc(delta(L.abonnes,P&&P.abonnes))}</div></div><div class="fig"><div class="k">Vues de la semaine</div><div class="v">${nf(L.vues)}</div><div class="d">${esc(delta(L.vues,P&&P.vues))}</div></div><div class="fig"><div class="k">Posts publiés</div><div class="v">${nf(L.posts)}</div><div class="d">semaine du ${esc(fmtD(L.semaine))}</div></div><div class="fig"><div class="k">Meilleur post</div><div style="font-weight:800;font-size:17px;margin-top:8px;line-height:1.25">${esc(L.meilleur||'Non renseigné')}</div></div></div>
+  <div class="bars" aria-label="Abonnés par semaine">${l.slice(-12).map(x=>`<div class="bar"><span>${esc(fmtD(x.semaine).replace(/^\S+ /,''))}</span><i style="width:${Math.max(2,Math.round((Number(x.abonnes)||0)/max*100))}%"></i><b>${nf(x.abonnes)}</b></div>`).join('')}</div>
+  <div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Semaine du</th><th class="n">Abonnés</th><th class="n">Vues</th><th class="n">Posts</th><th>Meilleur post</th></tr></thead><tbody>${[...l].reverse().map(x=>`<tr class="click" data-sx="${esc(x.id)}" tabindex="0"><td><b>${esc(fmtD(x.semaine))}</b></td><td class="n">${nf(x.abonnes)}</td><td class="n">${nf(x.vues)}</td><td class="n">${nf(x.posts)}</td><td>${esc(x.meilleur)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('sx-add').hidden=!canWrite;
+}
+const sxF=x=>form({title:x?'Semaine du '+fmtD(x.semaine):'Nouvelle semaine',val:x||{semaine:ymd(addD(monday(t0),-7))},fields:[{k:'semaine',l:'Semaine du (lundi)',t:'date',req:1},{k:'abonnes',l:'Abonnés',t:'number',req:1,half:1},{k:'vues',l:'Vues sur la semaine',t:'number',half:1},{k:'posts',l:'Posts publiés',t:'number',half:1},{k:'meilleur',l:'Meilleur post',max:120,half:1},{k:'note',l:'Note',t:'textarea',rows:2,max:500}],onSave:o=>save('stats',x&&x.id,o),onDelete:x?()=>del('stats',x.id):null});
+$('sx-add').addEventListener('click',()=>sxF(null));
+$('sx').addEventListener('click',e=>{const r=e.target.closest('[data-sx]');if(r){const x=S.stats.find(y=>y.id===r.dataset.sx);if(x)sxF(x)}});
+
+// ===== partenariats =====
+const PST=[['contacter','À contacter'],['contacte','Contacté'],['relance','Relancé'],['oui','Partant'],['non','Refus']];
+const PTY=[['asso','Asso'],['sponsor','Sponsor'],['intervenant','Intervenant'],['autre','Autre']];
+function renderPart(){
+  const ord=k=>PST.findIndex(s=>s[0]===k);
+  const l=[...S.partenaires].sort((a,b)=>ord(a.statut)-ord(b.statut)||(a.relance||'9').localeCompare(b.relance||'9')||a.nom.localeCompare(b.nom));
+  const cnt=PST.map(([k,lb])=>`<span class="tag${k==='oui'?' y':''}">${esc(lb)} : ${S.partenaires.filter(p=>p.statut===k).length}</span>`).join(' ');
+  $('pt').innerHTML=l.length?`<p class="chips" style="margin-bottom:10px">${cnt}</p><div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Nom</th><th>Type</th><th>Statut</th><th>Prochaine relance</th><th>Suivi par</th></tr></thead><tbody>${l.map(p=>{const late=p.relance&&p.relance<TODAY&&(p.statut==='contacte'||p.statut==='relance'||p.statut==='contacter');return `<tr class="click" data-pt="${esc(p.id)}" tabindex="0"><td><b>${esc(p.nom)}</b>${p.note?`<div class="who">${esc(p.note)}</div>`:''}</td><td>${esc((PTY.find(t=>t[0]===p.type)||['','Autre'])[1])}</td><td>${esc((PST.find(t=>t[0]===p.statut)||['','À contacter'])[1])}</td><td>${p.relance?esc(fmtD(p.relance)):''}${late?' <span class="tag y">En retard</span>':''}</td><td>${esc(p.qui)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Aucun contact pour l\'instant. Ajoute les assos à interviewer, les sponsors et les intervenants visés.</div>';
+  $('pt-add').hidden=!canWrite;
+}
+const ptF=p=>form({title:p?p.nom:'Nouveau contact',val:p||{type:'asso',statut:'contacter',qui:ME},fields:[{k:'nom',l:'Nom (asso, entreprise, personne publique)',req:1,max:100},{k:'type',l:'Type',t:'select',o:PTY,half:1},{k:'statut',l:'Statut',t:'select',o:PST,half:1},{k:'interlocuteur',l:'Interlocuteur (nom ou fonction)',max:100,half:1},{k:'relance',l:'Prochaine relance',t:'date',half:1},{k:'qui',l:'Suivi par',max:60},{k:'note',l:'Note (ce qu\'on propose, réponse…)',t:'textarea',max:800}],onSave:o=>save('partenaires',p&&p.id,o),onDelete:p?()=>del('partenaires',p.id):null});
+$('pt-add').addEventListener('click',()=>ptF(null));
+$('pt').addEventListener('click',e=>{const r=e.target.closest('[data-pt]');if(r){const p=S.partenaires.find(x=>x.id===r.dataset.pt);if(p)ptF(p)}});
+
+// ===== budget =====
+const eur=n=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const BCAT=[['tresorerie','Trésorerie de départ'],['cotisation','Cotisations'],['sponsor','Sponsor'],['materiel','Matériel'],['event','Event'],['merch','Merch'],['logiciel','Logiciel'],['autre','Autre']];
+function renderBudget(){
+  const l=[...S.budget].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const rec=l.filter(x=>x.sens==='recette').reduce((s,x)=>s+(Number(x.montant)||0),0),dep=l.filter(x=>x.sens!=='recette').reduce((s,x)=>s+(Number(x.montant)||0),0);
+  $('bg').innerHTML=l.length?`<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="fig"><div class="k">Reste en caisse</div><div class="v"><span class="hl">${eur(rec-dep)}</span></div></div><div class="fig"><div class="k">Entrées et dépenses</div><p style="margin-top:8px;font-size:17px">${eur(rec)} entrés, ${eur(dep)} dépensés.</p></div></div><div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th class="n">Montant</th></tr></thead><tbody>${l.map(x=>`<tr class="${isAdmin?'click':''}" data-bg="${esc(x.id)}" tabindex="${isAdmin?0:-1}"><td>${esc(fmtD(x.date))}</td><td><b>${esc(x.libelle)}</b>${x.qui?`<div class="who">${esc(x.qui)}</div>`:''}</td><td>${esc((BCAT.find(c=>c[0]===x.categorie)||['','Autre'])[1])}</td><td class="n"><b>${x.sens==='recette'?'+':'−'} ${eur(x.montant)}</b></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Rien de saisi. ${isAdmin?'Commence par une ligne « Trésorerie de départ » avec le solde actuel du compte.':'Le bureau saisira la trésorerie de départ.'}</div>`;
+  $('bg-add').hidden=!isAdmin;
+}
+const bgF=x=>form({title:x?'Modifier la ligne':'Nouvelle ligne',val:x||{date:TODAY,sens:'depense',categorie:'materiel'},fields:[{k:'libelle',l:'Libellé',req:1,max:120,ph:'Ex. : micro-cravate'},{k:'sens',l:'Sens',t:'select',o:[['depense','Dépense'],['recette','Entrée d\'argent']],half:1},{k:'montant',l:'Montant (€)',t:'number',req:1,half:1},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'categorie',l:'Catégorie',t:'select',o:BCAT,half:1},{k:'qui',l:'Payé ou reçu par',max:60}],onSave:o=>{if(o.montant<0)o.montant=-o.montant;return save('budget',x&&x.id,o)},onDelete:x?()=>del('budget',x.id):null});
+$('bg-add').addEventListener('click',()=>bgF(null));
+$('bg').addEventListener('click',e=>{if(!isAdmin)return;const r=e.target.closest('[data-bg]');if(r){const x=S.budget.find(y=>y.id===r.dataset.bg);if(x)bgF(x)}});
+for(const id of ['sx','pt','bg'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))e.target.click()});
+
+
+// ===== copier =====
+async function copyText(t,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(t);btn.textContent='Copié'}catch(e){onClose=null;openDlg('Copier le texte',`<p class="mute" style="margin-bottom:8px">La copie automatique est bloquée ici. Sélectionne le texte et copie-le.</p><textarea rows="10" readonly id="cp-t">${esc(t)}</textarea><div class="d-act" style="margin-top:10px"><span class="sp"></span><button type="button" class="btn y" id="cp-ok">Fermer</button></div>`);$('cp-ok').addEventListener('click',closeDlg);$('cp-t').select();return}
+  setTimeout(()=>{btn.textContent=old},1800);
+}
+$('c-copy').addEventListener('click',e=>{
+  let days,head;
+  if(view==='week'){const m=monday(cur);days=[0,1,2,3,4,5,6].map(i=>ymd(addD(m,i)));head=`Programme ESM, semaine du ${m.getDate()} ${MOIS[m.getMonth()]}`}
+  else{const f=new Date(cur.getFullYear(),cur.getMonth(),1),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();days=Array.from({length:n},(_,i)=>ymd(new Date(f.getFullYear(),f.getMonth(),i+1)));head=`Programme ESM, ${MOIS[f.getMonth()]} ${f.getFullYear()}`}
+  const lines=[];for(const k of days){const l=ofDay(k);if(!l.length)continue;lines.push('',`*${fmtD(k)}*`);for(const ev of l)lines.push(`${ev.heure?ev.heure+' ':''}${ev.titre}${ev.qui?' ('+ev.qui+')':''}`)}
+  copyText(lines.length?head+'\n'+lines.join('\n'):head+'\nRien de prévu pour l\'instant.',e.currentTarget);
+});
+
+// ===== pour toi =====
+const mine=t=>{if(!ME)return false;const a=String(t||'').toLowerCase(),b=ME.toLowerCase().split(/\s+/)[0];return !!b&&a.split(/[^a-zà-öø-ÿ]+/i).includes(b)};
+function renderMe(){
+  const box=$('h-me');$('h-me-name').textContent=ME?'Changer de prénom':'Indiquer mon prénom';
+  if(!ME){box.innerHTML='<p class="mute" style="grid-column:1/-1">Indique ton prénom pour voir ici tes tournages, tes vidéos, ton matériel et les annonces que tu n\'as pas lues.</p>';return}
+  const sh=S.insc.filter(i=>i.nom===ME&&i.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
+  const rl={itw:'intervieweur',cam:'cadreur',mont:'monteur'};
+  const vd=S.videos.filter(v=>v.statut!=='posted'&&(mine(v.itw)||mine(v.cam)||mine(v.monteur)));
+  const mt=S.materiel.filter(m=>m.emprunteur&&mine(m.emprunteur));
+  const ev=S.events.filter(e=>e.date>=TODAY&&mine(e.qui)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  const nl=S.annonces.filter(a=>!S.lus.some(l=>l.annonce===a.id&&l.voter===VID)).length;
+  const lab=k=>(ST.find(s=>s[0]===k)||['','À tourner'])[1].toLowerCase();
+  box.innerHTML=`<div><b>Tes tournages</b><ul>${sh.length?sh.map(i=>`<li>${esc(fmtD(i.date))}, ${esc(rl[i.role]||i.role)}</li>`).join(''):'<li class="mute">Aucun. <a href="#tournages">Inscris-toi à un Lundi Patio</a>.</li>'}</ul></div>
+  <div><b>Tes vidéos en cours</b><ul>${vd.length?vd.map(v=>`<li>${esc(v.titre)} <span class="mute">(${esc(lab(v.statut))})</span></li>`).join(''):'<li class="mute">Aucune vidéo à ton nom.</li>'}</ul></div>
+  <div><b>Ton matériel et tes dates</b><ul>${mt.map(m=>`<li>${esc(m.nom)}, à rendre le ${esc(fmtD(m.retour))}</li>`).join('')}${ev.map(e=>`<li>${esc(fmtD(e.date))} : ${esc(e.titre)}</li>`).join('')}${!mt.length&&!ev.length?'<li class="mute">Rien d\'emprunté, aucune date à ton nom.</li>':''}</ul></div>
+  <div><b>Annonces</b><ul><li>${nl?`<a href="#annonces">${nl} annonce${nl>1?'s':''} à lire</a>`:'Tu as tout lu.'}</li></ul></div>`;
+}
+$('h-me-name').addEventListener('click',()=>askName());
+
+// ===== recherche =====
+function searchAll(q){
+  const n=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const k=n(q).trim();if(k.length<2)return [];
+  const hit=(...f)=>f.some(x=>n(x).includes(k));const R=[];
+  for(const e of S.events)if(hit(e.titre,e.qui,e.note))R.push(['Calendrier',e.titre,fmtD(e.date),()=>{location.hash='calendrier';cur=parse(e.date);renderCal();evForm(e)}]);
+  for(const v of S.videos)if(hit(v.titre,v.itw,v.cam,v.monteur,v.note))R.push(['Vidéos',v.titre,(ST.find(s=>s[0]===v.statut)||['',''])[1],()=>{location.hash='videos';vdForm(v)}]);
+  for(const i of S.idees)if(hit(i.titre,i.desc,i.auteur))R.push(['Idées',i.titre,i.statut,()=>{location.hash='idees';idF(i)}]);
+  for(const q2 of S.questions)if(hit(q2.texte))R.push(['Questions',q2.texte,q2.auteur,()=>{location.hash='tournages';qF(q2)}]);
+  for(const a of S.annonces)if(hit(a.titre,a.texte))R.push(['Annonces',a.titre,fmtD(a.date),()=>{location.hash='annonces';closeDlg()}]);
+  for(const c of S.cr)if(hit(c.titre,c.decisions,c.actions,c.presents))R.push(['Comptes rendus',c.titre,fmtD(c.date),()=>{location.hash='annonces';closeDlg()}]);
+  for(const m of S.membres)if(hit(m.prenom,m.role,m.pole))R.push(['Équipe',m.prenom,m.pole+(m.role?', '+m.role:''),()=>{location.hash='equipe';mbF(m)}]);
+  for(const m of S.materiel)if(hit(m.nom,m.note,m.emprunteur))R.push(['Matériel',m.nom,m.emprunteur?'emprunté par '+m.emprunteur:'disponible',()=>{location.hash='materiel';matF(m)}]);
+  for(const t of S.tutos)if(hit(t.titre,t.etapes,t.logiciel))R.push(['Tutos',t.titre,t.logiciel,()=>{location.hash='kit';closeDlg()}]);
+  for(const p of S.partenaires)if(hit(p.nom,p.note,p.qui))R.push(['Partenariats',p.nom,(PST.find(s=>s[0]===p.statut)||['',''])[1],()=>{location.hash='bureau';ptF(p)}]);
+  return R.slice(0,40);
+}
+let found=[];
+$('find-btn').addEventListener('click',()=>{onClose=null;openDlg('Rechercher','<label>Un mot, un nom, une asso<input id="fq" type="search" autocomplete="off" placeholder="Ex. : Rotaract, Lena, caméra"></label><ul class="res" id="fr"></ul>');
+  const inp=$('fq');inp.focus();
+  inp.addEventListener('input',()=>{found=searchAll(inp.value);$('fr').innerHTML=inp.value.trim().length<2?'':found.length?found.map((r,i)=>`<li><button type="button" data-fi="${i}"><b>${esc(r[1])}</b><small>${esc(r[0])}${r[2]?', '+esc(r[2]):''}</small></button></li>`).join(''):'<li class="mute" style="padding:10px 4px">Aucun résultat pour cette recherche.</li>'});
+  $('fr').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b){const r=found[+b.dataset.fi];if(r)r[3]()}});
+});
+
+
+// ===== aide générique =====
+const onEd=(el,attr,get,fn)=>$(el).addEventListener('click',e=>{const b=e.target.closest('['+attr+']');if(b){const x=get().find(y=>y.id===b.getAttribute(attr));if(x)fn(x)}});
+const showAdd=(id,ok)=>{if($(id))$(id).hidden=!ok};
+
+// ===== réussites =====
+function renderWins(){
+  const l=[...S.reussites].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,12);
+  $('wins').innerHTML=l.length?l.map(w=>`<article class="ann"><time>${esc(fmtD(w.date))}${w.auteur?', '+esc(w.auteur):''}</time><h3>${esc(w.titre)}</h3>${w.texte?`<p class="txt">${esc(w.texte)}</p>`:''}${canWrite?`<div class="foot"><span></span><button type="button" class="btn sm" data-win="${esc(w.id)}">Modifier</button></div>`:''}</article>`).join(''):'<div class="empty">Rien encore. La première réussite arrivera sûrement avec le lancement du 4 janvier.</div>';
+  showAdd('win-add',canWrite);
+}
+const winF=w=>form({title:w?'Modifier':'Nouvelle réussite',val:w||{date:TODAY,auteur:ME},fields:[{k:'titre',l:'Ce qui s\'est passé',req:1,max:140},{k:'texte',l:'Détail',t:'textarea',max:800},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'auteur',l:'Ajoutée par',max:60,half:1}],onSave:o=>save('reussites',w&&w.id,o),onDelete:w?()=>del('reussites',w.id):null});
+$('win-add').addEventListener('click',()=>winF(null));onEd('wins','data-win',()=>S.reussites,winF);
+
+// ===== FAQ =====
+function renderFaq(){
+  const l=[...S.faq].sort((a,b)=>(a.ordre||99)-(b.ordre||99)||String(a.q).localeCompare(String(b.q)));
+  $('faq').className='faq';
+  $('faq').innerHTML=l.length?l.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.r)}</p>${canWrite?`<p><button type="button" class="btn sm" data-faq="${esc(f.id)}">Modifier</button></p>`:''}</details>`).join(''):'<div class="empty">Aucune question pour l\'instant.</div>';
+  showAdd('faq-add',canWrite);
+}
+const faqF=f=>form({title:f?'Modifier la question':'Nouvelle question',val:f||{ordre:50},fields:[{k:'q',l:'Question',req:1,max:160},{k:'r',l:'Réponse',t:'textarea',req:1,rows:5,max:2000},{k:'ordre',l:'Ordre d\'affichage (petit nombre = en haut)',t:'number'}],onSave:o=>save('faq',f&&f.id,o),onDelete:f?()=>del('faq',f.id):null});
+$('faq-add').addEventListener('click',()=>faqF(null));onEd('faq','data-faq',()=>S.faq,faqF);
+
+// ===== grille Insta =====
+function renderGrid(){
+  const l=S.events.filter(e=>e.type==='poste'&&e.date>=TODAY).sort((a,b)=>(a.date+(a.heure||'')).localeCompare(b.date+(b.heure||''))).slice(0,9).reverse();
+  const tiles=l.map(e=>{const t=e.titre.toLowerCase();const k=/lundi patio/.test(t)?'live':/découvre ton asso/.test(t)?'dark':'';
+    return `<div class="tile ${k}"><span class="k">${esc(k==='live'?'Lundi Patio':k==='dark'?'Découvre ton asso':'Post')}</span><b>${esc(e.titre.replace(/^Découvre ton asso #\d+ : /i,''))}</b><span>${esc(fmtD(e.date))}</span></div>`});
+  while(tiles.length<9)tiles.push('<div class="tile empty">Pas encore prévu</div>');
+  $('grid').innerHTML=tiles.join('');
+}
+
+// ===== légendes =====
+const CG=['format','sujet','invite','itw','chute'];
+function makeCaption(){
+  const v={};for(const k of CG)v[k]=$('cg-'+k).value.trim();
+  const F={asso:'Découvre ton asso',patio:'Lundi Patio',event:'Event',autre:''}[v.format];
+  const L=[];L.push((F?F.toUpperCase()+' : ':'')+(v.sujet||'…'));
+  const who=[v.invite?'Avec '+v.invite+'.':'',v.itw?'Interview : '+v.itw+'.':''].filter(Boolean).join(' ');if(who)L.push(who);
+  if(v.chute)L.push(v.chute);
+  L.push(v.format==='patio'?'Toutes les réponses en vidéo. Rendez-vous lundi prochain à 12h30 au Patio.':v.format==='asso'?'Interview complète en vidéo, lien en bio.':'Plus d\'infos en bio.');
+  L.push('','#ESSEC #ESM'+(v.format==='patio'?' #LundiPatio':v.format==='asso'?' #DecouvreTonAsso':''));
+  $('cg-out').value=L.join('\n');
+}
+for(const k of CG)$('cg-'+k).addEventListener('input',makeCaption);$('cg-format').addEventListener('change',makeCaption);makeCaption();
+$('cg-copy').addEventListener('click',e=>copyText($('cg-out').value,e.currentTarget));
+function fillCaption(v){location.hash='videos';$('cg-format').value=FMT.some(f=>f[0]===v.format)?v.format:'autre';$('cg-sujet').value=v.titre.replace(/, avec .*$/,'');const m=v.titre.match(/, avec (.*)$/);$('cg-invite').value=m?m[1]:'';$('cg-itw').value=v.itw||'';makeCaption();setTimeout(()=>$('cg-sujet').scrollIntoView({block:'center'}),50)}
+
+// ===== check-list jour J =====
+const CHK=['Batteries chargées, plus une de rechange','Cartes mémoire vidées et formatées','Micro testé, piles neuves','Trépied et support téléphone','Autorisations de droit à l\'image imprimées, avec un stylo','La question du jour notée','Le matériel réservé dans l\'onglet Matériel','Le soir même : rushes déposés sur le Drive'];
+const chkKey='esm-chk-'+shootDates()[0];
+function renderChk(){let st={};try{st=JSON.parse(ls.get(chkKey)||'{}')}catch(e){}
+  $('chk').innerHTML=CHK.map((c,i)=>`<li><label><input type="checkbox" data-ck="${i}" ${st[i]?'checked':''}>${esc(c)}</label></li>`).join('')}
+$('chk').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;let st={};try{st=JSON.parse(ls.get(chkKey)||'{}')}catch(x){}st[c.dataset.ck]=c.checked;ls.set(chkKey,JSON.stringify(st))});
+$('chk-reset').addEventListener('click',()=>{ls.set(chkKey,'{}');renderChk()});
+
+// ===== droits à l'image =====
+function renderDroits(){
+  const l=[...S.droits].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const miss=l.filter(d=>!d.signe).length;
+  $('dr').innerHTML=l.length?`${miss?`<p style="margin-bottom:10px"><span class="tag y">${miss} autorisation${miss>1?'s':''} pas encore signée${miss>1?'s':''}</span></p>`:''}<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Personne filmée</th><th>Vidéo</th><th>Date</th><th>Signée</th></tr></thead><tbody>${l.map(d=>`<tr class="click" data-dr="${esc(d.id)}" tabindex="0"><td><b>${esc(d.personne)}</b></td><td>${esc(d.video)}</td><td>${esc(fmtD(d.date))}</td><td>${d.signe?'Oui':'<span class="tag y">Non</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucune autorisation notée pour l\'instant.</div>';
+  showAdd('dr-add',canWrite);
+}
+const drF=d=>form({title:d?d.personne:'Nouvelle autorisation',val:d||{date:TODAY},fields:[{k:'personne',l:'Personne filmée (prénom et nom)',req:1,max:80},{k:'video',l:'Vidéo',max:120,half:1},{k:'date',l:'Date du tournage',t:'date',half:1},{k:'lien',l:'Lien du document signé sur le Drive',t:'url',max:500,ph:'https://'},{k:'signe',l:'Autorisation signée',t:'check'}],onSave:o=>save('droits',d&&d.id,o),onDelete:d?()=>del('droits',d.id):null});
+$('dr-add').addEventListener('click',()=>drF(null));onEd('dr','data-dr',()=>S.droits,drF);
+
+// ===== sondages =====
+function renderPolls(){
+  const l=[...S.sondages].sort((a,b)=>(a.clos?1:0)-(b.clos?1:0)||(b.date||'').localeCompare(a.date||''));
+  $('polls').innerHTML=l.length?l.map(p=>{const opts=String(p.options||'').split('\n').map(x=>x.trim()).filter(Boolean);const vs=S.svotes.filter(v=>v.poll===p.id);const me=vs.find(v=>v.voter===VID);const myc=new Set(me&&Array.isArray(me.choix)?me.choix:[]);
+    const cnt=opts.map((_,i)=>vs.filter(v=>Array.isArray(v.choix)&&v.choix.includes(i)));const max=Math.max(1,...cnt.map(c=>c.length));
+    return `<div class="poll"><div class="row"><h3>${esc(p.question)}</h3>${canWrite?`<button type="button" class="btn sm" data-poe="${esc(p.id)}">Modifier</button>`:''}</div><p class="who">${p.multi?'Plusieurs choix possibles':'Un seul choix'}, ${vs.length} réponse${vs.length>1?'s':''}${p.clos?', <b>sondage clos</b>':''}${p.auteur?', par '+esc(p.auteur):''}</p>${opts.map((o,i)=>`<div class="opt"><button type="button" class="ob" data-pv="${esc(p.id)}|${i}" aria-pressed="${myc.has(i)}" ${p.clos||!canWrite?'disabled':''}><i style="width:${Math.round(cnt[i].length/max*100)}%"></i><span>${esc(o)}</span></button><small title="${esc(cnt[i].map(v=>v.nom).join(', '))}">${cnt[i].length} ${cnt[i].length>1?'voix':'voix'}</small></div>`).join('')}${vs.length?`<p class="who" style="margin-top:8px">Ont répondu : ${esc(vs.map(v=>v.nom).join(', '))}</p>`:''}</div>`}).join(''):'<div class="empty">Aucun sondage pour l\'instant.</div>';
+  showAdd('po-add',canWrite);
+}
+const poF=p=>form({title:p?'Modifier le sondage':'Nouveau sondage',val:p||{auteur:ME},fields:[{k:'question',l:'Question',req:1,max:160,ph:'Ex. : Quel soir pour la réunion de rentrée ?'},{k:'options',l:'Choix (un par ligne)',t:'textarea',req:1,rows:5,max:1500,ph:'Lundi 4 janv., 19h\nMardi 5 janv., 19h'},{k:'multi',l:'Plusieurs choix possibles (pour des disponibilités)',t:'check'},{k:'clos',l:'Sondage clos',t:'check'},{k:'auteur',l:'Créé par',max:60}],onSave:o=>save('sondages',p&&p.id,{...o,date:p&&p.date||TODAY}),onDelete:p?()=>del('sondages',p.id):null});
+$('po-add').addEventListener('click',()=>poF(null));
+$('polls').addEventListener('click',e=>{const ed=e.target.closest('[data-poe]');if(ed){const p=S.sondages.find(x=>x.id===ed.dataset.poe);if(p)poF(p);return}
+  const b=e.target.closest('[data-pv]');if(!b)return;const [pid,ix]=b.dataset.pv.split('|');const i=+ix;const p=S.sondages.find(x=>x.id===pid);if(!p)return;
+  needName(()=>{const doc=pid+'_'+VID;const me=S.svotes.find(v=>v.id===doc);let ch=me&&Array.isArray(me.choix)?[...me.choix]:[];
+    if(p.multi)ch=ch.includes(i)?ch.filter(x=>x!==i):[...ch,i];else ch=ch.includes(i)?[]:[i];
+    b.disabled=true;(ch.length?save('svotes',doc,{poll:pid,voter:VID,nom:ME,choix:ch}):del('svotes',doc)).catch(x=>alertBox(wErr(x))).finally(()=>{b.disabled=false})})});
+
+// ===== ordre du jour =====
+function renderOdj(){
+  const l=S.odj.filter(o=>isD(o.reunion)&&o.reunion>=TODAY).sort((a,b)=>a.reunion.localeCompare(b.reunion)||(a.traite?1:0)-(b.traite?1:0));
+  const g={};for(const o of l)(g[o.reunion]=g[o.reunion]||[]).push(o);
+  $('odj').innerHTML=l.length?Object.entries(g).map(([d,os])=>`<div class="poll"><h3>Réunion du ${esc(fmtD(d))}</h3><ul class="up">${os.map(o=>`<li><span>${canWrite?`<input type="checkbox" data-ojc="${esc(o.id)}" ${o.traite?'checked':''} aria-label="Point traité">`:''}</span><div style="${o.traite?'text-decoration:line-through;color:var(--mute)':''}"><b>${esc(o.point)}</b>${o.auteur?`<div class="who">Proposé par ${esc(o.auteur)}</div>`:''}</div></li>`).join('')}</ul></div>`).join(''):'<div class="empty">Aucun point prévu pour une prochaine réunion.</div>';
+  $('odj').querySelectorAll('.up li').forEach(li=>li.style.gridTemplateColumns='36px minmax(0,1fr)');
+  showAdd('oj-add',canWrite);
+}
+$('oj-add').addEventListener('click',()=>{const last=S.odj.filter(o=>isD(o.reunion)&&o.reunion>=TODAY).map(o=>o.reunion).sort()[0];form({title:'Nouveau point',val:{reunion:last||TODAY,auteur:ME},fields:[{k:'point',l:'Point à aborder',req:1,max:200},{k:'reunion',l:'Réunion du',t:'date',req:1,half:1},{k:'auteur',l:'Proposé par',max:60,half:1}],onSave:o=>save('odj',null,{...o,traite:false})})});
+$('odj').addEventListener('change',e=>{const c=e.target.closest('[data-ojc]');if(!c)return;const o=S.odj.find(x=>x.id===c.dataset.ojc);if(o)save('odj',o.id,{...o._raw,traite:c.checked}).catch(x=>alertBox(wErr(x)))});
+
+// ===== suggestions =====
+function renderSug(){
+  const all=[];for(const d of S.sug)for(const it of (Array.isArray(d.items)?d.items:[]))all.push({...it,mine:d.id===UID});
+  all.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  $('sg-list').innerHTML=isAdmin?(all.length?`<h3 style="margin:20px 0 6px">Suggestions reçues (${all.length})</h3><ul class="up">${all.map(it=>`<li><time>${esc(fmtD(String(it.date||'').slice(0,10)))}</time><div>${esc(it.texte)}</div></li>`).join('')}</ul>`:'<p class="mute" style="margin-top:14px">Aucune suggestion reçue pour l\'instant.</p>'):(all.length?`<p class="mute" style="margin-top:10px">Tu as envoyé ${all.length} suggestion${all.length>1?'s':''}.</p>`:'');
+  const ok=canWrite&&!!UID;$('sg-send').disabled=!ok;$('sg-t').disabled=!ok;
+}
+$('sg-send').addEventListener('click',async()=>{const t=$('sg-t').value.trim();if(!t||!UID||!db)return;const b=$('sg-send');b.disabled=true;
+  try{const ref=db.doc('suggestions/'+UID);const cur=await ref.get();const items=cur.exists&&Array.isArray((cur.data()||{}).items)?[...cur.data().items]:[];items.push({texte:t.slice(0,1500),date:new Date().toISOString().slice(0,10)});await ref.set({items:items.slice(-50)});$('sg-t').value='';$('sg-ok').textContent='Envoyé au bureau.';setTimeout(()=>{$('sg-ok').textContent=''},3000)}
+  catch(x){alertBox(wErr(x))}finally{b.disabled=false}});
+
+// ===== veille =====
+function renderVeille(){
+  const l=[...S.veille].sort((a,b)=>String(a.compte).localeCompare(String(b.compte)));
+  $('vl').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Compte</th><th>Où</th><th>Ce qu'on aime</th><th>Ajouté par</th></tr></thead><tbody>${l.map(v=>{const u=safeUrl(v.lien);return `<tr class="click" data-vl="${esc(v.id)}" tabindex="0"><td><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(v.compte)}</a>`:esc(v.compte)}</b></td><td>${esc(v.plateforme)}</td><td>${esc(v.aime)}</td><td>${esc(v.auteur)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Aucun compte pour l\'instant. Ajoute les médias étudiants que tu suis.</div>';
+  showAdd('vl-add',canWrite);
+}
+const vlF=v=>form({title:v?v.compte:'Nouveau compte',val:v||{plateforme:'Instagram',auteur:ME},fields:[{k:'compte',l:'Nom du compte',req:1,max:80,ph:'Ex. : @le_media_d_une_autre_ecole'},{k:'plateforme',l:'Plateforme',t:'select',o:['Instagram','TikTok','YouTube','Autre'].map(x=>[x,x]),half:1},{k:'auteur',l:'Ajouté par',max:60,half:1},{k:'lien',l:'Lien',t:'url',max:300,ph:'https://'},{k:'aime',l:'Ce qu\'on aime chez eux',t:'textarea',rows:3,max:600}],onSave:o=>save('veille',v&&v.id,o),onDelete:v?()=>del('veille',v.id):null});
+$('vl-add').addEventListener('click',()=>vlF(null));$('vl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-vl]');if(r){const v=S.veille.find(x=>x.id===r.dataset.vl);if(v)vlF(v)}});
+
+// ===== objectifs du mois =====
+function renderObj(){
+  const l=[...S.objectifs].filter(o=>/^\d{4}-\d{2}$/.test(o.mois||'')).sort((a,b)=>b.mois.localeCompare(a.mois));
+  const nm=m=>{const [y,mo]=m.split('-').map(Number);return MOIS[mo-1]+' '+y};
+  $('obj').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Mois</th><th class="n">Abonnés</th><th class="n">Posts</th><th class="n">Vidéos postées</th><th>Note</th></tr></thead><tbody>${l.map(o=>{
+    const st=S.stats.filter(x=>(x.semaine||'').startsWith(o.mois)).sort((a,b)=>a.semaine.localeCompare(b.semaine));const ab=st.length?st[st.length-1].abonnes:null;const po=st.reduce((s,x)=>s+(Number(x.posts)||0),0);
+    const vd=S.videos.filter(v=>v.statut==='posted'&&(v.sortie||'').startsWith(o.mois)).length;
+    const cell=(real,goal,known)=>goal?`${known?nf(real):'?'} sur ${nf(goal)}${known&&real>=goal?'':' '}${known&&real>=goal?' <b>(atteint)</b>':''}`:'';
+    return `<tr class="${isAdmin?'click':''}" data-ob="${esc(o.id)}" tabindex="${isAdmin?0:-1}"><td><b>${esc(nm(o.mois))}</b></td><td class="n">${cell(ab,o.c_abonnes,ab!=null)}</td><td class="n">${cell(po,o.c_posts,st.length>0)}</td><td class="n">${cell(vd,o.c_videos,true)}</td><td>${esc(o.note)}</td></tr>`}).join('')}</tbody></table></div><p class="hyp">Le « ? » veut dire qu'aucune stat n'a encore été saisie pour ce mois.</p>`:`<div class="empty">Aucun objectif fixé.${isAdmin?' Commence par janvier : abonnés, posts et vidéos visés.':''}</div>`;
+  showAdd('ob-add',isAdmin);
+}
+const obF=o=>form({title:o?'Objectifs':'Nouveaux objectifs',val:o||{mois:TODAY.slice(0,7)},fields:[{k:'mois',l:'Mois (AAAA-MM)',req:1,max:7,ph:'2027-01'},{k:'c_abonnes',l:'Abonnés visés en fin de mois',t:'number',half:1},{k:'c_posts',l:'Posts visés',t:'number',half:1},{k:'c_videos',l:'Vidéos postées visées',t:'number',half:1},{k:'note',l:'Note',max:200,half:1}],onSave:x=>{if(!/^\d{4}-\d{2}$/.test(x.mois))throw new Error('mois');return save('objectifs',o&&o.id,x)},onDelete:o?()=>del('objectifs',o.id):null});
+$('ob-add').addEventListener('click',()=>obF(null));$('obj').addEventListener('click',e=>{if(!isAdmin)return;const r=e.target.closest('[data-ob]');if(r){const o=S.objectifs.find(x=>x.id===r.dataset.ob);if(o)obF(o)}});
+
+// ===== annuaire des assos =====
+const AST=['Pas encore contactée','Contactée','Interview prévue','Interview tournée','Vidéo publiée'].map(x=>[x,x]);
+function renderAssos(){
+  const l=[...S.assos].sort((a,b)=>String(a.nom).localeCompare(String(b.nom)));
+  $('assos').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Asso</th><th>Président ou présidente</th><th>Instagram</th><th>Où on en est</th></tr></thead><tbody>${l.map(a=>`<tr class="click" data-as="${esc(a.id)}" tabindex="0"><td><b>${esc(a.nom)}</b>${a.note?`<div class="who">${esc(a.note)}</div>`:''}</td><td>${esc(a.president)}</td><td>${esc(a.insta)}</td><td>${esc(a.statut)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucune asso pour l\'instant.</div>';
+  showAdd('as-add',canWrite);
+}
+const asF=a=>form({title:a?a.nom:'Nouvelle asso',val:a||{statut:'Pas encore contactée'},fields:[{k:'nom',l:'Nom de l\'asso',req:1,max:80},{k:'president',l:'Président ou présidente',max:80,half:1},{k:'insta',l:'Compte Instagram',max:60,half:1,ph:'@'},{k:'statut',l:'Où on en est',t:'select',o:AST},{k:'note',l:'Note',t:'textarea',rows:2,max:500}],onSave:o=>save('assos',a&&a.id,o),onDelete:a?()=>del('assos',a.id):null});
+$('as-add').addEventListener('click',()=>asF(null));onEd('assos','data-as',()=>S.assos,asF);
+
+// ===== passation =====
+function renderPass(){
+  const l=[...S.passation].sort((a,b)=>String(a.poste).localeCompare(String(b.poste)));
+  $('pass').innerHTML=l.length?`<div class="cards">${l.map(p=>`<div class="card"><h3>${esc(p.poste)}</h3><p class="mute">${esc(String(p.contenu||'').slice(0,160))}${String(p.contenu||'').length>160?'…':''}</p><div class="act"><button type="button" class="btn sm" data-ps="${esc(p.id)}">${canWrite?'Lire et compléter':'Lire'}</button></div></div>`).join('')}</div>`:'<div class="empty">Aucune fiche pour l\'instant. Une fiche par poste : président, VP, secrétaire, trésorier et chaque head.</div>';
+  showAdd('ps-add',canWrite);
+}
+const psF=p=>form({title:p?p.poste:'Nouvelle fiche',val:p||{},fields:[{k:'poste',l:'Poste',req:1,max:80,ph:'Ex. : Trésorier'},{k:'contenu',l:'Ce qu\'il faut savoir (accès, contacts utiles, calendrier, pièges)',t:'textarea',rows:12,max:6000},{k:'auteur',l:'Écrit par',max:60}],onSave:o=>save('passation',p&&p.id,o),onDelete:p?()=>del('passation',p.id):null});
+$('ps-add').addEventListener('click',()=>psF(null));onEd('pass','data-ps',()=>S.passation,psF);
+
+// ===== journal / fanzine =====
+const FZS=['Idée','En rédaction','À relire','Prêt','Publié'].map(x=>[x,x]);
+function renderFz(){
+  const ord=x=>{const i=FZS.findIndex(s=>s[0]===x);return i<0?0:i};
+  const l=[...S.fanzine].sort((a,b)=>(Number(b.numero)||0)-(Number(a.numero)||0)||ord(a.statut)-ord(b.statut)||String(a.titre).localeCompare(String(b.titre)));
+  $('fz').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Article</th><th>Rubrique</th><th>Auteur</th><th class="n">Numéro</th><th>Étape</th></tr></thead><tbody>${l.map(a=>`<tr class="click" data-fz="${esc(a.id)}" tabindex="0"><td><b>${esc(a.titre)}</b></td><td>${esc(a.rubrique)}</td><td>${esc(a.auteur)}</td><td class="n">${a.numero?esc(a.numero):''}</td><td>${a.statut==='À relire'?'<span class="tag y">À relire</span>':esc(a.statut||'Idée')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun article pour l\'instant. Propose le premier sujet du fanzine du Patio.</div>';
+  showAdd('fz-add',canWrite);
+}
+const fzF=a=>form({title:a?a.titre:'Nouvel article',val:a||{statut:'Idée',auteur:ME},fields:[{k:'titre',l:'Titre ou sujet',req:1,max:140},{k:'rubrique',l:'Rubrique',max:60,half:1,ph:'Ex. : portrait, enquête, billet'},{k:'numero',l:'Numéro du fanzine',t:'number',half:1},{k:'auteur',l:'Auteur',max:60,half:1},{k:'statut',l:'Étape',t:'select',o:FZS,half:1},{k:'texte',l:'Texte ou plan',t:'textarea',rows:8,max:12000},{k:'lien',l:'Lien vers le document (Google Docs…)',t:'url',max:500,ph:'https://'}],onSave:o=>save('fanzine',a&&a.id,o),onDelete:a?()=>del('fanzine',a.id):null});
+$('fz-add').addEventListener('click',()=>fzF(null));onEd('fz','data-fz',()=>S.fanzine,fzF);
+
+for(const id of ['dr','vl','obj','assos','fz'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))e.target.click()});
+
+
+// ===== écran d'accueil =====
+(()=>{const box=$('inst'),how=$('inst-how'),URL_QG=location.origin+location.pathname;
+ const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua),mobile=ios||android;
+ let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+ if(!ls.get('esm-home-ok')&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))box.hidden=false;
+ const steps=ios?`<p><b>Sur iPhone</b>, ouvre d'abord le lien dans <b>Safari</b>.</p><ol class="steps-n"><li>Touche le bouton <b>Partager</b>, le carré avec une flèche vers le haut, en bas de l'écran.</li><li>Descends et choisis <b>Sur l'écran d'accueil</b>.</li><li>Garde le nom « QG ESM » et touche <b>Ajouter</b>.</li></ol>`
+  :android?`<p><b>Sur Android</b>, dans <b>Chrome</b> :</p><ol class="steps-n"><li>Touche le menu en haut à droite (les trois points).</li><li>Choisis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'appli</b>.</li><li>Confirme avec <b>Ajouter</b>.</li></ol>`
+  :`<p>Fais-le depuis ton téléphone : copie le lien, envoie-le-toi, ouvre-le sur ton portable et touche de nouveau ce bouton.</p><p class="mute">Sur ordinateur, tu peux aussi le mettre dans tes favoris.</p>`;
+ $('inst-go').addEventListener('click',async()=>{
+  if(dp){try{dp.prompt();const r=await dp.userChoice;dp=null;if(r&&r.outcome==='accepted'){ls.set('esm-home-ok','1');box.hidden=true;return}}catch(x){}}
+  how.innerHTML=steps+`<p style="margin-top:10px"><button type="button" class="btn sm" id="inst-cp">Copier le lien du QG</button> <span class="copied" id="inst-ok" aria-live="polite"></span></p>`;how.hidden=false;
+  $('inst-cp').addEventListener('click',e=>copyText(URL_QG,e.currentTarget));});
+ $('inst-no').addEventListener('click',()=>{ls.set('esm-home-ok','1');box.hidden=true});
+})();
+const RC={events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:renderTeam,kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+// rendu
+function renderAll(){renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+renderAll();
+const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
+
+(async()=>{
+  try{db=window.claude&&await window.claude.use('db')}catch(e){}
+  if(!db){canWrite=false;setSt("Les données partagées ne sont pas disponibles : le site n'est pas encore relié à sa base. Recharge la page plus tard.");renderAll();return}
+  try{usr=await window.claude.use('user')}catch(e){}
+  if(usr){try{if(await usr.can('data.write')===false)canWrite=false;isAdmin=!!(await usr.canEdit())}catch(e){}}
+  if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
+  if(usr){try{UID=await usr.id()}catch(e){}}
+  renderAll();
+  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',contribs:'contribs',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',odj:'odj',suggestions:'sug',veille:'veille',reussites:'reussites',faq:'faq',config:'cfg',objectifs:'objectifs',assos:'assos',passation:'passation',fanzine:'fanzine'};
+  const total=Object.keys(map).length;let ok=0;
+  const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
+  const txt=['titre','nom','prenom','date','heure','type','qui','note','statut','format','itw','cam','monteur','sortie','lien','retours','role','emprunteur','retour','desc','auteur','idee','voter','annonce','texte','pole','cat','url','assetId','semaine','meilleur','choisie','q','detail','logiciel','niveau','etapes','presents','decisions','actions','interlocuteur','relance','libelle','sens','categorie','personne','question','options','reunion','point','compte','plateforme','aime','r','mois','president','insta','poste','contenu','rubrique','lieu','script','tournage','debut'];
+  for(const [c,key] of Object.entries(map)){
+    db.collection(c).onSnapshot(snap=>{
+      S[key]=snap.docs.map(d=>{const x=d.data()||{},o={id:d.id};for(const k in x){const v=x[k];o[k]=typeof v==='string'||typeof v==='number'||typeof v==='boolean'||Array.isArray(v)?v:''}for(const k of txt)o[k]=x[k]==null?'':String(x[k]);o.valide=x.valide===true;o.epingle=x.epingle===true;o.taille=Number(x.taille)||0;for(const k of ['abonnes','vues','posts','montant','ordre','numero','c_abonnes','c_posts','c_videos'])o[k]=Number(x[k])||0;
+        o._raw=x;o.titre=o.titre||'Sans titre';o.nom=o.nom||(c==='inscriptions'||c==='lus'?'?':'Sans nom');o.prenom=o.prenom||'?';return o});
+      if(c==='events')S.events=S.events.filter(e=>isD(e.date));
+      if(!snap.metadata.fromCache&&!loaded[c]){loaded[c]=1;if(++ok===total){clearTimeout(timer);setSt(canWrite?'Données partagées : ce que tu ajoutes ou modifies est visible tout de suite par tous les membres.':'Tu es en lecture seule. Pour modifier, demande à Ya de te passer en « Contributeur ».')}}
+      if(!dlg.open)(RC[c]||renderAll)();
+    },()=>{clearTimeout(timer);setSt("Les données ne sont plus joignables. Recharge la page plus tard.")});
+  }
+})();
+}
+</script>
+</body>
+</html>

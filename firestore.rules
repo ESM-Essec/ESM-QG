@@ -1,0 +1,37 @@
+rules_version = '2';
+// Règles de sécurité du QG ESM.
+// Avant de publier : remplace CODE_A_CHANGER (ligne "codeOk") par le code d'accès que tu donneras aux membres.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMember() { return signedIn() && exists(/databases/$(database)/documents/acces/$(request.auth.uid)); }
+    function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function codeOk()   { return request.resource.data.code == 'CODE_A_CHANGER'; }
+
+    // Accès : chaque personne crée sa fiche une fois, avec le bon code.
+    match /acces/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, delete: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid && codeOk();
+    }
+    // Bureau : se gère uniquement depuis la console Firebase.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+    // Boîte à suggestions : chacun écrit la sienne, seul le bureau lit tout.
+    match /suggestions/{uid} {
+      allow read: if isAdmin() || (isMember() && request.auth.uid == uid);
+      allow write: if isMember() && request.auth.uid == uid;
+    }
+    // Le reste : le bureau seul modifie annonces, kit, budget, config et objectifs ;
+    // les membres lisent tout et modifient les autres collections.
+    function adminOnly(c) { return c in ['annonces', 'kit', 'budget', 'config', 'objectifs']; }
+    function hidden(c)    { return c in ['acces', 'admins', 'suggestions']; }
+    match /{c}/{id} {
+      allow read: if isMember() && !hidden(c);
+      allow write: if !hidden(c) && ((adminOnly(c) && isAdmin()) || (!adminOnly(c) && isMember()));
+    }
+  }
+}

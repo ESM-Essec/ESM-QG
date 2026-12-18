@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Import des données du QG</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="qg.js"></script>
+<style>body{font:16px/1.5 Archivo,sans-serif;color:#141414;max-width:640px;margin:40px auto;padding:0 20px}h1{font:400 30px 'Archivo Black',sans-serif;text-transform:uppercase}button{font:700 16px Archivo,sans-serif;min-height:48px;padding:0 18px;border:2px solid #141414;border-radius:8px;background:#FFE600;cursor:pointer}pre{white-space:pre-wrap;border-top:2px solid #141414;padding-top:12px}</style>
+</head>
+<body>
+<h1>Import des données</h1>
+<p>À faire une seule fois, par un membre du bureau, après la mise en ligne. Choisis le fichier <b>donnees-initiales.json</b> envoyé par Claude. Les éléments déjà présents ne sont pas écrasés.</p>
+<p><input type="file" id="f" accept=".json,application/json"></p>
+<button type="button" id="go" disabled>Importer</button>
+<pre id="log"></pre>
+<script>
+(async()=>{
+  const log=t=>{document.getElementById('log').textContent+=t+'\n'};
+  const db=await window.claude.use('db'),usr=await window.claude.use('user');
+  if(!db){log("Le site n'est pas encore relié à Firebase (config.js).");return}
+  if(!(await usr.canEdit())){log("Seul un membre du bureau (liste « admins ») peut importer.");return}
+  const b=document.getElementById('go');b.disabled=false;
+  b.onclick=async()=>{b.disabled=true;
+    const f=document.getElementById('f').files[0];if(!f){log('Choisis d\'abord le fichier.');b.disabled=false;return}
+    let data;try{data=JSON.parse(await f.text())}catch(e){log('Ce fichier n\'est pas lisible.');b.disabled=false;return}
+    let n=0,skip=0;
+    for(const [c,docs] of Object.entries(data)){
+      for(const [id,d] of Object.entries(docs)){
+        try{const ref=db.collection(c).doc(id);if((await ref.get()).exists){skip++;continue}await ref.set(d);n++}
+        catch(e){log('Erreur sur '+c+'/'+id+' : '+(e.code||e.message))}
+      }
+      log(c+' : fait');
+    }
+    log('\nTerminé : '+n+' éléments importés, '+skip+' déjà présents.');
+  };
+})();
+</script>
+</body>
+</html>
