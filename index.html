@@ -72,6 +72,7 @@ label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
 .todo{list-style:none;padding:0;margin:14px 0 0;border-top:2px solid var(--line)}
 .todo li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--soft)}
 .box{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:4px;margin-top:2px}
+.todo .ck{width:22px;height:22px;padding:0;border:2.5px solid var(--ink);border-radius:4px;margin-top:2px;background:#fff;cursor:pointer;font:700 14px/1 Archivo,sans-serif;color:var(--ink)}.todo .ck[disabled]{cursor:default}.todo .ck.on{background:var(--y)}.todo li .bd{font-size:15px;color:#444;margin-top:2px;white-space:pre-line}.todo li .ed{background:none;border:0;padding:0;margin-left:8px;font:600 13px Archivo,sans-serif;text-decoration:underline;cursor:pointer;color:#555}.done-buts{margin-top:14px}.done-buts summary{cursor:pointer;font-weight:700}.done-buts .todo b{text-decoration:line-through}
 .who{font-size:14px;color:var(--mute);margin-top:2px}
 .home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .up{list-style:none;margin:12px 0 0;padding:0}
@@ -304,8 +305,8 @@ input,select,textarea{border-radius:4px}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261218214027"></script>
-<script src="qg.js?v=20261218214027"></script>
+<script src="config.js?v=20261218214450"></script>
+<script src="qg.js?v=20261218214450"></script>
 </head>
 <body>
 
@@ -343,13 +344,9 @@ input,select,textarea{border-radius:4px}
       <div class="count"><span class="n" id="jj">J-20</span><span class="l" id="jl">avant le lancement sur Insta</span></div>
     </div>
     <div>
-      <h3>À faire cette semaine <span class="mute" style="font-weight:600">(14 au 20 déc.)</span></h3>
-      <ul class="todo">
-        <li><span class="box"></span><div><b>Lister le noyau dur</b> (5 à 10 personnes) et répartir les rôles.<div class="who">Bureau, piloté par Ya</div></div></li>
-        <li><span class="box"></span><div><b>Valider qui reste et qui part.</b> Message aux partants avant le 28 déc.<div class="who">Bureau</div></div></li>
-        <li><span class="box"></span><div><b>Nommer le référent montage</b>, qui formera le pôle.<div class="who">Bureau</div></div></li>
-        <li><span class="box"></span><div><b>Faire le retour DA à Charles.</b><div class="who">Ya</div></div></li>
-      </ul>
+      <div class="head" style="margin:0"><h3>Nos objectifs</h3><button type="button" class="btn sm y" id="but-add" hidden>+ Nouvel objectif</button></div>
+      <ul class="todo" id="buts"></ul>
+      <details class="done-buts" id="buts-done-wrap" hidden><summary id="buts-done-sum">Objectifs atteints</summary><ul class="todo" id="buts-done"></ul></details>
     </div>
   </div></div>
   <div class="band" style="padding-top:0"><div class="wrap">
@@ -605,7 +602,7 @@ let ME=ls.get('esm-nom')||'';
 let VID=ls.get('esm-vid');if(!VID){VID='v'+Math.random().toString(36).slice(2,12);ls.set('esm-vid',VID)}
 const meBtn=$('me-btn');const showMe=()=>{meBtn.textContent=ME||'Ton prénom ?'};showMe();
 
-const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[]};
+const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[],buts:[]};
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
 
 // onglets
@@ -1264,9 +1261,27 @@ for(const id of ['dr','vl','obj','assos','fz'])$(id).addEventListener('keydown',
   $('inst-cp').addEventListener('click',e=>copyText(URL_QG,e.currentTarget));});
  $('inst-no').addEventListener('click',()=>{ls.set('esm-home-ok','1');box.hidden=true});
 })();
-const RC={events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:renderTeam,kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+
+// ===== objectifs de l'accueil =====
+function renderButs(){
+  const all=[...S.buts].sort((a,b)=>(Number(a.ordre)||0)-(Number(b.ordre)||0)||String(a.date).localeCompare(String(b.date)));
+  const todo=all.filter(b=>b._raw.fait!==true),done=all.filter(b=>b._raw.fait===true).sort((a,b)=>String(b._raw.faitLe||'').localeCompare(String(a._raw.faitLe||'')));
+  const li=b=>`<li><button type="button" class="ck${b._raw.fait===true?' on':''}" data-bck="${esc(b.id)}" aria-label="${b._raw.fait===true?'Remettre en cours':'Marquer comme fait'} : ${esc(b.titre)}" ${isAdmin?'':'disabled'}>${b._raw.fait===true?'✓':''}</button><div><b>${esc(b.titre)}</b>${isAdmin?`<button type="button" class="ed" data-bed="${esc(b.id)}">Modifier</button>`:''}${b._raw.description?`<div class="bd">${esc(b._raw.description)}</div>`:''}${b._raw.fait===true&&b._raw.faitLe?`<div class="who">Atteint le ${esc(fmtD(String(b._raw.faitLe).slice(0,10)))}</div>`:''}</div></li>`;
+  $('buts').innerHTML=todo.length?todo.map(li).join(''):`<li style="display:block"><span class="mute">${db?'Aucun objectif en cours.'+(isAdmin?' Ajoute le premier avec le bouton ci-dessus.':''):'Chargement…'}</span></li>`;
+  $('buts-done-wrap').hidden=!done.length;$('buts-done-sum').textContent=`Objectifs atteints (${done.length})`;$('buts-done').innerHTML=done.map(li).join('');
+  $('but-add').hidden=!isAdmin;
+}
+const butF=b=>form({title:b?b.titre:'Nouvel objectif',val:b?{titre:b.titre,description:b._raw.description||''}:{},fields:[{k:'titre',l:'Titre',req:1,max:120,ph:'Ex. : Lister le noyau dur'},{k:'description',l:'Description',t:'textarea',rows:4,max:1000,ph:'Qui s\'en occupe, pour quand, comment'}],
+  onSave:async o=>{await save('buts',b&&b.id,b?{...b._raw,...o}:{...o,fait:false,auteur:ME||'',date:new Date().toISOString()})},
+  onDelete:b?async()=>{await del('buts',b.id)}:null});
+$('but-add').addEventListener('click',()=>butF(null));
+for(const id of ['buts','buts-done'])$(id).addEventListener('click',async e=>{if(!isAdmin)return;
+  const c=e.target.closest('[data-bck]');if(c){const b=S.buts.find(x=>x.id===c.dataset.bck);if(!b)return;c.disabled=true;const f=b._raw.fait!==true;
+    try{await save('buts',b.id,{...b._raw,fait:f,faitLe:f?new Date().toISOString():''})}catch(x){alertBox(wErr(x));c.disabled=false}return}
+  const m=e.target.closest('[data-bed]');if(m){const b=S.buts.find(x=>x.id===m.dataset.bed);if(b)butF(b)}});
+const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:renderTeam,kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
-function renderAll(){renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+function renderAll(){renderButs();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
@@ -1278,7 +1293,8 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',contribs:'contribs',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',odj:'odj',suggestions:'sug',veille:'veille',reussites:'reussites',faq:'faq',config:'cfg',objectifs:'objectifs',assos:'assos',passation:'passation',fanzine:'fanzine'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',contribs:'contribs',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',odj:'odj',suggestions:'sug',veille:'veille',reussites:'reussites',faq:'faq',config:'cfg',objectifs:'objectifs',assos:'assos',passation:'passation',fanzine:'fanzine',buts:'buts'};
+  if(!isAdmin)delete map.suggestions;
   const total=Object.keys(map).length;let ok=0;
   const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
   const txt=['titre','nom','prenom','date','heure','type','qui','note','statut','format','itw','cam','monteur','sortie','lien','retours','role','emprunteur','retour','desc','auteur','idee','voter','annonce','texte','pole','cat','url','assetId','semaine','meilleur','choisie','q','detail','logiciel','niveau','etapes','presents','decisions','actions','interlocuteur','relance','libelle','sens','categorie','personne','question','options','reunion','point','compte','plateforme','aime','r','mois','president','insta','poste','contenu','rubrique','lieu','script','tournage','debut'];
