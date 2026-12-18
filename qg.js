@@ -20,7 +20,7 @@
   try { db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
 
   const css = `
-  #gate{position:fixed;inset:0;z-index:1000;background:#F1EEE6;color:#141414;display:grid;place-items:center;overflow-y:auto;padding:32px 20px;box-sizing:border-box;font:16px/1.5 Archivo,system-ui,sans-serif}
+  #gate{position:fixed;inset:0;z-index:1000;background:#F1EEE6;color:#141414;display:grid;place-items:center;overflow-y:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 20px calc(32px + env(safe-area-inset-bottom,0px));box-sizing:border-box;font:16px/1.5 Archivo,system-ui,sans-serif}
   #gate .gbox{max-width:400px;width:100%;text-align:center}#gate .gbox>*{margin-left:auto;margin-right:auto}#gate label{text-align:left}#gate .gbox:before{content:'';display:block;width:64px;border-top:4px solid #141414;margin:0 auto 20px}
   #gate h1{letter-spacing:0;font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px}
   #gate h1 span{background:#FFE600;padding:0 4px}#gate .gbox:after{content:'';display:block;width:10px;height:10px;border-radius:50%;background:#FF4F9A;margin:22px auto 0}
