@@ -35,7 +35,7 @@ p{margin:0}
 .status{font-size:13px;color:var(--mute);margin-top:14px}
 .empty{border:2px dashed var(--mute);border-radius:10px;padding:18px;color:var(--mute);text-align:center;font-size:15px}
 
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-inline:max(5vw,16px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top,0px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-inline:max(5vw,16px,env(safe-area-inset-left));padding-top:var(--sat,env(safe-area-inset-top,0px))}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
 .logo{font:400 26px/1 'Archivo Black',Archivo,sans-serif;letter-spacing:-.02em;flex:none;text-decoration:none}
@@ -324,14 +324,23 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 <meta name="apple-mobile-web-app-title" content="QG ESM">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F1EEE6">
+<script>
+// Appli installée sur Android (Samsung Internet notamment) : la page peut passer sous la barre d'état sans que le navigateur donne sa hauteur.
+(function(){function fix(){try{var st=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;var r=document.documentElement;if(!st){r.style.removeProperty('--sat');return}
+var p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden';document.documentElement.appendChild(p);var env=p.getBoundingClientRect().height;p.remove();
+if(env>0){r.style.removeProperty('--sat');return}
+var sh=Math.max(screen.height,screen.width)===window.innerHeight||Math.abs(screen.height-window.innerHeight)<20&&window.innerWidth<window.innerHeight;
+if(sh||/SamsungBrowser/.test(navigator.userAgent))r.style.setProperty('--sat','32px')}catch(e){}}
+fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})();
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=1797636500"></script>
-<script src="qg.js?v=1797636500"></script>
+<script src="config.js?v=1797637149"></script>
+<script src="qg.js?v=1797637149"></script>
 </head>
 <body>
 
