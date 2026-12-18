@@ -3,7 +3,13 @@ rules_version = '2';
 // Avant de publier : remplace CODE_A_CHANGER (ligne "codeOk") par le code d'accès que tu donneras aux membres.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
+    // Seules les adresses @essec.edu vérifiées entrent.
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('.*@essec[.]edu$')
+        && request.auth.token.email_verified == true;
+    }
     function isMember() { return signedIn() && exists(/databases/$(database)/documents/acces/$(request.auth.uid)); }
     function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function codeOk()   { return request.resource.data.code == 'CODE_A_CHANGER'; }
