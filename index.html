@@ -336,6 +336,11 @@ input,select,textarea{border-radius:4px}
 nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 .note{font:600 24px/1.1 Caveat,cursive;color:var(--ink);transform:rotate(-3deg);display:inline-block}
+.pres{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.pres li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pres time{font-weight:700}.pres .who{font-size:13px;color:var(--mute)}.pres .rb{display:flex;gap:6px}.pres .rb button{font:700 14px Archivo,sans-serif;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.pres .rb button[aria-pressed=true]{background:var(--y)}.pres .rb button.no[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.pres li{grid-template-columns:minmax(0,1fr)}}
+.dash td.k{font-weight:700}.dash .relance{font-weight:700;box-shadow:inset 0 -2px 0 var(--rose)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="apple-mobile-web-app-title" content="QG ESM">
@@ -357,8 +362,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
 <script src="vendor/firebase-messaging-compat.js"></script>
-<script src="config.js?v=1797678150"></script>
-<script src="qg.js?v=1797678150"></script>
+<script src="config.js?v=1797686288"></script>
+<script src="qg.js?v=1797686288"></script>
 </head>
 <body>
 
@@ -371,6 +376,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
     <a href="#videos">Vidéos</a>
     <a href="#tournages">Tournages</a>
     <a href="#materiel">Matériel</a>
+    <a href="#banque">Banque</a>
     <a href="#idees">Idées</a>
     <a href="#journal">Journal</a>
     <a href="#annonces">Annonces</a>
@@ -394,7 +400,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <div class="tb-sheet" id="tb-sheet" hidden><div class="tb-back" data-close></div><div class="tb-panel" role="dialog" aria-label="Tous les onglets">
   <div class="tb-head"><b>Tous les onglets</b><button type="button" class="btn sm" data-close>Fermer</button></div>
   <div class="tb-grid">
-    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
+    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#banque">Banque</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
   </div></div></div>
 
 <main>
@@ -492,6 +498,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="calendrier" class="band" hidden><div class="wrap">
+  <div class="sub" style="margin:0 0 28px"><div class="head"><div><h2>Qui vient ?</h2><p class="lede">Les rendez-vous des 3 prochaines semaines. Réponds en un geste pour que les organisateurs sachent qui sera là.</p></div></div><div id="pres"></div></div>
   <p class="intro"><b>Pour tout le monde :</b> les dates de tournage, de sortie et les events. Le pôle Events y ajoute ses dates, le bureau tient le reste à jour.</p>
   <div class="head"><h2>Calendrier</h2><span class="chips"><button type="button" class="btn" id="c-copy">Copier pour WhatsApp</button><button type="button" class="btn y" id="c-add">+ Ajouter un événement</button></span></div>
   <div class="cal-bar">
@@ -545,6 +552,12 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <div id="dr"></div></div>
 </div></section>
 
+<section data-view="banque" class="band" hidden><div class="wrap">
+  <p class="intro"><b>Pour le pôle Montage :</b> les rushes, modèles Canva, musiques et habillages, rangés par format. Ici on range des liens (Drive, Canva), pas les fichiers eux-mêmes.</p>
+  <div class="head"><div><h2>Banque de rushes et de modèles</h2><p class="lede">Avant de monter, regarde ici : le bon modèle ou le bon plan existe peut-être déjà.</p></div><button type="button" class="btn y" id="bq-add">+ Ajouter un lien</button></div>
+  <div class="filt" id="bq-f" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
+  <div id="bq"></div>
+</div></section>
 <section data-view="materiel" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour ceux qui tournent :</b> on réserve le matériel de l'asso pour une date et on le rend après le tournage.</p>
   <div class="head"><div><h2>Matériel</h2><p class="lede">Qui a quoi, et jusqu'à quand. Avant d'emprunter, il faut avoir signé la <a href="https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ" target="_blank" rel="noopener">charte de responsabilité du matériel</a>.</p></div><button type="button" class="btn y" id="mt-add">+ Ajouter du matériel</button></div>
@@ -618,6 +631,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <p class="intro"><b>Pour le bureau et le pôle Ambassadeurs :</b> les stats, le budget, les partenaires, les objectifs du mois et l'annuaire des assos.</p>
   <h2>Espace bureau</h2>
   <div id="who-adm" class="hyp" style="margin:10px 0 16px"></div>
+  <div class="sub" id="dash-wrap" hidden style="margin:0 0 28px"><div class="head"><div><h2>Tableau de bord des membres</h2><p class="lede">Ce que chacun a fait, d'après le site : tournages, vidéos, idées, présences, annonces lues. Visible par le bureau seulement. Ce n'est qu'un indice : parle à la personne avant toute décision.</p></div></div><div id="dash"></div></div>
   <p class="lede">Les stats Insta, les partenariats et le budget. Tout se remplit à la main : rien n'est relié automatiquement à Instagram ou au compte en banque.</p>
 
   <div class="sub" style="margin-top:28px"><div class="head"><div><h3 style="font-size:24px">Stats Insta</h3><p class="mute" style="margin-top:4px">À remplir chaque lundi avec les chiffres de la semaine passée.</p></div><button type="button" class="btn y" id="sx-add">+ Ajouter une semaine</button></div>
@@ -711,7 +725,7 @@ const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],l
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
 
 // onglets
-const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','materiel','idees','journal','annonces','equipe','bureau','kit'];
+const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','materiel','idees','journal','annonces','equipe','bureau','kit'];
 function route(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
@@ -1457,6 +1471,49 @@ $('pf-nt-off').addEventListener('click',async()=>{await pushOff();renderPush()})
 $('pf-nt-test').addEventListener('click',e=>{queueMail({type:'test',canal:'push',dest:[ME||''],uid:UID,sujet:'Test',titre:'Ça marche',texte:'Les notifications du QG ESM arrivent bien sur cet appareil.',lien:'#profil'});const b=e.currentTarget;b.textContent='Envoyé : il arrive en quelques minutes';b.disabled=true});
 if(pushSupported()&&Notification.permission==='granted'&&ls.get('esm-push'))pushInit().catch(()=>{});
 
+
+// ===== qui vient ? =====
+const presOf=id=>(S.presences||[]).filter(p=>p.event===id);
+function renderPres(){
+  if(!$('pres'))return;
+  const lim=ymd(new Date(t0.getTime()+21*864e5));
+  const l=(S.events||[]).filter(e=>e.date>=TODAY&&e.date<=lim).sort((a,b)=>(a.date+(a.heure||'99')).localeCompare(b.date+(b.heure||'99')));
+  $('pres').innerHTML=l.length?'<ul class="pres">'+l.map(e=>{const p=presOf(e.id),oui=p.filter(x=>x.rep==='oui'),non=p.filter(x=>x.rep==='non'),mine=p.find(x=>x._raw.uid===UID);
+    return `<li><div><time>${esc(fmtD(e.date))}${e.heure?', '+esc(e.heure):''}</time> ${esc(e.titre)}<div class="who">${oui.length?esc(oui.length+(oui.length>1?' viennent : ':' vient : ')+oui.map(x=>x.nom).join(', ')):'Personne n\'a encore dit oui.'}${non.length?esc(', '+non.length+' ne '+(non.length>1?'viennent':'vient')+' pas'):''}</div></div><div class="rb"><button type="button" data-pr="${esc(e.id)}|oui" aria-pressed="${mine&&mine.rep==='oui'}">Je viens</button><button type="button" class="no" data-pr="${esc(e.id)}|non" aria-pressed="${mine&&mine.rep==='non'}">Je ne viens pas</button></div></li>`}).join('')+'</ul>':'<p class="mute">Rien de prévu dans les 3 prochaines semaines.</p>';
+}
+$('pres').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;const [id,rep]=b.dataset.pr.split('|');
+  needName(async()=>{if(!UID){alertBox('Connecte-toi pour répondre.');return}const docId=id+'_'+UID;const cur=(S.presences||[]).find(x=>x.id===docId);b.disabled=true;
+    try{if(cur&&cur.rep===rep)await del('presences',docId);else await save('presences',docId,{event:id,uid:UID,nom:ME,rep,date:new Date().toISOString()})}catch(x){alertBox(wErr(x))}finally{b.disabled=false}})});
+
+// ===== banque de rushes et de modèles =====
+const BQT=[['rush','Rushes'],['modele','Modèle Canva'],['musique','Musique'],['habillage','Habillage, intro, sous-titres'],['autre','Autre']];let bqFilt='';
+function renderBanque(){
+  if(!$('bq'))return;const fm=k=>(FMT.find(f=>f[0]===k)||[,'Tous formats'])[1];
+  $('bq-f').innerHTML=[['','Tout']].concat(BQT).map(([k,l])=>`<button type="button" class="btn sm" data-bqf="${k}" aria-pressed="${bqFilt===k}" style="${bqFilt===k?'background:var(--ink);color:var(--bg)':''}">${esc(l)}</button>`).join('');
+  const l=(S.banque||[]).filter(b=>!bqFilt||b.genre===bqFilt).sort((a,b)=>String(a.format).localeCompare(String(b.format))||a.titre.localeCompare(b.titre));
+  $('bq').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Quoi</th><th>Type</th><th>Format</th><th>Ajouté par</th></tr></thead><tbody>${l.map(b=>{const u=safeUrl(b.lien);return `<tr class="click" data-bq="${esc(b.id)}" tabindex="0"><td><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(b.titre)}</a>`:esc(b.titre)}</b>${b.note?`<div class="mute" style="font-size:13px">${esc(b.note)}</div>`:''}</td><td>${esc((BQT.find(x=>x[0]===b.genre)||BQT[4])[1])}</td><td>${esc(fm(b.format))}</td><td>${esc(b.auteur||'')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Rien ici pour l\'instant. Ajoute le premier lien Drive ou Canva.</div>';
+  showAdd('bq-add',canWrite);
+}
+const bqF=b=>form({title:b?b.titre:'Nouveau lien',val:b||{genre:'modele',format:'',auteur:ME},fields:[{k:'titre',l:'Nom',req:1,max:100,ph:'Ex. : Modèle miniature Lundi Patio'},{k:'lien',l:'Lien (Drive, Canva…)',t:'url',req:1,max:400,ph:'https://'},{k:'genre',l:'Type',t:'select',o:BQT,half:1},{k:'format',l:'Format',t:'select',o:[['','Tous formats']].concat(FMT.map(f=>[f[0],f[1]])),half:1},{k:'auteur',l:'Ajouté par',max:60},{k:'note',l:'Note',t:'textarea',max:400,ph:'Ce qu\'il contient, comment s\'en servir'}],onSave:o=>save('banque',b&&b.id,{...(b?b._raw:{}),...o}),onDelete:b?()=>del('banque',b.id):null});
+$('bq-add').addEventListener('click',()=>bqF(null));
+$('bq-f').addEventListener('click',e=>{const f=e.target.closest('[data-bqf]');if(f){bqFilt=f.dataset.bqf;renderBanque()}});
+$('bq').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-bq]');if(r){const b=S.banque.find(x=>x.id===r.dataset.bq);if(b)bqF(b)}});
+
+// ===== tableau de bord du bureau =====
+function renderDash(){
+  if(!$('dash'))return;$('dash-wrap').hidden=!isAdmin;if(!isAdmin)return;
+  const n1=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').trim().toLowerCase().split(/\s+/)[0]||'';
+  const A={};const add=(nom,quoi,date)=>{const k=n1(nom);if(!k||k==='?')return;(A[k]=A[k]||[]).push({quoi,date:String(date||'').slice(0,10)})};
+  (S.insc||[]).forEach(i=>add(i.nom,'tournage',i.date));
+  (S.videos||[]).forEach(v=>{for(const r of ['monteur','itw','cam'])splitN(v[r]).forEach(n=>add(n,'vidéo',v.maj||v.date))});
+  (S.idees||[]).forEach(i=>add(i.auteur,'idée',i.maj||i.date));
+  (S.presences||[]).filter(p=>p.rep==='oui').forEach(p=>add(p.nom,'présence',p.date));
+  (S.lus||[]).forEach(l=>add(l.nom,'annonce lue',l.maj));
+  const lim=ymd(new Date(t0.getTime()-30*864e5));
+  const rows=[...S.membres].map(m=>{const a=(A[n1(m.prenom)]||[]).filter(x=>isD(x.date)&&x.date<=ymd(new Date(t0.getTime()+60*864e5)));a.sort((x,y)=>y.date.localeCompare(x.date));const last=a.find(x=>x.date<=TODAY)||a[0];const n30=a.filter(x=>x.date>=lim).length;return {m,last,n30,total:a.length}}).sort((x,y)=>x.n30-y.n30||x.m.prenom.localeCompare(y.m.prenom));
+  $('dash').innerHTML=rows.length?`<div style="overflow-x:auto"><table class="tbl stack dash"><thead><tr><th>Membre</th><th>Pôle</th><th>Dernière action</th><th class="n">Sur 30 jours</th><th class="n">Au total</th><th>À faire</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="k">${esc(r.m.prenom)}</td><td>${esc(poleOf(r.m.pole))}</td><td>${r.last?esc(r.last.quoi+', '+fmtD(r.last.date)):'<span class="mute">Rien sur le site</span>'}</td><td class="n">${r.n30}</td><td class="n">${r.total}</td><td>${r.n30===0?'<span class="relance">À relancer</span>':''}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:13px;margin-top:8px">Les noms sont rapprochés par prénom. Ce qui se passe hors du site (Insta, réunions) n'est pas compté.</p>`:'<p class="mute">Aucun membre dans l\'équipe pour l\'instant.</p>';
+}
+
 // ===== mon profil =====
 const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
 const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
@@ -1495,9 +1552,9 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
   try{const d=await shrink(f);await savePhoto(d);t.textContent='Photo enregistrée.';setTimeout(()=>t.textContent=old,2500);showMe();renderProfil()}
   catch(err){t.textContent=old;alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas dans le navigateur (format HEIC ?). Fais une capture d'écran de la photo et réessaie avec la capture.":wErr(err))}});
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
-const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
-function renderAll(){showMe();try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+function renderAll(){showMe();try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
@@ -1509,11 +1566,11 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',contribs:'contribs',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',odj:'odj',suggestions:'sug',veille:'veille',reussites:'reussites',faq:'faq',config:'cfg',objectifs:'objectifs',assos:'assos',passation:'passation',fanzine:'fanzine',buts:'buts'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',contribs:'contribs',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',odj:'odj',suggestions:'sug',veille:'veille',reussites:'reussites',faq:'faq',config:'cfg',objectifs:'objectifs',assos:'assos',passation:'passation',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
   if(!isAdmin)delete map.suggestions;
   const total=Object.keys(map).length;let ok=0;
   const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
-  const txt=['titre','nom','prenom','date','heure','type','qui','note','statut','format','itw','cam','monteur','sortie','lien','retours','role','emprunteur','retour','desc','auteur','idee','voter','annonce','texte','pole','cat','url','assetId','semaine','meilleur','choisie','q','detail','logiciel','niveau','etapes','presents','decisions','actions','interlocuteur','relance','libelle','sens','categorie','personne','question','options','reunion','point','compte','plateforme','aime','r','mois','president','insta','poste','contenu','rubrique','lieu','script','tournage','debut'];
+  const txt=['rep','event','jour','genre','titre','nom','prenom','date','heure','type','qui','note','statut','format','itw','cam','monteur','sortie','lien','retours','role','emprunteur','retour','desc','auteur','idee','voter','annonce','texte','pole','cat','url','assetId','semaine','meilleur','choisie','q','detail','logiciel','niveau','etapes','presents','decisions','actions','interlocuteur','relance','libelle','sens','categorie','personne','question','options','reunion','point','compte','plateforme','aime','r','mois','president','insta','poste','contenu','rubrique','lieu','script','tournage','debut'];
   for(const [c,key] of Object.entries(map)){
     db.collection(c).onSnapshot(snap=>{
       S[key]=snap.docs.map(d=>{const x=d.data()||{},o={id:d.id};for(const k in x){const v=x[k];o[k]=typeof v==='string'||typeof v==='number'||typeof v==='boolean'||Array.isArray(v)?v:''}for(const k of txt)o[k]=x[k]==null?'':String(x[k]);o.valide=x.valide===true;o.epingle=x.epingle===true;o.taille=Number(x.taille)||0;for(const k of ['abonnes','vues','posts','montant','ordre','numero','c_abonnes','c_posts','c_videos'])o[k]=Number(x[k])||0;
