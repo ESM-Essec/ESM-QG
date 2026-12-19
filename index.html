@@ -37,6 +37,22 @@ p{margin:0}
 
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-inline:max(5vw,16px,env(safe-area-inset-left));padding-top:var(--sat,env(safe-area-inset-top,0px))}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar,.tb-sheet{display:none}
+@media(max-width:899px){
+ header.top nav.scroll{display:none}header.top .wrap{justify-content:space-between}header.top .acct{margin-left:0}#find-btn{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--ink);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border:0;background:none;font:700 11.5px/1.1 Archivo,sans-serif;color:var(--ink);text-decoration:none;border-radius:8px;cursor:pointer;min-height:48px;justify-content:center}
+ .tabbar [aria-current=page]{background:var(--y);box-shadow:inset 0 -3px 0 var(--rose)}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ .tb-sheet:not([hidden]){display:block;position:fixed;inset:0;z-index:20}
+ .tb-back{position:absolute;inset:0;background:rgba(20,20,20,.45)}
+ .tb-panel{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow-y:auto}
+ .tb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tb-head b{font:400 20px 'Archivo Black',Archivo,sans-serif;text-transform:uppercase}
+ .tb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .tb-grid a,.tb-grid button{display:block;text-align:left;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;font:700 17px/1.2 Archivo,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+ .tb-grid [aria-current=page]{background:var(--y);box-shadow:inset 0 -3px 0 var(--rose);padding-left:8px}
+}
+
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
 .logo{font:400 26px/1 'Archivo Black',Archivo,sans-serif;letter-spacing:-.02em;flex:none;text-decoration:none}
 .logo span{background:linear-gradient(transparent 52%,var(--y) 52%,var(--y) 88%,transparent 88%);padding:0 1px}
@@ -339,8 +355,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=1797637272"></script>
-<script src="qg.js?v=1797637272"></script>
+<script src="config.js?v=1797676998"></script>
+<script src="qg.js?v=1797676998"></script>
 </head>
 <body>
 
@@ -372,6 +388,12 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
       <button type="button" class="am-l" id="am-out">Se déconnecter</button>
     </div></div>
 </div></header>
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale"><a href="#accueil" data-tb="accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="#calendrier" data-tb="calendrier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span></a><a href="#videos" data-tb="videos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Vidéos</span></a><a href="#tournages" data-tb="tournages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tournages</span></a><button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false" aria-controls="tb-sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="tb-more-l">Menu</span></button></nav>
+<div class="tb-sheet" id="tb-sheet" hidden><div class="tb-back" data-close></div><div class="tb-panel" role="dialog" aria-label="Tous les onglets">
+  <div class="tb-head"><b>Tous les onglets</b><button type="button" class="btn sm" data-close>Fermer</button></div>
+  <div class="tb-grid">
+    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
+  </div></div></div>
 
 <main>
 <section data-view="accueil">
@@ -673,7 +695,7 @@ const safeImg=u=>/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|https:\/
 const setAv=(el,name,photo)=>{if(!el)return;const u=safeImg(photo);el.textContent=u?'':((name||'?').trim().charAt(0).toUpperCase()||'?');el.style.backgroundImage=u?`url("${u}")`:'';el.classList.toggle('ph',!!u)};
 const avHTML=(name,photo)=>{const u=safeImg(photo);return u?`<i class="av-i ph" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>`:`<i class="av-i" aria-hidden="true">${esc((name||'?').trim().charAt(0).toUpperCase()||'?')}</i>`};
 const myPhoto=()=>{let m=null;try{m=myMember()}catch(e){}if(m&&m._raw.photo)return m._raw.photo;if(m&&m._raw.photo==='')return '';return (window.QG_ME&&window.QG_ME.photo)||''};
-const QG_VER='19 déc. 00:50';
+const QG_VER='19 déc. 12:00';
 const meBtn=$('me-btn');const showMe=()=>{{const t=window.QG_TOP;$('am-ver').textContent='Version du '+QG_VER+(t?' · appli '+(t.st?'oui':'non')+', marge '+(getComputedStyle(document.documentElement).getPropertyValue('--sat').trim()||'0')+', écart '+t.gap:'')}$('av-n').textContent=ME||'Mon compte';setAv($('av-i'),ME,myPhoto());$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
 
 const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[],buts:[]};
@@ -684,9 +706,16 @@ const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','m
 function route(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
-  for(const a of document.querySelectorAll('#nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  for(const a of document.querySelectorAll('#nav a,#tabbar a,.tb-grid a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  const tbm=$('tb-more');if(tbm){const main=['accueil','calendrier','videos','tournages'].includes(v);tbm.toggleAttribute('aria-current',!main);if(!main)tbm.setAttribute('aria-current','page');const lk=document.querySelector('.tb-grid a[href="#'+v+'"]');$('tb-more-l').textContent=main||!lk?'Menu':lk.textContent}
+  if(typeof tbClose==='function')tbClose();
   if(VIEWS.includes(h))window.scrollTo(0,0);
 }
+function tbClose(){const sh=$('tb-sheet');if(sh&&!sh.hidden){sh.hidden=true;$('tb-more').setAttribute('aria-expanded','false')}}
+$('tb-more').addEventListener('click',()=>{const sh=$('tb-sheet');sh.hidden=!sh.hidden;$('tb-more').setAttribute('aria-expanded',String(!sh.hidden))});
+$('tb-sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('.tb-grid a'))tbClose()});
+$('tb-find').addEventListener('click',()=>{tbClose();$('find-btn').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape')tbClose()});
 addEventListener('hashchange',route);route();
 
 // dialogue
