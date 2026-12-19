@@ -341,6 +341,8 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .pres .rb button[aria-pressed=true]{background:var(--y)}.pres .rb button.no[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){.pres li{grid-template-columns:minmax(0,1fr)}}
 .dash td.k{font-weight:700}.dash .relance{font-weight:700;box-shadow:inset 0 -2px 0 var(--rose)}
+.drv{margin-bottom:34px}.drv-f{border:2px solid var(--ink);background:#fff;margin-top:14px}.drv-f iframe{display:block;width:100%;height:min(62vh,560px);border:0}.drv-n{font-size:13px;margin-top:8px}
+.me.find{width:40px;padding:0;display:grid;place-items:center}nav a{padding:8px 7px}
 .cfilt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 14px}.cf-t{display:flex;flex-wrap:wrap;gap:6px}
 .cf{font:700 13px Archivo,sans-serif;padding:6px 10px 6px 8px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
 .cf::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;box-sizing:border-box}
@@ -364,9 +366,9 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .bv-steps li.ok{border-top-color:var(--y)}.bv-steps .ic{width:44px;height:44px}
 .bv-steps b{font-size:17px;line-height:1.2}.bv-steps .ok-t{font-weight:700;font-size:14px;background:var(--y);align-self:flex-start;padding:2px 6px;box-shadow:inset 0 -2px 0 var(--rose)}
 .bv-steps .btn{align-self:flex-start}
-.bv-vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:24px;margin-top:14px}
+.bv-vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:32px;margin-top:18px}
 .bv-vids figure{margin:0}.bv-vids video{width:100%;aspect-ratio:9/16;background:var(--ink);border:2px solid var(--ink);display:block}
-.bv-vids figcaption{padding-top:8px;font-size:14px;color:var(--mute)}.bv-vids figcaption b{display:block;color:var(--ink);font-size:16px}
+.bv-vids figcaption{padding-top:8px;font-size:14px;color:var(--mute);text-align:center}.bv-vids figcaption b{display:block;color:var(--ink);font-size:16px}
 .bv-flow{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .bv-flow li a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);padding:10px 6px;position:relative}
 .bv-flow li:not(:last-child) a:after{content:"";position:absolute;top:32px;right:-8%;width:16%;border-top:2px solid var(--ink)}
@@ -381,6 +383,7 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
  .bv-vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bv-steps{grid-template-columns:minmax(0,1fr)}.bv-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}.bv-steps li>*:not(.ic){grid-column:2}.bv-steps .ic{grid-row:1/span 3}}
 .bv-photo .ic{width:72px;height:72px}.bv-flow li a>div{display:flex;flex-direction:column}
 @media(max-width:600px){.bv-steps li>.btn,.bv-steps li>.ok-t{justify-self:start}}
+.bv-vsec .head{justify-content:center;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="apple-mobile-web-app-title" content="QG ESM">
@@ -415,16 +418,14 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
     <a href="#calendrier">Calendrier</a>
     <a href="#videos">Vidéos</a>
     <a href="#tournages">Tournages</a>
-    <a href="#materiel">Matériel</a>
-    <a href="#banque">Banque</a>
+    <a href="#banque">Ressources</a>
     <a href="#idees">Idées</a>
     <a href="#journal">Journal</a>
     <a href="#annonces">Annonces</a>
     <a href="#equipe">Équipe</a>
     <a href="#bureau">Bureau</a>
-    <a href="#kit">Kit et liens</a>
   </nav>
-  <button type="button" class="me" id="find-btn" aria-label="Rechercher dans le site">Rechercher</button>
+  <button type="button" class="me find" id="find-btn" aria-label="Rechercher dans le site" title="Rechercher"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
   <div class="acct"><button type="button" class="av-btn" id="me-btn" aria-haspopup="true" aria-expanded="false" aria-controls="acct-menu"><span class="av-i" id="av-i">?</span><span class="av-n" id="av-n">Mon compte</span></button>
     <div class="acct-menu" id="acct-menu" hidden>
       <div class="am-head"><b id="am-name">Mon compte</b><span id="am-mail"></span><span id="am-adm"></span></div>
@@ -440,7 +441,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <div class="tb-sheet" id="tb-sheet" hidden><div class="tb-back" data-close></div><div class="tb-panel" role="dialog" aria-label="Tous les onglets">
   <div class="tb-head"><b>Tous les onglets</b><button type="button" class="btn sm" data-close>Fermer</button></div>
   <div class="tb-grid">
-    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#banque">Banque</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
+    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#banque">Ressources</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
   </div></div></div>
 
 <div style="background:#141414;color:#FFE600;font:700 13px/1.3 Archivo,sans-serif;padding:8px max(5vw,16px);text-align:center">Version de test allégée : mêmes données que le vrai QG. <a href="../" style="color:#FFE600">Retour au vrai QG</a></div>
@@ -496,10 +497,10 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <div class="sub"><div class="head"><div><h2>Tes 4 premiers pas</h2><p class="lede" id="bv-prog"></p></div></div>
   <ol class="bv-steps" id="bv-steps"></ol></div>
 
-  <div class="sub"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute, avec le son.</p></div></div>
+  <div class="sub bv-vsec"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute pour prendre le site en main.</p></div></div>
   <div class="bv-vids">
-    <figure><video src="../media/qg-en-1-minute.mp4?v=3" poster="../media/qg-en-1-minute.jpg" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », voir le calendrier.</figcaption></figure>
-    <figure><video src="../media/tournage-et-video.mp4?v=3" poster="../media/tournage-et-video.jpg" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
+    <figure><video src="../media/qg-en-1-minute.mp4?v=4" poster="../media/qg-en-1-minute.jpg" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », voir le calendrier.</figcaption></figure>
+    <figure><video src="../media/tournage-et-video.mp4?v=4" poster="../media/tournage-et-video.jpg" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
   </div></div>
 
   <div class="sub"><div class="head"><div><h2>Une vidéo, du début à la fin</h2><p class="lede">Touche une étape pour ouvrir l'onglet.</p></div></div>
@@ -571,20 +572,44 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="banque" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour le pôle Montage :</b> les rushes, modèles Canva, musiques et habillages, rangés par format. Ici on range des liens (Drive, Canva), pas les fichiers eux-mêmes.</p>
-  <div class="head"><div><h2>Banque de rushes et de modèles</h2><p class="lede">Avant de monter, regarde ici : le bon modèle ou le bon plan existe peut-être déjà.</p></div><button type="button" class="btn y" id="bq-add">+ Ajouter un lien</button></div>
+  <p class="intro"><b>Pour tous les pôles :</b> le Drive de l'asso, les liens rangés par format, la charte, les modèles et les tutos montage.</p>
+    <div class="drv"><div class="head"><div><h2>Le Drive ESM</h2><p class="lede">Les rushes, les montages et les modèles de l'asso. Touche un fichier pour l'ouvrir dans Drive, où tu peux le modifier.</p></div><span class="chips"><a class="btn y" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener">Ouvrir le Drive</a></span></div>
+  <div class="drv-f"><iframe title="Drive ESM" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=0AAMNp-2FAT-QUk9PVA#grid"></iframe></div>
+  <p class="mute drv-n">Tu ne vois rien ? Connecte-toi à Google avec ton adresse ESSEC, ou demande l'accès au Drive à un membre du bureau. Pour déposer des rushes, ouvre le Drive.</p></div>
+  <div class="sub" style="margin-top:0;padding-top:0;border:0"><div class="head"><div><h2>Liens rangés par format</h2><p class="lede">Avant de monter, regarde ici : le bon modèle ou le bon plan existe peut-être déjà.</p></div><button type="button" class="btn y" id="bq-add">+ Ajouter un lien</button></div>
   <div class="filt" id="bq-f" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
-  <div id="bq"></div>
-</div></section>
-<section data-view="materiel" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour ceux qui tournent :</b> on réserve le matériel de l'asso pour une date et on le rend après le tournage.</p>
-  <div class="head"><div><h2>Matériel</h2><p class="lede">Qui a quoi, et jusqu'à quand. Avant d'emprunter, il faut avoir signé la <a href="https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ" target="_blank" rel="noopener">charte de responsabilité du matériel</a>.</p></div><button type="button" class="btn y" id="mt-add">+ Ajouter du matériel</button></div>
-  <div class="cards" id="mt"></div>
+  <div id="bq"></div></div>
+
+  <div class="sub">
+  <div class="head"><div><h2>Kit DA et montage</h2><p class="lede">Logo, modèles, intro et outro, sous-titres, musiques : tout ce qu'il faut pour que chaque vidéo ait le même style.</p></div><button type="button" class="btn y" id="kt-add" hidden>+ Ajouter au kit</button></div>
+  <div class="cards" id="kt"></div>
   <p class="status" data-st>Chargement des données en cours…</p>
+  <div class="sub"><div class="head"><div><h2>Tutos montage</h2><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
+  <div class="cards" id="tus"></div></div>
+  <h2 style="margin-top:40px">La DA en bref</h2>
+  <div class="rules">
+    <div><h3>On fait</h3><ul>
+      <li>Fond papier beige, texte noir, titres en Archivo Black et en capitales.</li>
+      <li>Un seul mot surligné en jaune Stabilo, ou un numéro d'épisode.</li>
+      <li>Le rose uniquement pour le live de Lundi Patio.</li>
+      <li>Des photos d'étudiants du campus, pas de mascottes au premier plan.</li>
+      <li>Des faits, des noms, des dates, et une seule blague, en fin de légende.</li>
+    </ul></div>
+    <div><h3>On évite</h3><ul>
+      <li>Plus d'un mot surligné.</li>
+      <li>Les grands aplats noirs, le feutre, les textures et les effets.</li>
+      <li>Les emojis en rafale.</li>
+      <li>L'ancien badge micro : un seul logo, ES<b>M</b> avec le M surligné.</li>
+      <li>Un post sans rubrique.</li>
+    </ul></div>
+  </div>
+  <h2 style="margin-top:40px">Liens utiles</h2>
+  <div class="links" id="lk"></div>
+</div>
 </div></section>
 
 <section data-view="idees" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour tout le monde, surtout le pôle Vidéos concepts :</b> on propose des idées de contenus, on vote, et on garde ce qui marche ailleurs dans la veille.</p>
+  <p class="intro"><b>Pour tout le monde, surtout le pôle Vidéos concepts :</b> on propose des idées de contenus, et on vote pour celles qu'on veut voir tourner.</p>
   <div class="head"><div><h2>Boîte à idées</h2><p class="lede">Une idée de concept ou de format ? Ajoute-la, et vote pour celles que tu veux voir tournées. Les plus demandées remontent en tête.</p></div><button type="button" class="btn y" id="id-add">+ Proposer une idée</button></div>
   <div id="ideas"></div>
   <p class="status" data-st>Chargement des données en cours…</p>
@@ -600,7 +625,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="annonces" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour tout le monde :</b> les infos du bureau, les sondages, l'ordre du jour des réunions et la boîte à suggestions.</p>
+  <p class="intro"><b>Pour tout le monde :</b> les infos du bureau, les comptes rendus et les sondages.</p>
   <div class="head"><div><h2>Annonces du bureau</h2><p class="lede">Les infos importantes. Clique sur « J'ai lu » pour que le bureau sache qui est au courant.</p></div><button type="button" class="btn y" id="an-add" hidden>+ Publier une annonce</button></div>
   <div id="anns"></div>
   <p class="status" data-st>Chargement des données en cours…</p>
@@ -628,7 +653,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="equipe" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour tout le monde :</b> qui fait quoi dans chaque pôle, la liste de l'équipe et les contributions de chacun.</p>
+  <p class="intro"><b>Pour tout le monde :</b> qui fait quoi dans chaque pôle, et la liste de l'équipe.</p>
   <h2>Qui fait quoi</h2>
   <p class="lede">Chaque pôle, son head, ce qu'il doit faire et les onglets du site à ouvrir le plus souvent. Clique sur un pôle pour le détail.</p>
   <p class="hyp"><b>Version de travail</b> Rôles repris de la nouvelle répartition, en attente de relecture par la présidence.</p>
@@ -640,7 +665,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="bureau" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour le bureau et le pôle Ambassadeurs :</b> les stats, le budget, les partenaires, les objectifs du mois et l'annuaire des assos.</p>
+  <p class="intro"><b>Pour le bureau et le pôle Ambassadeurs :</b> le suivi des membres, les stats, les partenaires, le budget et l'annuaire des assos.</p>
   <h2>Espace bureau</h2>
   <div id="who-adm" class="hyp" style="margin:10px 0 16px"></div>
   <div class="sub" id="dash-wrap" hidden style="margin:0 0 28px"><div class="head"><div><h2>Tableau de bord des membres</h2><p class="lede">Ce que chacun a fait, d'après le site : tournages, vidéos, idées, présences, annonces lues. Visible par le bureau seulement. Ce n'est qu'un indice : parle à la personne avant toute décision.</p></div></div><div id="dash"></div></div>
@@ -661,33 +686,6 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <p class="status" data-st>Chargement des données en cours…</p>
 </div></section>
 
-<section data-view="kit" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour les pôles Réseaux et Montage :</b> la charte, les modèles et les liens utiles de l'asso.</p>
-  <div class="head"><div><h2>Kit DA et montage</h2><p class="lede">Logo, modèles, intro et outro, sous-titres, musiques : tout ce qu'il faut pour que chaque vidéo ait le même style.</p></div><button type="button" class="btn y" id="kt-add" hidden>+ Ajouter au kit</button></div>
-  <div class="cards" id="kt"></div>
-  <p class="status" data-st>Chargement des données en cours…</p>
-  <div class="sub"><div class="head"><div><h2>Tutos montage</h2><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
-  <div class="cards" id="tus"></div></div>
-  <h2 style="margin-top:40px">La DA en bref</h2>
-  <div class="rules">
-    <div><h3>On fait</h3><ul>
-      <li>Fond blanc, texte noir, titres en Archivo Black et en capitales.</li>
-      <li>Un seul mot surligné en jaune Stabilo, ou un numéro d'épisode.</li>
-      <li>Le rose uniquement pour le live de Lundi Patio.</li>
-      <li>Des photos d'étudiants du campus, pas de mascottes au premier plan.</li>
-      <li>Des faits, des noms, des dates, et une seule blague, en fin de légende.</li>
-    </ul></div>
-    <div><h3>On évite</h3><ul>
-      <li>Plus d'un mot surligné.</li>
-      <li>Les grands aplats noirs, le feutre, les textures et les effets.</li>
-      <li>Les emojis en rafale.</li>
-      <li>L'ancien badge micro : un seul logo, ES<b>M</b> avec le M surligné.</li>
-      <li>Un post sans rubrique.</li>
-    </ul></div>
-  </div>
-  <h2 style="margin-top:40px">Liens utiles</h2>
-  <div class="links" id="lk"></div>
-</div></section>
 </main>
 
 <footer class="band"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -735,9 +733,9 @@ const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],l
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
 
 // onglets
-const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','materiel','idees','journal','annonces','equipe','bureau','kit'];
+const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','idees','journal','annonces','equipe','bureau'];
 function route(){
-  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
+  const h0=location.hash.slice(1),h=h0==='kit'||h0==='materiel'?'banque':h0;const v=VIEWS.includes(h)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
   for(const a of document.querySelectorAll('#nav a,#tabbar a,.tb-grid a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const tbm=$('tb-more');if(tbm){const main=['accueil','calendrier','videos','tournages'].includes(v);tbm.toggleAttribute('aria-current',!main);if(!main)tbm.setAttribute('aria-current','page');const lk=document.querySelector('.tb-grid a[href="#'+v+'"]');$('tb-more-l').textContent=main||!lk?'Menu':lk.textContent}
@@ -1040,10 +1038,10 @@ const POLES=[
   rubriques:[['idees','Idées','nouveaux concepts et veille'],['videos','Vidéos','suivi, fiche vidéo, légendes'],['tournages','Tournages','dates, matériel, droits à l\'image']]},
  {nom:'Montage',head:'Lena',resume:"Le pôle monte tout ce qui est tourné : étalonnage (colo) et sous-titres compris. C'est le pôle le plus chargé, donc tout passe par son calendrier.",
   missions:[["Calendrier tournage et montage","Pour chaque tournage, prévoir qui monte et pour quand. Le monteur se met dans la fiche de la vidéo."],["Montage actu","Lundi Patio, events et Découvre ton asso, dans les délais de sortie."],["Montage des vidéos concepts","Micro-reportages, podcasts et autres concepts."],["Shorts et teasers","Couper des formats courts pour Insta et TikTok, et des teasers avant les grosses sorties."],["Faire avancer le suivi","Une vidéo montée passe à « À valider » avec le lien du fichier. Le head forme les nouveaux monteurs avec les tutos."]],
-  rubriques:[['videos','Vidéos','toutes les vidéos à monter et leurs étapes'],['calendrier','Calendrier','dates de tournage et de sortie'],['kit','Kit et liens','charte, polices, sous-titres']]},
+  rubriques:[['videos','Vidéos','toutes les vidéos à monter et leurs étapes'],['calendrier','Calendrier','dates de tournage et de sortie'],['banque','Ressources','Drive, charte, sous-titres']]},
  {nom:'Réseaux',head:'Lena',resume:"Le pôle s'occupe des comptes : site, YouTube, Insta et TikTok. Il est le dernier regard avant qu'un contenu sorte.",
   missions:[["Identité des comptes","Bio, design, typographies et stories, en suivant la charte « Le Journal du Patio »."],["Miniatures","Faire la miniature de chaque vidéo YouTube et la couverture de chaque Reel."],["Dernier contrôle","Vérifier le montage, le contenu et le texte avant publication. L'aperçu de la grille Insta montre les 9 prochains posts pour garder un fil cohérent."],["Publier et mesurer","Poster aux dates du calendrier et noter les stats du mois dans l'onglet Bureau."]],
-  rubriques:[['videos','Vidéos','suivi, légendes, vidéos à poster'],['kit','Kit et liens','charte et modèles'],['bureau','Bureau','stats Insta']]},
+  rubriques:[['videos','Vidéos','suivi, légendes, vidéos à poster'],['banque','Ressources','Drive, charte et modèles'],['bureau','Bureau','stats Insta']]},
  {nom:'Journal',head:'Ulysse',resume:"Le pôle sort le journal hebdomadaire de l'ESM.",
   missions:[["Lien avec les vidéos et le calendrier","Reprendre les Découvre ton asso et les dates de la semaine pour nourrir le journal."],["Design du journal","Mettre en page chaque numéro dans la charte de l'ESM."],["Rédaction","Écrire et faire écrire les articles, puis suivre chaque article jusqu'à sa parution."]],
   rubriques:[['journal','Journal','suivi des articles et des numéros'],['calendrier','Calendrier','ce qui se passe dans la semaine'],['videos','Vidéos','les Découvre ton asso sortis']]},
@@ -1052,7 +1050,7 @@ const POLES=[
   rubriques:[['bureau','Bureau','suivi des partenaires'],['annonces','Annonces','infos du bureau']]},
  {nom:'Events',head:'Maxine',resume:"Le pôle organise les events de l'ESM et gère leur communication avec les autres pôles.",
   missions:[["Calendrier des events","Mettre chaque event dans le calendrier dès que la date est connue."],["Organisation","AW, WESM, ETS, Comedy Club, cours d'écriture de sketch, visites de plateaux TV ou de films… : lieu, date, inscriptions, matériel."],["Communication","Préparer la comm de chaque event avec le pôle Réseaux et prévoir qui filme avec le pôle Actualités."]],
-  rubriques:[['calendrier','Calendrier','dates des events'],['materiel','Matériel','réservations'],['annonces','Annonces','sondages de disponibilités']]},
+  rubriques:[['calendrier','Calendrier','dates des events'],['annonces','Annonces','sondages de disponibilités']]},
  {nom:'Intercampus',head:'Lenny',resume:"Le pôle fait vivre les campus de Rabat et de Singapour sur les comptes de l'ESM.",
   missions:[["Vidéos Rabat","Visite du campus, micro-trottoirs et vidéos concept, en lien avec les étudiants sur place."],["Vidéos Singapour","Même chose pour le campus de Singapour."],["Envoi au montage","Récupérer les rushs à distance et les ajouter au suivi des vidéos avec le format « Intercampus »."]],
   rubriques:[['videos','Vidéos','suivi des vidéos Rabat et Singapour'],['tournages','Tournages','check-list et droits à l\'image'],['idees','Idées','idées de sujets']]},
@@ -1204,7 +1202,7 @@ $('pt').addEventListener('click',e=>{const r=e.target.closest('[data-pt]');if(r)
 
 // ===== budget =====
 const eur=n=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const BCAT=[['tresorerie','Trésorerie de départ'],['cotisation','Cotisations'],['sponsor','Sponsor'],['materiel','Matériel'],['event','Event'],['merch','Merch'],['logiciel','Logiciel'],['autre','Autre']];
+const BCAT=[['tresorerie','Trésorerie de départ'],['cotisation','Cotisations'],['sponsor','Sponsor'],['event','Event'],['merch','Merch'],['logiciel','Logiciel'],['autre','Autre']];
 function renderBudget(){
   const l=[...S.budget].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const rec=l.filter(x=>x.sens==='recette').reduce((s,x)=>s+(Number(x.montant)||0),0),dep=l.filter(x=>x.sens!=='recette').reduce((s,x)=>s+(Number(x.montant)||0),0);
@@ -1325,7 +1323,7 @@ $('cg-copy').addEventListener('click',e=>copyText($('cg-out').value,e.currentTar
 function fillCaption(v){location.hash='videos';$('cg-format').value=FMT.some(f=>f[0]===v.format)?v.format:'autre';$('cg-sujet').value=v.titre.replace(/, avec .*$/,'');const m=v.titre.match(/, avec (.*)$/);$('cg-invite').value=m?m[1]:'';$('cg-itw').value=v.itw||'';makeCaption();setTimeout(()=>$('cg-sujet').scrollIntoView({block:'center'}),50)}
 
 // ===== check-list jour J =====
-const CHK=['Batteries chargées, plus une de rechange','Cartes mémoire vidées et formatées','Micro testé, piles neuves','Trépied et support téléphone','Autorisations de droit à l\'image imprimées, avec un stylo','La question du jour notée','Le matériel réservé dans l\'onglet Matériel','Le soir même : rushes déposés sur le Drive'];
+const CHK=['Batteries chargées, plus une de rechange','Cartes mémoire vidées et formatées','Micro testé, piles neuves','Trépied et support téléphone','Autorisations de droit à l\'image imprimées, avec un stylo','La question du jour notée','Le matériel emprunté et vérifié','Le soir même : rushes déposés sur le Drive'];
 const chkKey='esm-chk-'+shootDates()[0];
 function renderChk(){let st={};try{st=JSON.parse(ls.get(chkKey)||'{}')}catch(e){}
   $('chk').innerHTML=CHK.map((c,i)=>`<li><label><input type="checkbox" data-ck="${i}" ${st[i]?'checked':''}>${esc(c)}</label></li>`).join('')}
@@ -1648,7 +1646,7 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
   if(!isAdmin)delete map.suggestions;
   const total=Object.keys(map).length;let ok=0;
   const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
