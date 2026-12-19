@@ -573,9 +573,9 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
 <section data-view="banque" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour tous les pôles :</b> le Drive de l'asso, les liens rangés par format, la charte, les modèles et les tutos montage.</p>
-    <div class="drv"><div class="head"><div><h2>Le Drive ESM</h2><p class="lede">Les rushes, les montages et les modèles de l'asso. Touche un fichier pour l'ouvrir dans Drive, où tu peux le modifier.</p></div><span class="chips"><a class="btn y" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener">Ouvrir le Drive</a></span></div>
-  <div class="drv-f"><iframe title="Drive ESM" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=0AAMNp-2FAT-QUk9PVA#grid"></iframe></div>
-  <p class="mute drv-n">Tu ne vois rien ? Connecte-toi à Google avec ton adresse ESSEC, ou demande l'accès au Drive à un membre du bureau. Pour déposer des rushes, ouvre le Drive.</p></div>
+    <div class="drv"><div class="head"><div><h2>Le Drive ESM</h2><p class="lede">Les rushes, les montages et les modèles de l'asso. Touche un fichier pour l'ouvrir dans Drive, où tu peux le modifier.</p></div><span class="chips"><a class="btn y" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" id="drv-open" target="_blank" rel="noopener">Ouvrir le Drive</a></span></div>
+  <div class="drv-f"><iframe title="Drive ESM" id="drv-if"></iframe></div>
+  <p class="mute drv-n">Le cadre affiche « Demande envoyée » ou « Accès refusé » ? Ton navigateur est connecté à Google avec un autre compte que ton adresse ESSEC : ajoute ton compte ESSEC dans Google, ou utilise le bouton « Ouvrir le Drive ». Pour déposer des rushes, ouvre le Drive.</p></div>
   <div class="sub" style="margin-top:0;padding-top:0;border:0"><div class="head"><div><h2>Liens rangés par format</h2><p class="lede">Avant de monter, regarde ici : le bon modèle ou le bon plan existe peut-être déjà.</p></div><button type="button" class="btn y" id="bq-add">+ Ajouter un lien</button></div>
   <div class="filt" id="bq-f" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
   <div id="bq"></div></div>
@@ -748,6 +748,9 @@ $('tb-sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||
 $('tb-find').addEventListener('click',()=>{tbClose();$('find-btn').click()});
 addEventListener('keydown',e=>{if(e.key==='Escape')tbClose()});
 addEventListener('hashchange',route);route();
+document.getElementById('drv-open').addEventListener('click',e=>{const em=(window.QG_ME&&window.QG_ME.email)||'';if(em)e.currentTarget.href='https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA?authuser='+encodeURIComponent(em)});
+function drvLoad(){const f=document.getElementById('drv-if');if(!f||f.dataset.ok||location.hash!=='#banque')return;const em=(window.QG_ME&&window.QG_ME.email)||'';f.dataset.ok='1';f.src='https://drive.google.com/embeddedfolderview?id=0AAMNp-2FAT-QUk9PVA'+(em?'&authuser='+encodeURIComponent(em):'')+'#grid'}
+addEventListener('hashchange',drvLoad);setTimeout(drvLoad,800);
 
 // dialogue
 const dlg=$('dlg'),dBody=$('d-body');
