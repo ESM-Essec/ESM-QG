@@ -355,6 +355,32 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .cal.list{display:block}.lm{margin:18px 0 6px;font-size:20px}.ll{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.ll li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.ll li.past{opacity:.55}.ll time{font-weight:700;font-size:14px}
 @media(max-width:900px){.cal.year{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cal.year{grid-template-columns:minmax(0,1fr)}.ll li{grid-template-columns:minmax(0,1fr)}.ll time{font-size:13px;color:var(--mute)}.cal-bar .grp{flex-wrap:wrap}}
+.bv-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+.bv-photo{margin:0;aspect-ratio:3/2;border:2px solid var(--ink);background:var(--soft) center/cover no-repeat;display:grid;place-items:center;position:relative}
+.bv-photo .ph0{text-align:center;color:var(--ink);font-weight:700;padding:16px}.bv-photo .ph0 svg{display:block;margin:0 auto 8px}
+.bv-photo .ph0 span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.bv-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bv-steps li{border-top:4px solid var(--ink);padding:12px 0 0;display:flex;flex-direction:column;gap:8px}
+.bv-steps li.ok{border-top-color:var(--y)}.bv-steps .ic{width:44px;height:44px}
+.bv-steps b{font-size:17px;line-height:1.2}.bv-steps .ok-t{font-weight:700;font-size:14px;background:var(--y);align-self:flex-start;padding:2px 6px;box-shadow:inset 0 -2px 0 var(--rose)}
+.bv-steps .btn{align-self:flex-start}
+.bv-vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:24px;margin-top:14px}
+.bv-vids figure{margin:0}.bv-vids video{width:100%;aspect-ratio:9/16;background:var(--ink);border:2px solid var(--ink);display:block}
+.bv-vids figcaption{padding-top:8px;font-size:14px;color:var(--mute)}.bv-vids figcaption b{display:block;color:var(--ink);font-size:16px}
+.bv-flow{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.bv-flow li a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);padding:10px 6px;position:relative}
+.bv-flow li:not(:last-child) a:after{content:"";position:absolute;top:32px;right:-8%;width:16%;border-top:2px solid var(--ink)}
+.bv-flow .ic{width:48px;height:48px}.bv-flow b{font-size:15px}.bv-flow span{font-size:13px;color:var(--mute)}
+.bv-who{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:32px}
+.bv-who li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bv-who b{display:block}.bv-who span{font-size:14px;color:var(--mute)}.bv-who em{font-style:normal;font-weight:700;text-align:right}
+.bv-rules{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bv-rules li{display:flex;flex-direction:column;gap:6px}.bv-rules .ic{width:40px;height:40px}.bv-rules b{font-size:16px;line-height:1.25}.bv-rules span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.bv-hero{grid-template-columns:minmax(0,1fr)}.bv-steps,.bv-rules{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-who{columns:1}}
+@media(max-width:600px){.bv-flow{grid-template-columns:minmax(0,1fr)}.bv-flow li a{flex-direction:row;text-align:left;gap:14px;padding:8px 0}.bv-flow li:not(:last-child) a:after{top:auto;bottom:-6px;left:23px;right:auto;width:0;height:12px;border-top:0;border-left:2px solid var(--ink)}.bv-flow li a>div{display:flex;flex-direction:column}
+ .bv-vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bv-steps{grid-template-columns:minmax(0,1fr)}.bv-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}.bv-steps li>*:not(.ic){grid-column:2}.bv-steps .ic{grid-row:1/span 3}}
+.bv-photo .ic{width:72px;height:72px}.bv-flow li a>div{display:flex;flex-direction:column}
+@media(max-width:600px){.bv-steps li>.btn,.bv-steps li>.ok-t{justify-self:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="apple-mobile-web-app-title" content="QG ESM">
@@ -385,6 +411,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <a class="logo" href="#accueil" aria-label="ESM, accueil">ES<span>M</span></a>
   <nav class="scroll" aria-label="Onglets" id="nav">
     <a href="#accueil">Accueil</a>
+    <a href="#bienvenue">Bienvenue</a>
     <a href="#calendrier">Calendrier</a>
     <a href="#videos">Vidéos</a>
     <a href="#tournages">Tournages</a>
@@ -413,7 +440,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <div class="tb-sheet" id="tb-sheet" hidden><div class="tb-back" data-close></div><div class="tb-panel" role="dialog" aria-label="Tous les onglets">
   <div class="tb-head"><b>Tous les onglets</b><button type="button" class="btn sm" data-close>Fermer</button></div>
   <div class="tb-grid">
-    <a href="#accueil">Accueil</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#banque">Banque</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
+    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#materiel">Matériel</a><a href="#banque">Banque</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#kit">Kit et liens</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
   </div></div></div>
 
 <div style="background:#141414;color:#FFE600;font:700 13px/1.3 Archivo,sans-serif;padding:8px max(5vw,16px);text-align:center">Version de test allégée : mêmes données que le vrai QG. <a href="../" style="color:#FFE600">Retour au vrai QG</a></div>
@@ -458,6 +485,35 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   </div></div>
 </section>
 
+<section data-view="bienvenue" class="band" hidden><div class="wrap">
+  <p class="intro"><b>Pour les nouveaux :</b> 5 minutes pour être prêt, à faire une fois en arrivant.</p>
+  <div class="bv-hero">
+    <figure class="bv-photo" id="bv-photo"></figure>
+    <div class="bv-hi"><h2>Bienvenue à l'ESM</h2><p class="lede">Le média des étudiants de l'ESSEC. Ici, tu trouves tout pour tourner, monter et poster avec nous.</p>
+    <button type="button" class="btn sm" id="bv-ph-btn" hidden>Changer la photo d'équipe</button><input type="file" id="bv-ph-in" accept="image/*" style="display:none"></div>
+  </div>
+
+  <div class="sub"><div class="head"><div><h2>Tes 4 premiers pas</h2><p class="lede" id="bv-prog"></p></div></div>
+  <ol class="bv-steps" id="bv-steps"></ol></div>
+
+  <div class="sub"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos courtes, filmées sur téléphone.</p></div></div>
+  <div class="bv-vids">
+    <figure><video src="../media/qg-en-1-minute.mp4" poster="../media/qg-en-1-minute.jpg" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », voir le calendrier.</figcaption></figure>
+    <figure><video src="../media/tournage-et-video.mp4" poster="../media/tournage-et-video.jpg" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
+  </div></div>
+
+  <div class="sub"><div class="head"><div><h2>Une vidéo, du début à la fin</h2><p class="lede">Touche une étape pour ouvrir l'onglet.</p></div></div>
+  <ol class="bv-flow" id="bv-flow"></ol></div>
+
+  <div class="sub"><div class="head"><div><h2>Qui appeler pour quoi</h2></div><a class="btn sm" href="#equipe">Toute l'équipe</a></div>
+  <ul class="bv-who" id="bv-who"></ul></div>
+
+  <div class="sub"><div class="head"><div><h2>4 règles à connaître</h2></div></div>
+  <ul class="bv-rules" id="bv-rules"></ul></div>
+
+  <div class="sub"><div class="head"><div><h2>Questions fréquentes</h2></div><button type="button" class="btn y" id="faq-add">+ Ajouter une question</button></div>
+  <div id="faq"></div></div>
+</div></section>
 
 <section data-view="calendrier" class="band" hidden><div class="wrap">
   <div class="sub" style="margin:0 0 28px"><div class="head"><div><h2>Qui vient ?</h2><p class="lede">Les rendez-vous des 3 prochaines semaines. Réponds en un geste pour que les organisateurs sachent qui sera là.</p></div></div><div id="pres"></div></div>
@@ -679,7 +735,7 @@ const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],l
 const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets=null;
 
 // onglets
-const VIEWS=['accueil','profil','calendrier','videos','tournages','banque','materiel','idees','journal','annonces','equipe','bureau','kit'];
+const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','materiel','idees','journal','annonces','equipe','bureau','kit'];
 function route(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
@@ -1497,6 +1553,49 @@ function renderDash(){
   $('dash').innerHTML=rows.length?`<div style="overflow-x:auto"><table class="tbl stack dash"><thead><tr><th>Membre</th><th>Pôle</th><th>Dernière action</th><th class="n">Sur 30 jours</th><th class="n">Au total</th><th>À faire</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="k">${esc(r.m.prenom)}</td><td>${esc(poleOf(r.m.pole))}</td><td>${r.last?esc(r.last.quoi+', '+fmtD(r.last.date)):'<span class="mute">Rien sur le site</span>'}</td><td class="n">${r.n30}</td><td class="n">${r.total}</td><td>${r.n30===0?'<span class="relance">À relancer</span>':''}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:13px;margin-top:8px">Les noms sont rapprochés par prénom. Ce qui se passe hors du site (Insta, réunions) n'est pas compté.</p>`:'<p class="mute">Aucun membre dans l\'équipe pour l\'instant.</p>';
 }
 
+// ===== bienvenue =====
+const SV=(d,w)=>`<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICB={
+ profil:'<circle cx="24" cy="24" r="21" fill="#FFE600" stroke="none"/><circle cx="24" cy="19" r="7"/><path d="M11 38c2-7 7-10 13-10s11 3 13 10"/>',
+ notif:'<circle cx="24" cy="24" r="21" fill="#FFE600" stroke="none"/><path d="M15 31V22a9 9 0 0 1 18 0v9l3 3H12z"/><path d="M21 37a3 3 0 0 0 6 0"/><circle cx="34" cy="13" r="3" fill="#FF4F9A" stroke="none"/>',
+ home:'<circle cx="24" cy="24" r="21" fill="#FFE600" stroke="none"/><rect x="16" y="9" width="16" height="30" rx="3"/><rect x="20" y="15" width="8" height="8" rx="1.5"/><path d="M22 34h4"/>',
+ tournage:'<circle cx="24" cy="24" r="21" fill="#FFE600" stroke="none"/><rect x="10" y="17" width="20" height="15" rx="2"/><path d="M30 22l8-4v13l-8-4z"/>',
+ idee:'<path d="M24 8a10 10 0 0 0-6 18v4h12v-4a10 10 0 0 0-6-18z"/><path d="M20 35h8M21 39h6"/>',
+ cam:'<rect x="8" y="16" width="22" height="16" rx="2"/><path d="M30 21l9-4v14l-9-4z"/><circle cx="34" cy="10" r="3" fill="#FF4F9A" stroke="none"/>',
+ montage:'<rect x="7" y="12" width="34" height="24" rx="2"/><path d="M7 30h34M15 30v6M26 30v6"/><path d="M21 18l7 4-7 4z" fill="#FFE600"/>',
+ valider:'<circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 10-12"/>',
+ poste:'<rect x="9" y="9" width="30" height="30" rx="8"/><circle cx="24" cy="24" r="7"/><circle cx="33" cy="15" r="1.6" fill="#141414"/>',
+ equipe:'<circle cx="18" cy="19" r="6"/><circle cx="32" cy="21" r="5"/><path d="M7 38c1-6 5-9 11-9s10 3 11 9M29 30c5 0 9 3 10 8"/>',
+ materiel:'<rect x="10" y="16" width="28" height="20" rx="2"/><path d="M18 16v-4h12v4"/><path d="M10 24h28"/>',
+ droit:'<path d="M14 8h14l8 8v24H14z"/><path d="M28 8v8h8M19 26h12M19 32h8"/><path d="M30 34l3 3 6-7" stroke="#141414"/>',
+ bureau:'<path d="M8 13h32v20H22l-8 7v-7H8z"/><path d="M16 21h16M16 26h10"/>'};
+const STEPS_BV=[
+ ['profil','Remplis ton profil','Pôle, rôle et photo.','Ouvrir mon profil',()=>{location.hash='profil'},()=>!!(typeof myMember==='function'&&myMember())],
+ ['notif','Active les notifications','Pour savoir quand on compte sur toi.','Activer',()=>{location.hash='profil';setTimeout(()=>{const b=$('pf-nt-on');if(b&&!b.hidden)b.click()},150)},()=>typeof pushState==='function'&&pushState()==='on'],
+ ['home','Mets le QG sur ton écran','Il s\'ouvre comme une appli.','Comment faire',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),80)},()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||!!ls.get('esm-home-ok')],
+ ['tournage','Prends ton premier tournage','Commence comme cadreur.','Voir les tournages',()=>{location.hash='tournages'},()=>!!ME&&(S.insc||[]).some(i=>i.nom===ME)]];
+const FLOW_BV=[['idee','Idée','Boîte à idées','idees'],['cam','Tournage','Onglet Tournages','tournages'],['montage','Montage','Onglet Vidéos','videos'],['valider','À valider','Le bureau relit','videos'],['poste','Posté','Sur Insta','calendrier']];
+const WHO_BV=[['Bureau','Valider une vidéo, une question d\'argent'],['Actualités','Lundi Patio, events, Découvre ton asso'],['Vidéos concepts','Podcast, micro-reportage, nouveau concept'],['Montage','Apprendre à monter, un rush, un modèle'],['Réseaux','Ce qui sort sur Insta, TikTok, YouTube'],['Journal','Écrire un article'],['Ambassadeurs','Partenaires et sponsors'],['Events','Soirées, AW, Comedy Club'],['Intercampus','Rabat, Singapour'],['Anciens','Contacter les anciens']];
+const RULES_BV=[['equipe','On contribue','Un membre qui ne fait rien peut être radié (statuts, art. 8).'],['materiel','Le matériel, c\'est pour l\'ESM','Charte signée avant d\'emprunter, tu en es responsable.'],['droit','Autorisation avant de filmer','Chaque personne filmée signe (statuts, art. 9).'],['bureau','Un doute ? Le bureau','Avant de poster quoi que ce soit de sensible.']];
+function renderBv(){
+  if(!document.getElementById('bv-steps'))return;
+  const cfg=(S.cfg||[]).find(c=>c.id==='equipe');const ph=cfg&&safeImg(cfg._raw.photo);
+  const f=$('bv-photo');f.style.backgroundImage=ph?`url("${ph}")`:'';f.innerHTML=ph?'':`<div class="ph0">${SV(ICB.equipe)}La photo de toute l'équipe arrive ici<span>${isAdmin?'Ajoute-la avec le bouton « Changer la photo d\'équipe ».':'Le bureau l\'ajoutera bientôt.'}</span></div>`;
+  $('bv-ph-btn').hidden=!isAdmin;
+  const done=STEPS_BV.map(x=>{try{return x[5]()}catch(e){return false}});const n=done.filter(Boolean).length;
+  $('bv-prog').textContent=n===4?'Tout est fait, tu es prêt.':`${n} sur 4 faits.`;
+  $('bv-steps').innerHTML=STEPS_BV.map((x,i)=>`<li class="${done[i]?'ok':''}">${SV(ICB[x[0]])}<b>${esc(x[1])}</b><span class="mute">${esc(x[2])}</span>${done[i]?'<span class="ok-t">Fait</span>':`<button type="button" class="btn sm" data-bvs="${i}">${esc(x[3])}</button>`}</li>`).join('');
+  $('bv-flow').innerHTML=FLOW_BV.map(x=>`<li><a href="#${x[3]}">${SV(ICB[x[0]])}<div><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div></a></li>`).join('');
+  $('bv-who').innerHTML=WHO_BV.map(([p,quoi])=>{const P=POLES.find(x=>x.nom===p);const h=P?P.head.replace(/\s*\(.*?\)/g,'').replace(/, à confirmer/,''):'';return `<li><div><b>${esc(quoi)}</b><span>${esc(p)}</span></div><em>${esc(p==='Bureau'?'Ruben ou Charles':h)}</em></li>`}).join('');
+  $('bv-rules').innerHTML=RULES_BV.map(x=>`<li>${SV(ICB[x[0]])}<b>${esc(x[1])}</b><span>${esc(x[2])}</span></li>`).join('');
+}
+$('bv-steps').addEventListener('click',e=>{const b=e.target.closest('[data-bvs]');if(b)STEPS_BV[+b.dataset.bvs][4]()});
+$('bv-ph-btn').addEventListener('click',()=>$('bv-ph-in').click());
+$('bv-ph-in').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+  try{const d=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);const W=1400,r=Math.min(1,W/img.naturalWidth),cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*r);cv.height=Math.round(img.naturalHeight*r);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);let q=.82,x=cv.toDataURL('image/jpeg',q);while(x.length>700000&&q>.4){q-=.1;x=cv.toDataURL('image/jpeg',q)}ok(x)};img.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('format'))};img.src=u});
+    const cur=(S.cfg||[]).find(c=>c.id==='equipe');await save('config','equipe',{...(cur?cur._raw:{}),photo:d});renderBv()}
+  catch(err){alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas (format HEIC ?). Fais une capture d'écran de la photo et réessaie.":wErr(err))}});
+
 // ===== mon profil =====
 const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
 const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
@@ -1535,9 +1634,9 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
   try{const d=await shrink(f);await savePhoto(d);t.textContent='Photo enregistrée.';setTimeout(()=>t.textContent=old,2500);showMe();renderProfil()}
   catch(err){t.textContent=old;alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas dans le navigateur (format HEIC ?). Fais une capture d'écran de la photo et réessaie avec la capture.":wErr(err))}});
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
-const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderBv();renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe();renderBv()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:()=>{renderContrib();renderBv()},objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
-function renderAll(){showMe();try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+function renderAll(){showMe();try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
@@ -1549,7 +1648,7 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',materiel:'materiel',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
   if(!isAdmin)delete map.suggestions;
   const total=Object.keys(map).length;let ok=0;
   const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
