@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DA par projet ESM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Archivo+Narrow:wght@600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F1EEE6,#151515);--alt:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#141414,#F1EEE6);--card:light-dark(#ffffff,#222);--mut:light-dark(#57534b,#b8b3a8);--line:light-dark(#d9d4c7,#333);--y:#FFE600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.band:nth-of-type(even){background:var(--alt)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;margin:0;line-height:1.02;text-transform:uppercase}
+h1{font-size:clamp(34px,5.6vw,56px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:17px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.hl{background:linear-gradient(transparent 52%,var(--y) 52%,var(--y) 90%,transparent 90%);padding:0 .08em}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;margin-top:22px}
+.scroll a{flex:none;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:9px 14px;font-weight:600;font-size:14px}
+a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feedgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.post,.reel{border-radius:5px;overflow:hidden;position:relative;container-type:inline-size;box-shadow:0 14px 30px -18px rgba(0,0,0,.55)}
+.post{aspect-ratio:4/5}.reel{aspect-ratio:9/16}
+.feedgrid .post{border-radius:2px;box-shadow:none}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px);align-items:start;margin-top:26px}
+.mocks{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:14px;align-items:end}
+.mocks.three{grid-template-columns:minmax(0,1fr) minmax(0,.65fr) minmax(0,1fr)}
+.cap{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
+.grp{font-weight:700;font-size:14px;color:var(--mut);margin-bottom:6px}
+.id{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+.id div{background:var(--card);padding:10px 12px;font-size:14px}
+.id b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.sig{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.sig .ic{flex:none;width:92px;height:72px;border-radius:6px;background:#F1EEE6;color:#141414;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.sig p{margin:0;font-size:15px}
+.tone{border-left:4px solid var(--y);padding-left:14px;margin:14px 0}
+.tone p{font-size:15px;margin-bottom:6px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:14px}
+.rules ul{margin:4px 0 0;padding-left:18px}
+.rules li{margin-bottom:4px}
+.tw{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td:first-child{font-weight:700}
+.base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.base div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px}
+.base i{display:block;height:34px;border-radius:6px;margin-bottom:8px;border:1px solid rgba(127,127,127,.3)}
+.box{border:2px solid var(--ink);border-radius:10px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+ul{padding-left:20px}li{margin-bottom:6px}
+@media(max-width:900px){.pj,.hero{grid-template-columns:minmax(0,1fr)}.base{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feedgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.id{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rules,.two{grid-template-columns:minmax(0,1fr)}.mocks.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="./#banque" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:2px solid #141414;color:#141414;text-decoration:none;font:800 15px Archivo,sans-serif"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Retour au QG</a>
+
+
+<header class="band" style="border:0">
+ <div class="in hero">
+  <div>
+   <div style="font:400 clamp(44px,7vw,72px)/1 'Archivo Black'">ES<span class="hl">M</span></div>
+   <h1 style="margin-top:18px">Une DA, onze projets</h1>
+   <p class="lead" style="margin-top:14px">On garde la charte du Journal du Patio (papier, encre, jaune, rose). Chaque projet reçoit en plus <b>sa signature</b> : un objet graphique, une mise en page et un ton qui n'appartiennent qu'à lui. On reconnaît la rubrique dans la grille avant de lire le titre.</p>
+   <p class="note">Version 1 · 15 décembre 2026 · s'ajoute à la <a href="charte.html" style="color:inherit">charte v2</a>. Les textes des visuels sont des exemples.</p>
+   <nav class="scroll" id="nav" aria-label="Projets"></nav>
+  </div>
+  <div><div class="feedgrid" id="feed" aria-label="La grille Instagram avec les onze projets"></div><p class="cap">La grille Instagram quand les onze projets cohabitent</p></div>
+ </div>
+</header>
+
+<section class="band" id="base">
+ <div class="in">
+  <h2>Ce qui ne change jamais</h2>
+  <p class="lead">Les onze projets partagent les mêmes bases. La différence vient de la signature, pas de nouvelles couleurs ou de nouvelles polices.</p>
+  <div class="base">
+   <div><i style="background:#F1EEE6"></i><b>Papier #F1EEE6</b><br>Fond de tous les posts, sauf l'affiche Events.</div>
+   <div><i style="background:#141414"></i><b>Encre #141414</b><br>Texte, cadres et objets signature.</div>
+   <div><i style="background:#FFE600"></i><b>Stabilo #FFE600</b><br>Un mot surligné, les numéros, l'objet signature.</div>
+   <div><i style="background:#FF4F9A"></i><b>Rose #FF4F9A</b><br>Le direct, et seulement lui.</div>
+  </div>
+  <div class="two" style="margin-top:18px">
+   <p><b>Typos.</b> Archivo Black pour les titres, Archivo pour les textes, Caveat pour une annotation. Une seule exception : <b>Archivo Narrow</b>, réservée à Enquête d'action pour son côté dossier de presse (gratuite, de la même famille).</p>
+   <p><b>Dans chaque post.</b> Le bandeau de la rubrique en haut à gauche avec son numéro, le logo ESM en bas ou dans le bandeau, une vraie photo, un seul mot surligné.</p>
+  </div>
+  <div class="tw">
+   <table class="stack" id="tbl">
+    <thead><tr><th>Projet</th><th>Signature</th><th>Fond</th><th>Numérotation</th><th>Rythme proposé</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<main id="projets"></main>
+
+<section class="band" id="hyp">
+ <div class="in two">
+  <div class="box">
+   <h3 style="font-size:20px">Hypothèses et points à valider</h3>
+   <ul style="margin:8px 0 0">
+    <li>La liste des projets mélange les rubriques existantes et les idées de l'AG d'octobre et de la réunion bureau du 3 décembre (voiture, visites de chambres, format cartes, Lundi Patio en anglais). Ces dernières sont marquées « à lancer ».</li>
+    <li>Les noms « Cartes sur table », « J'irai toquer chez toi », « En voiture » et « Le Journal du mois » sont provisoires.</li>
+    <li>Les rythmes sont des propositions. Avec 5 à 10 membres actifs, je conseille de lancer en janvier seulement Lundi Patio, Découvre ton asso, School Week et Events, puis d'ajouter un concept par mois.</li>
+    <li>Archivo Narrow doit être vérifiée dans Canva. Sinon, Enquête d'action utilise Archivo Extra-bold en capitales.</li>
+    <li>Pour Enquête d'action : jamais de commerce, de prof ou d'étudiant réel mis en cause sans son accord. La parodie porte sur des sujets inoffensifs.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3 style="font-size:20px">Prochaine étape</h3>
+   <p>Tu valides ou tu ajustes les signatures, puis je prépare la liste exacte des modèles Canva à créer (un par projet, plus la couverture de Reel), avec les dimensions et les blocs à verrouiller. Le site pourra reprendre les mêmes signatures pour les pages de chaque rubrique.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const Y='#FFE600',E='#141414',Pa='#F1EEE6',R='#FF4F9A',W='#ffffff';
+const person=(a='#8b8476',b='#6f695d')=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:auto 0 0 0;width:100%;height:86%" aria-hidden="true"><ellipse cx="50" cy="38" rx="15" ry="17" fill="${a}"/><path d="M14 100 C16 72 30 60 50 60 C70 60 84 72 86 100Z" fill="${b}"/></svg>`;
+const hl=w=>`<span style="background:linear-gradient(transparent 55%,${Y} 55%,${Y} 92%,transparent 92%)">${w}</span>`;
+const ph=(st='',bg='linear-gradient(160deg,#cfc9bb,#a9a294)',a,b,extra='')=>`<div style="position:relative;overflow:hidden;background:${bg};${st}">${person(a,b)}${extra}</div>`;
+const top=(l,r='')=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:2cqi;font:800 4.2cqi Archivo;color:${E}"><span>${l}</span>${r}</div>`;
+const live=`<span style="background:${R};color:${E};padding:1.2cqi 3cqi;border-radius:99px;font:800 4cqi Archivo">● LIVE 12H30</span>`;
+const num=t=>`<span style="background:${Y};color:${E};padding:1cqi 2.5cqi;font:400 4.2cqi 'Archivo Black'">${t}</span>`;
+const logo=`<span style="font:400 4.6cqi 'Archivo Black';color:${E}">ES${hl('M')}</span>`;
+const T=(s,fs=12)=>`<div style="font:400 ${fs}cqi/.95 'Archivo Black';color:${E};text-transform:uppercase">${s}</div>`;
+const txt=(s,fs=4)=>`<div style="font:600 ${fs}cqi/1.3 Archivo;color:${E}">${s}</div>`;
+const cav=(s,st='')=>`<span style="font:600 7cqi Caveat;color:${E};${st}">${s}</span>`;
+const sub=s=>`<div style="text-align:center"><span style="background:${E};color:${Pa};font:800 5cqi/1.6 Archivo;padding:1.2cqi 3cqi;box-decoration-break:clone;-webkit-box-decoration-break:clone">${s}</span></div>`;
+const wrap=(inner,bg=Pa,pad=7)=>`<div style="position:absolute;inset:0;background:${bg};display:flex;flex-direction:column;padding:${pad}cqi;gap:4cqi">${inner}</div>`;
+const redact=w=>`<span style="display:inline-block;width:${w}cqi;height:3.6cqi;background:${E};vertical-align:middle"></span>`;
+const plate=(t,fs=5)=>`<span style="display:inline-flex;align-items:center;gap:2cqi;background:${Y};color:${E};border:.8cqi solid ${E};border-radius:1.5cqi;padding:1cqi 3cqi;font:400 ${fs}cqi 'Archivo Black';letter-spacing:.05em">${t}</span>`;
+const card=(n,q,rot=-5,fs=6.4)=>`<div style="background:${W};border:1cqi solid ${E};border-radius:3cqi;padding:4cqi;transform:rotate(${rot}deg);box-shadow:2cqi 2cqi 0 ${E}"><div style="font:400 3.6cqi 'Archivo Black';color:${E};display:flex;justify-content:space-between"><span>CARTE ${n}</span><span>${hl('?')}</span></div><div style="font:400 ${fs}cqi/1.05 'Archivo Black';color:${E};margin-top:3cqi;text-transform:uppercase">${q}</div></div>`;
+const wave=n=>`<div style="display:flex;align-items:center;gap:1cqi;height:8cqi">${Array.from({length:n},(_,i)=>`<i style="flex:1;background:${E};height:${20+((i*37)%80)}%;border-radius:1cqi"></i>`).join('')}</div>`;
+
+const P=[
+{id:'lundi-patio',g:'Rendez-vous chaque semaine',name:'Lundi Patio',status:'Existant',
+ rythme:'Lundi, live à 12h30',format:'Reel 30 à 60 s, story sondage',num:'ÉP. 03',fond:'Papier',
+ sigName:'La bulle de question',sig:'La question est toujours posée dans une bulle au trait noir, comme un phylactère. C’est le seul projet avec la pastille rose LIVE.',
+ sigIc:`<div style="border:3px solid ${E};border-radius:14px;padding:6px 10px;font:400 15px 'Archivo Black'">TON PIRE ORAL ?</div>`,
+ voix:'Le copain curieux qui tend le micro. Questions courtes, réponses brutes, montage sec.',
+ titre:'TON PIRE ORAL ?',legende:'30 étudiants, une question : leur pire oral. Il y a un « Bonjour Madame » adressé à un monsieur. Vidéo en bio.',
+ oui:['Une question de moins de 6 mots','Le prénom et l’année de chaque étudiant','Une variante en anglais une semaine sur quatre'],non:['Alcool, amour, drogue (règle du pôle interview)','Plus de 8 réponses par vidéo'],
+ feed:wrap(top('LUNDI PATIO · ÉP. 03',live)+`<div style="border:1.2cqi solid ${E};border-radius:6cqi;padding:5cqi 6cqi;position:relative;background:${W}">${T('TON PIRE '+hl('ORAL')+' ?',11)}<i style="position:absolute;left:12cqi;bottom:-5cqi;width:8cqi;height:8cqi;background:${W};border-right:1.2cqi solid ${E};border-bottom:1.2cqi solid ${E};transform:rotate(45deg)"></i></div>`+ph('flex:1;border-radius:2cqi;margin-top:3cqi','linear-gradient(160deg,#cfc9bb,#a9a294)',undefined,undefined,`<span style="position:absolute;right:4cqi;top:4cqi">${cav('(Léa, 2A, encore traumatisée)','display:inline-block;transform:rotate(-4deg)')}</span>`)),
+ reel:wrap(top('LUNDI PATIO',`<span style="background:${R};padding:1cqi 3cqi;border-radius:99px">● LIVE</span>`)+`<div style="border:1.2cqi solid ${E};border-radius:6cqi;padding:5cqi;background:${W};margin-top:10cqi">${T('QUI A '+hl('RÉVISÉ')+' ?',13)}</div>`+ph('flex:1;border-radius:3cqi','linear-gradient(160deg,#cfc9bb,#a9a294)',undefined,undefined,`<div style="position:absolute;left:0;right:0;bottom:8cqi">${sub('« J’ai ouvert le poly. »')}</div>`),Pa,8),
+ extra:wrap(top('LUNDI PATIO · '+`<span style="background:${E};color:${Pa};padding:.5cqi 2cqi">EN</span>`,live)+`<div style="border:1.2cqi solid ${E};border-radius:6cqi;padding:5cqi;background:${W}">${T('YOUR WORST '+hl('EXAM')+' ?',10.5)}</div>`+ph('flex:1;border-radius:2cqi','linear-gradient(160deg,#cfc9bb,#a9a294)',undefined,undefined,`<span style="position:absolute;right:4cqi;top:4cqi">${cav('(ton pire partiel ?)','display:inline-block;transform:rotate(-4deg)')}</span>`)),
+ extraCap:'Variante en anglais : étiquette EN, traduction en Caveat'},
+
+{id:'micro-trottoir',g:'Rendez-vous chaque semaine',name:'Micro-trottoir',status:'Existant, à séparer de Lundi Patio',
+ rythme:'Toutes les 2 semaines',format:'Reel 45 à 90 s, carrousel des réponses',num:'N°05',fond:'Papier',
+ sigName:'La mosaïque et les guillemets',sig:'Quatre visages, quatre réponses, de gros guillemets jaunes. On sort du Patio : un lieu est toujours indiqué (Cergy, RER A, la Défense).',
+ sigIc:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;width:64px">${'<i style="height:26px;background:#b9b2a3;display:block"></i>'.repeat(4)}</div><span style="position:absolute;right:6px;top:-6px;font:400 40px 'Archivo Black';color:${Y};-webkit-text-stroke:2px ${E}">«</span>`,
+ voix:'Le reporter de rue, sérieux, qui pose une vraie question à de vrais passants. La drôlerie vient des réponses, jamais d’une moquerie.',
+ titre:'C’EST QUOI L’ESSEC ?',legende:'On a demandé aux passants de Cergy ce qu’était l’ESSEC. Une dame pense que c’est une banque. Elle n’a pas complètement tort. Vidéo en bio.',
+ oui:['Le lieu et la date en bandeau','Des réponses de gens hors ESSEC','La meilleure réponse en couverture'],non:['Se moquer d’un passant','Filmer quelqu’un sans son accord'],
+ feed:wrap(top('MICRO-TROTTOIR · N°05',`<span style="font:600 3.6cqi Archivo">LIEU : CERGY-PRÉFECTURE</span>`)+T('C’EST QUOI '+hl('L’ESSEC')+' ?',10.5)+`<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2cqi">${['« Une banque ? »','« Le truc à côté du RER »','« Des gens en costume »','« Jamais entendu »'].map((q,i)=>`<div style="position:relative;overflow:hidden;background:linear-gradient(160deg,${['#cfc9bb','#c5bfb0','#d6d0c2','#bdb6a6'][i]},#a9a294)">${person()}<span style="position:absolute;left:0;right:0;bottom:0;background:${Pa};font:700 3.4cqi Archivo;padding:1.5cqi 2cqi;color:${E}">${q}</span></div>`).join('')}</div>`),
+ reel:wrap(top('MICRO-TROTTOIR',`<span style="font:600 3.6cqi Archivo">RER A</span>`)+`<div style="margin-top:8cqi;font:400 34cqi/.6 'Archivo Black';color:${Y};-webkit-text-stroke:1cqi ${E}">«</div>`+T('C’EST QUOI L’ESSEC ?',11)+ph('flex:1;border-radius:3cqi','linear-gradient(160deg,#cfc9bb,#a9a294)',undefined,undefined,`<div style="position:absolute;left:0;right:0;bottom:8cqi">${sub('« Une banque, non ? »')}</div>`),Pa,8)},
+
+{id:'decouvre-ton-asso',g:'Rendez-vous chaque semaine',name:'Découvre ton asso',status:'8 vidéos tournées sur 13',
+ rythme:'Une par semaine, 13 épisodes',format:'Interview 2 à 4 min, Reel extrait',num:'1/13',fond:'Photo pleine, bas papier',
+ sigName:'La fiche d’identité',sig:'Un compteur 1/13 jaune et une petite fiche (président·e, thème, à rejoindre si…). La photo prend toute la moitié haute.',
+ sigIc:`<div style="font:600 11px/1.5 Archivo;text-align:left;width:80px"><div style="background:${Y};font:400 12px 'Archivo Black';display:inline-block;padding:0 4px">1/13</div><div style="border-top:2px solid ${E};margin-top:4px">PRÉS. ····</div><div style="border-top:1px solid ${E}">THÈME ····</div></div>`,
+ voix:'Le guide bienveillant qui présente une asso à un nouvel étudiant. Factuel, chaleureux, une seule vanne.',
+ titre:'PEAK',legende:'Épisode 1 sur 13 : Peak, l’asso d’escalade. Maël Cuq nous explique pourquoi grimper avant les partiels n’est pas une si mauvaise idée. Interview complète en bio.',
+ oui:['Le nom de l’asso, surligné, en titre','Le prénom et le rôle de l’interviewé·e','Les 13 épisodes dans le même ordre visuel'],non:['Le logo de l’asso en grand (il reste en petit, dans la fiche)','Changer de cadrage d’un épisode à l’autre'],
+ feed:`<div style="position:absolute;inset:0;background:${Pa};display:flex;flex-direction:column">${ph('flex:1.25','linear-gradient(165deg,#bdb6a6,#8f8878)','#7a7365','#5c5649',`<span style="position:absolute;left:6cqi;top:6cqi;background:${Pa};font:800 4.2cqi Archivo;padding:1.5cqi 3cqi;color:${E}">DÉCOUVRE TON ASSO</span><span style="position:absolute;right:6cqi;top:6cqi">${num('1/13')}</span>`)}<div style="padding:5cqi 7cqi 6cqi">${T(hl('PEAK'),13)}<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 4cqi;margin-top:3cqi;font:600 3.6cqi Archivo;color:${E}"><span style="border-top:.6cqi solid ${E};padding-top:1cqi">PRÉSIDENT · Maël Cuq</span><span style="border-top:.6cqi solid ${E};padding-top:1cqi">THÈME · escalade</span></div></div></div>`,
+ reel:`<div style="position:absolute;inset:0;background:${Pa};display:flex;flex-direction:column">${ph('flex:1','linear-gradient(165deg,#bdb6a6,#8f8878)','#7a7365','#5c5649',`<span style="position:absolute;left:7cqi;top:12cqi;background:${Pa};font:800 4.6cqi Archivo;padding:1.5cqi 3cqi;color:${E}">DÉCOUVRE TON ASSO</span><span style="position:absolute;right:7cqi;top:12cqi">${num('1/13')}</span><div style="position:absolute;left:0;right:0;bottom:6cqi">${sub('« On grimpe pour oublier les partiels. »')}</div>`)}<div style="padding:6cqi 8cqi 14cqi">${T(hl('PEAK'),15)}</div></div>`},
+
+{id:'podcast',g:'Rendez-vous chaque semaine',name:'ESM Podcast',status:'Existant',
+ rythme:'Mercredi',format:'Épisode 20 à 40 min, Reels extraits',num:'ÉP. 14',fond:'Papier, photo en cadre noir',
+ sigName:'Le cadre noir et l’onde',sig:'L’invité·e est dans un cadre noir épais, sous une onde sonore et une durée. C’est le seul projet où le noir occupe une grande surface, et seulement autour de la photo.',
+ sigIc:`<div style="width:60px;height:48px;background:${E};padding:5px"><div style="background:#8b8476;height:100%"></div></div><div style="display:flex;gap:2px;height:22px;align-items:center;margin-left:6px">${[40,90,60,100,50,80].map(h=>`<i style="width:3px;height:${h}%;background:${E}"></i>`).join('')}</div>`,
+ voix:'L’animateur posé qui laisse parler. Des titres qui promettent une information utile, pas un clash.',
+ titre:'PARTIR EN ÉCHANGE SANS SE RUINER',legende:'Épisode 14 : Inès est partie à Singapour avec un budget d’étudiant. Logement, bourses, et la fois où elle a payé un café 9 €. 32 minutes, lien en bio.',
+ oui:['Un titre qui annonce ce qu’on apprend','La durée de l’épisode','Les Reels extraits avec une citation en sous-titre'],non:['Des titres « choc » ou en question piège','Plus de deux invités sur la couverture'],
+ feed:wrap(top('ESM PODCAST',num('ÉP. 14'))+T('PARTIR EN '+hl('ÉCHANGE')+' SANS SE RUINER',9.5)+`<div style="flex:1;background:${E};padding:2.5cqi;display:flex">${ph('flex:1','linear-gradient(160deg,#6b6b6b,#3e3e3e)','#8a8a8a','#5a5a5a')}</div>`+`<div style="display:flex;gap:3cqi;align-items:center">${wave(26)}<span style="flex:none;font:800 4cqi Archivo;color:${E}">32 MIN</span></div>`),
+ reel:wrap(top('ESM PODCAST · EXTRAIT',num('ÉP. 14'))+`<div style="margin-top:8cqi">${T('« J’AI PAYÉ UN '+hl('CAFÉ')+' 9 €. »',11)}</div>`+`<div style="flex:1;background:${E};padding:2.5cqi;display:flex">${ph('flex:1','linear-gradient(160deg,#6b6b6b,#3e3e3e)','#8a8a8a','#5a5a5a')}</div>`+`<div style="height:1.4cqi;background:#d6d0c2;border-radius:1cqi;margin-bottom:8cqi"><div style="width:38%;height:100%;background:${E}"></div></div>`,Pa,8)},
+
+{id:'school-week',g:'Rendez-vous chaque semaine',name:'School Week',status:'Existant',
+ rythme:'Vendredi',format:'Carrousel 4 à 6 slides',num:'SEMAINE 02',fond:'Papier, bandeau jaune',
+ sigName:'Le bandeau jaune et la liste',sig:'Un bandeau jaune pleine largeur avec un trait noir, puis une liste numérotée. Chaque slide suivante développe une info, avec un gros numéro.',
+ sigIc:`<div style="width:84px"><div style="background:${Y};border-bottom:3px solid ${E};height:16px"></div><div style="font:700 10px/1.5 Archivo;margin-top:4px;text-align:left">1 ─────<br>2 ────<br>3 ──────</div></div>`,
+ voix:'Le camarade bien informé qui te fait gagner du temps. Une phrase par info, un clin d’œil à la fin.',
+ titre:'CE QU’IL FALLAIT RETENIR CETTE SEMAINE',legende:'Listes BDE, horaires de la cafét’ et date du gala : tout ce qu’il fallait savoir cette semaine, en 30 secondes. Swipe.',
+ oui:['3 à 5 infos vérifiées, avec la source','Une slide par info','Une annotation Caveat sur la dernière slide'],non:['Des rumeurs non vérifiées','Plus de 25 mots par slide'],
+ feed:`<div style="position:absolute;inset:0;background:${Pa};display:flex;flex-direction:column"><div style="background:${Y};padding:4cqi 7cqi;font:400 7cqi 'Archivo Black';color:${E};border-bottom:1.2cqi solid ${E};display:flex;justify-content:space-between"><span>SCHOOL WEEK</span><span>02</span></div><div style="padding:6cqi 7cqi;display:flex;flex-direction:column;flex:1;gap:4cqi">${T('CE QU’IL FALLAIT RETENIR CETTE SEMAINE',9.5)}<div style="display:flex;flex-direction:column;gap:2cqi">${['Les listes BDE sont tombées','La cafét’ ferme à 19h','Le gala a une date'].map((x,i)=>`<div style="display:flex;gap:3cqi;align-items:baseline;border-top:.6cqi solid ${E};padding-top:2cqi;font:700 4.6cqi Archivo;color:${E}"><span style="font:400 6cqi 'Archivo Black'">${i+1}</span>${x}</div>`).join('')}</div><div style="margin-top:auto;text-align:right">${cav('(swipe, on t’a fait gagner 2 h)')}</div></div></div>`,
+ reelLabel:'Slide 2 du carrousel',
+ reel:`<div style="position:absolute;inset:0;background:${Pa};display:flex;flex-direction:column"><div style="background:${Y};padding:5cqi 8cqi;font:400 6cqi 'Archivo Black';color:${E};border-bottom:1.2cqi solid ${E}">SCHOOL WEEK 02</div><div style="padding:8cqi;flex:1;display:flex;flex-direction:column;gap:4cqi"><div style="font:400 50cqi/.8 'Archivo Black';color:${Y};-webkit-text-stroke:1.2cqi ${E}">1</div>${T('LES LISTES BDE SONT TOMBÉES',11)}${txt('Trois listes, un débat jeudi en amphi, vote la semaine prochaine.',5)}${ph('flex:1;border-radius:2cqi')}</div></div>`},
+
+{id:'journal',g:'Rendez-vous chaque mois',name:'Le Journal du mois',status:'Pôle Journal, à lancer',
+ rythme:'Premier lundi du mois',format:'Carrousel 8 à 10 slides',num:'N°1 · JANVIER 2027',fond:'Papier, colonnes',
+ sigName:'La une de journal',sig:'Un vrai titre de journal en haut (« Le Journal du Patio »), un filet double, des colonnes de texte. C’est le seul format où on lit vraiment : un récap du mois et un édito.',
+ sigIc:`<div style="width:84px;text-align:center"><div style="font:400 9px 'Archivo Black';border-bottom:3px double ${E};padding-bottom:2px">LE JOURNAL</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:4px">${'<i style="height:30px;background:repeating-linear-gradient(#141414 0 2px,transparent 2px 6px);display:block"></i>'.repeat(3)}</div></div>`,
+ voix:'La rédaction du journal étudiant : un édito signé, des brèves, une rubrique décalée en dernière page.',
+ titre:'JANVIER : CE QUI A CHANGÉ AU PATIO',legende:'Le Journal du Patio, n°1. Au sommaire : le nouveau bureau, la cafét’, les assos qui recrutent et l’horoscope des partiels. Swipe pour lire.',
+ oui:['Un édito signé par un membre','Un sommaire sur la une','Une dernière page drôle (horoscope, petites annonces)'],non:['Des pavés de plus de 60 mots par slide','Reprendre telles quelles les infos de School Week'],
+ feed:wrap(`<div style="text-align:center;border-bottom:1.4cqi double ${E};padding-bottom:2cqi"><div style="font:400 9cqi/1 'Archivo Black';color:${E}">LE JOURNAL DU PATIO</div><div style="display:flex;justify-content:space-between;font:600 3.4cqi Archivo;color:${E};margin-top:2cqi;border-top:.5cqi solid ${E};padding-top:1cqi"><span>N°1</span><span>JANVIER 2027</span><span>GRATUIT</span></div></div>`+T('CE QUI A '+hl('CHANGÉ')+' AU PATIO',9)+`<div style="flex:1;display:grid;grid-template-columns:1.3fr 1fr;gap:3cqi">${ph('','linear-gradient(160deg,#cfc9bb,#a9a294)')}<div style="display:flex;flex-direction:column;gap:2cqi;font:600 3.4cqi/1.3 Archivo;color:${E}"><b style="font:400 3.8cqi 'Archivo Black'">AU SOMMAIRE</b>${['Le nouveau bureau','La cafét’ change','Les assos qui recrutent','L’horoscope des partiels'].map((x,i)=>`<span style="border-top:.5cqi solid ${E};padding-top:1cqi">p.${i+2} · ${x}</span>`).join('')}</div></div>`),
+ reelLabel:'Page intérieure du carrousel',
+ reel:wrap(`<div style="font:600 4cqi Archivo;color:${E};border-bottom:1.2cqi double ${E};padding-bottom:2cqi;display:flex;justify-content:space-between"><span>LE JOURNAL DU PATIO</span><span>p.2</span></div>`+T('L’ÉDITO',12)+`<div style="columns:2;column-gap:4cqi;font:400 3.8cqi/1.45 Archivo;color:${E};flex:1;overflow:hidden">Janvier, nouveau départ. On a tout supprimé, tout repensé, et gardé ce qui comptait : vous. Chaque lundi on vous tend le micro, chaque vendredi on résume la semaine. Ce journal, c’est la version longue. Bonne lecture, et bon courage pour les partiels, on est avec vous. Enfin, pas pendant l’épreuve.</div>`+`<div style="text-align:right">${cav('Ya, secrétaire général')}</div>`,Pa,8)},
+
+{id:'enquete',g:'Vidéos concept',name:'Enquête d’action',status:'Concept existant (brainsto 2023-24)',
+ rythme:'1 par mois',format:'Vidéo 3 à 5 min, teaser Reel',num:'AFFAIRE N°01',fond:'Papier, dossier',
+ sigName:'Le dossier caviardé',sig:'Des barres noires sur le texte, un tampon jaune « AFFAIRE N° » penché, et la seule typo différente : Archivo Narrow, comme un dossier de presse.',
+ sigIc:`<div style="font:700 9px/1.8 'Archivo Narrow';text-align:left;width:80px">Le ████ du ███<br>████ a été vu<br>le █ janvier</div><span style="position:absolute;right:4px;bottom:6px;background:${Y};border:2px solid ${E};font:400 8px 'Archivo Black';padding:1px 4px;transform:rotate(-10deg)">AFFAIRE</span>`,
+ voix:'La voix off d’investigation, ultra dramatique, sur un sujet minuscule. Plus le sujet est petit, plus le ton est grave.',
+ titre:'L’AFFAIRE DE LA BARRE CHOCOLATÉE',legende:'Depuis trois semaines, le distributeur du 2e étage garde une barre chocolatée prisonnière. Nos enquêteurs se sont rendus sur place. Ce qu’ils ont découvert va vous surprendre (un peu).',
+ oui:['Des sujets inoffensifs du quotidien','Des « témoins » floutés mais complices','Des chiffres absurdement précis'],non:['Mettre en cause une personne ou un commerce réel sans accord','Faire croire à une vraie affaire'],
+ feed:wrap(top(`<span style="font:700 4.4cqi 'Archivo Narrow'">ENQUÊTE D’ACTION · ESM</span>`)+`<div style="font:700 13cqi/.95 'Archivo Narrow';color:${E};text-transform:uppercase">L’affaire de la barre ${hl('chocolatée')}</div>`+`<div style="font:600 3.8cqi/2 'Archivo Narrow';color:${E}">Le distributeur du ${redact(14)} étage<br>retient depuis ${redact(10)} jours une<br>barre de ${redact(18)} grammes. Témoin : ${redact(16)}</div>`+ph('flex:1;border-radius:1cqi;filter:grayscale(1)','linear-gradient(160deg,#cfcfcf,#8c8c8c)','#7a7a7a','#5a5a5a',`<div style="position:absolute;left:30%;right:30%;top:18%;height:12%;background:${E}"></div>`)+`<div style="position:absolute;right:6cqi;top:30cqi;background:${Y};border:1cqi solid ${E};padding:2cqi 4cqi;font:400 5cqi 'Archivo Black';color:${E};transform:rotate(-10deg)">AFFAIRE N°01</div>`),
+ reel:wrap(top(`<span style="font:700 4.6cqi 'Archivo Narrow'">ENQUÊTE D’ACTION</span>`)+`<div style="margin-top:10cqi;font:700 12cqi/.98 'Archivo Narrow';color:${E}">« C’EST ICI, DANS LE ${hl('95')}… »</div>`+ph('flex:1;border-radius:1cqi;filter:grayscale(1)','linear-gradient(160deg,#cfcfcf,#8c8c8c)','#7a7a7a','#5a5a5a',`<div style="position:absolute;left:30%;right:30%;top:20%;height:10%;background:${E}"></div><div style="position:absolute;left:0;right:0;bottom:8cqi">${sub('Témoin anonyme, voix modifiée')}</div>`)+`<div style="position:absolute;right:8cqi;top:46cqi;background:${Y};border:1cqi solid ${E};padding:2cqi 4cqi;font:400 5cqi 'Archivo Black';color:${E};transform:rotate(-10deg)">AFFAIRE N°01</div>`,Pa,8)},
+
+{id:'voiture',g:'Vidéos concept',name:'En voiture',status:'Idée AG oct. et bureau 3 déc., à lancer',
+ rythme:'1 par mois',format:'Interview 5 à 8 min, Reels extraits',num:'ESM · 01 · 27',fond:'Papier, cadre pare-brise',
+ sigName:'La plaque et le pare-brise',sig:'Une plaque d’immatriculation jaune sert de numéro d’épisode, et la photo est cadrée comme un pare-brise, avec un rétroviseur en haut.',
+ sigIc:plate('ESM·01').replace(/cqi/g,'px').replace(/5px 'Archivo/,"13px 'Archivo"),
+ voix:'La discussion détendue sur la route : on parle vrai, avec des questions perso mais jamais gênantes.',
+ titre:'EN VOITURE AVEC LE PRÉSIDENT DU BDE',legende:'Premier trajet : 20 minutes de route avec le président du BDE. On a parlé campagne, sommeil et playlist. Il a mis du Céline Dion. Épisode complet en bio.',
+ oui:['Toujours le même cadrage, depuis la banquette arrière','La plaque comme numéro d’épisode','Une question « playlist » à chaque épisode'],non:['Filmer le conducteur pendant qu’il conduit et parle (sécurité : on tourne à l’arrêt ou avec un chauffeur)','Plus de deux personnes à l’écran'],
+ feed:wrap(top('EN VOITURE','')+T('EN VOITURE AVEC LE '+hl('PRÉSIDENT')+' DU BDE',9.5)+`<div style="flex:1;position:relative;border:2.4cqi solid ${E};border-radius:14cqi 14cqi 4cqi 4cqi;overflow:hidden">${ph('position:absolute;inset:0','linear-gradient(170deg,#d9d3c4,#a9a294)')}<i style="position:absolute;left:38%;right:38%;top:0;height:8cqi;background:${E};border-radius:0 0 3cqi 3cqi"></i></div>`+`<div style="text-align:center">${plate('ESM · 01 · 27')}</div>`),
+ reel:wrap(top('EN VOITURE',plate('01',3.8))+`<div style="flex:1;position:relative;border:2.4cqi solid ${E};border-radius:16cqi 16cqi 4cqi 4cqi;overflow:hidden;margin-top:6cqi">${ph('position:absolute;inset:0','linear-gradient(170deg,#d9d3c4,#a9a294)',undefined,undefined,`<div style="position:absolute;left:0;right:0;bottom:8cqi">${sub('« Ta playlist de campagne ? »')}</div>`)}<i style="position:absolute;left:36%;right:36%;top:0;height:8cqi;background:${E};border-radius:0 0 3cqi 3cqi"></i></div>`+T('AVEC LE PRÉSIDENT DU BDE',9),Pa,8)},
+
+{id:'toquer',g:'Vidéos concept',name:'J’irai toquer chez toi',status:'Idée AG oct. et bureau 3 déc., à lancer',
+ rythme:'Toutes les 2 semaines',format:'Room tour 1 à 2 min',num:'CH. 214',fond:'Papier, cadre de porte',
+ sigName:'La porte et l’étiquette de chambre',sig:'La photo est dans un cadre de porte, avec une plaque jaune « CH. 214 · RÉS. ». Le titre commence toujours par « TOC TOC ».',
+ sigIc:`<div style="width:44px;height:62px;border:4px solid ${E};border-bottom:0;position:relative;margin-top:10px"><span style="position:absolute;left:50%;top:6px;transform:translateX(-50%);background:${Y};border:1.5px solid ${E};font:400 8px 'Archivo Black';padding:0 3px">214</span><i style="position:absolute;right:4px;top:30px;width:6px;height:6px;border-radius:50%;background:${E}"></i></div>`,
+ voix:'Le voisin curieux et poli : on admire, on pose des questions sur la déco, on ne juge jamais le désordre.',
+ titre:'TOC TOC : LA CHAMBRE 214',legende:'Toc toc. Clara nous ouvre sa chambre de 12 m² avec une cuisine cachée dans un placard. On n’a pas compris comment, mais ça marche. Visite complète en bio.',
+ oui:['L’accord écrit de l’occupant·e','La surface et la résidence en plaque','Un « objet préféré » montré à la fin'],non:['Montrer une adresse, un nom sur une boîte aux lettres ou des papiers perso','Se moquer du rangement'],
+ feed:wrap(top('J’IRAI TOQUER CHEZ TOI',`<span style="font:600 3.6cqi Archivo">12 M²</span>`)+T('TOC TOC : LA '+hl('CHAMBRE')+' 214',10)+`<div style="flex:1;display:flex;justify-content:center"><div style="width:72%;position:relative;border:2.4cqi solid ${E};border-bottom:0;overflow:hidden">${ph('position:absolute;inset:0','linear-gradient(170deg,#d9d3c4,#a9a294)')}<span style="position:absolute;left:50%;top:4cqi;transform:translateX(-50%);background:${Y};border:.8cqi solid ${E};font:400 4.4cqi 'Archivo Black';padding:.8cqi 3cqi;color:${E};white-space:nowrap">CH. 214</span><i style="position:absolute;right:5cqi;top:52%;width:4cqi;height:4cqi;border-radius:50%;background:${E}"></i></div></div>`),
+ reel:wrap(top('J’IRAI TOQUER CHEZ TOI','')+`<div style="margin-top:8cqi;font:400 20cqi/.9 'Archivo Black';color:${E}">TOC<br>${hl('TOC')}</div>`+`<div style="flex:1;display:flex;justify-content:center"><div style="width:80%;position:relative;border:2.4cqi solid ${E};border-bottom:0;overflow:hidden">${ph('position:absolute;inset:0','linear-gradient(170deg,#d9d3c4,#a9a294)')}<span style="position:absolute;left:50%;top:4cqi;transform:translateX(-50%);background:${Y};border:.8cqi solid ${E};font:400 4.6cqi 'Archivo Black';padding:.8cqi 3cqi;color:${E};white-space:nowrap">CH. 214</span></div></div>`,Pa,8)},
+
+{id:'cartes',g:'Vidéos concept',name:'Cartes sur table',status:'Idée bureau 3 déc. (format face caméra), à lancer',
+ rythme:'Toutes les 2 semaines',format:'Face caméra 1 à 3 min',num:'CARTE 07',fond:'Papier, carte posée',
+ sigName:'La carte question',sig:'L’invité·e tire des cartes. Chaque question est une carte blanche au bord noir, penchée, avec une ombre décalée. Le numéro de carte remplace le numéro d’épisode.',
+ sigIc:`<div style="width:54px;height:66px;background:#fff;border:3px solid ${E};border-radius:8px;box-shadow:4px 4px 0 ${E};transform:rotate(-6deg);font:400 9px 'Archivo Black';padding:5px;text-align:left">CARTE<br>07</div>`,
+ voix:'L’entretien intime et franc : l’invité·e répond face caméra, sans coupe, à des questions qu’il ou elle découvre.',
+ titre:'TON PLUS GROS MENSONGE EN ENTRETIEN ?',legende:'Carte 07 : son plus gros mensonge en entretien. Réponse honnête, regard caméra, aucun montage pour la sauver. Vidéo en bio.',
+ oui:['Un fond uni et un plan fixe','Des cartes vraiment imprimées, montrées à l’écran','Une carte « joker » que l’invité peut refuser'],non:['Des questions sur la vie amoureuse ou l’alcool','Couper une réponse pour la rendre gênante'],
+ feed:wrap(top('CARTES SUR TABLE','')+`<div style="flex:1;position:relative">${ph('position:absolute;inset:0;border-radius:2cqi','linear-gradient(160deg,#cfc9bb,#a9a294)')}<div style="position:absolute;left:6cqi;right:18cqi;bottom:6cqi">${card('07','TON PLUS GROS '+hl('MENSONGE')+' EN ENTRETIEN ?')}</div></div>`),
+ reel:wrap(top('CARTES SUR TABLE','')+`<div style="flex:1;position:relative;margin-top:6cqi">${ph('position:absolute;inset:0;border-radius:3cqi','linear-gradient(160deg,#cfc9bb,#a9a294)')}<div style="position:absolute;left:8cqi;right:8cqi;top:8cqi">${card('07','TON PLUS GROS MENSONGE EN ENTRETIEN ?',-4,8)}</div><div style="position:absolute;left:0;right:0;bottom:10cqi">${sub('« J’ai dit que je parlais allemand. »')}</div></div>`,Pa,8)},
+
+{id:'events',g:'Événements',name:'Events',status:'Existant (Comedy Club, events ESSEC)',
+ rythme:'Selon le calendrier',format:'Affiche, story compte à rebours, Reel aftermovie',num:'MAR. 10 NOV.',fond:'Jaune plein (seule exception)',
+ sigName:'L’affiche et le billet',sig:'Le seul projet sur fond jaune plein, pour qu’une soirée saute aux yeux dans la grille. En bas, un talon de billet détachable avec l’heure, le lieu et le prix.',
+ sigIc:`<div style="width:84px;height:56px;background:${Y};border:2px solid ${E};position:relative;font:400 10px 'Archivo Black';padding:5px;text-align:left">10 NOV<i style="position:absolute;left:0;right:0;bottom:14px;border-top:2px dashed ${E}"></i></div>`,
+ voix:'L’annonce de soirée confiante : des infos claires d’abord (date, lieu, heure), une promesse drôle ensuite.',
+ titre:'COMEDY CLUB',legende:'Le Comedy Club revient : 7 humoristes et une surprise, mardi 10 novembre à 20h30 au GA. La soirée la plus drôle de l’année, garantie sans ours polaires.',
+ oui:['Date, heure, lieu lisibles en 1 seconde','Le talon de billet sur chaque affiche','Une story compte à rebours J-3, J-1, ce soir'],non:['Des photos sur l’affiche (elles vont dans l’aftermovie)','Plus de 3 infos sur le talon'],
+ feed:`<div style="position:absolute;inset:0;background:${Y};display:flex;flex-direction:column;padding:7cqi;gap:3cqi">${top('EVENTS · ESM PRÉSENTE',logo.replace(hl('M'),'M'))}<div style="font:400 18cqi/.88 'Archivo Black';color:${E};margin-top:4cqi">COMEDY<br>CLUB</div><div style="font:400 8cqi/1 'Archivo Black';color:${E}">MAR. 10 NOV.</div>${txt('7 humoristes et une surprise.',4.6)}<div style="margin-top:auto;border-top:1cqi dashed ${E};padding-top:3cqi;display:flex;justify-content:space-between;font:800 4.2cqi Archivo;color:${E}"><span>20H30</span><span>AMPHI GA</span><span>5 €</span></div></div>`,
+ reelLabel:'Story compte à rebours',
+ reel:`<div style="position:absolute;inset:0;background:${Y};display:flex;flex-direction:column;padding:12cqi 8cqi;gap:4cqi">${top('COMEDY CLUB','')}<div style="font:400 48cqi/.85 'Archivo Black';color:${E};margin-top:10cqi">J-3</div>${T('7 HUMORISTES. 1 SURPRISE.',9)}<div style="margin-top:auto;background:${Pa};border:1cqi solid ${E};padding:4cqi;font:800 5cqi Archivo;color:${E};text-align:center">Rappel : mar. 10 nov., 20h30</div></div>`}
+];
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('nav').innerHTML='<a href="#base">Les bases</a>'+P.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
+document.getElementById('feed').innerHTML=P.map(p=>`<div class="post">${p.feed}</div>`).join('')+`<div class="post">${P[0].extra}</div>`;
+document.querySelector('#tbl tbody').innerHTML=P.map(p=>`<tr><td><a href="#${p.id}" style="color:inherit">${p.name}</a></td><td>${p.sigName}</td><td>${p.fond}</td><td>${p.num}</td><td>${p.rythme}</td></tr>`).join('');
+let g='';
+document.getElementById('projets').innerHTML=P.map(p=>{
+ const head=p.g!==g?(g=p.g,`<div class="grp">${p.g}</div>`):`<div class="grp">${p.g}</div>`;
+ const mocks=p.extra
+  ?`<div class="mocks three"><div><div class="post">${p.feed}</div><p class="cap">Post du feed</p></div><div><div class="reel">${p.reel}</div><p class="cap">Couverture de Reel</p></div><div><div class="post">${p.extra}</div><p class="cap">${p.extraCap}</p></div></div>`
+  :`<div class="mocks"><div><div class="post">${p.feed}</div><p class="cap">Post du feed</p></div><div><div class="reel">${p.reel}</div><p class="cap">${p.reelLabel||'Couverture de Reel'}</p></div></div>`;
+ return `<section class="band" id="${p.id}"><div class="in">${head}<h2>${p.name}</h2><p class="note" style="margin-top:6px">${p.status}</p>
+ <div class="pj"><div>
+  <div class="sig"><div class="ic">${p.sigIc}</div><div><h3>Signature : ${p.sigName}</h3><p>${p.sig}</p></div></div>
+  <div class="id"><div><b>Rythme</b>${p.rythme}</div><div><b>Format</b>${p.format}</div><div><b>Numéro</b>${p.num}</div></div>
+  <div class="tone"><h3>Ton</h3><p>${esc(p.voix)}</p><p><b>Titre type :</b> ${esc(p.titre)}</p><p style="margin:0"><b>Légende type :</b> ${esc(p.legende)}</p></div>
+  <div class="rules"><div><b>On fait</b><ul>${p.oui.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>On évite</b><ul>${p.non.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ </div>${mocks}</div></div></section>`}).join('');
+}
+</script>
+</body>
+</html>

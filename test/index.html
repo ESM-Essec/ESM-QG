@@ -460,7 +460,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <div class="band hero"><div class="wrap">
     <div>
       <h1>Nouvelle ère ESM : retour le <span class="hl">4 janvier</span></h1>
-      <p class="lede">Tout ce qu'il faut pour faire tourner l'asso : le calendrier, le suivi des vidéos, les tournages, le matériel, les idées et les annonces. Chaque membre peut ajouter et modifier.</p>
+      <p class="lede">Tout ce qu'il faut pour faire tourner l'asso : le calendrier, le suivi des vidéos, les tournages, les ressources, les idées et les annonces. Chaque membre peut ajouter et modifier.</p>
       <div class="count"><span class="n" id="jj">J-20</span><span class="l" id="jl">avant le lancement sur Insta</span></div>
       <p class="note" style="margin-top:6px">on compte sur toi !</p>
     </div>
@@ -490,7 +490,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <p class="intro"><b>Pour les nouveaux :</b> 5 minutes pour être prêt, à faire une fois en arrivant.</p>
   <div class="bv-hero">
     <figure class="bv-photo" id="bv-photo"></figure>
-    <div class="bv-hi"><h2>Bienvenue à l'ESM</h2><p class="lede">Le média des étudiants de l'ESSEC. Ici, tu trouves tout pour tourner, monter et poster avec nous.</p>
+    <div class="bv-hi"><h2>Bienvenue à ESM</h2><p class="lede">Le média des étudiants de l'ESSEC. Ici, tu trouves tout pour tourner, monter et poster avec nous.</p>
     <button type="button" class="btn sm" id="bv-ph-btn" hidden>Changer la photo d'équipe</button><input type="file" id="bv-ph-in" accept="image/*" style="display:none"></div>
   </div>
 
@@ -499,8 +499,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
   <div class="sub bv-vsec"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute pour prendre le site en main.</p></div></div>
   <div class="bv-vids">
-    <figure><video src="../media/qg-en-1-minute.mp4?v=4" poster="../media/qg-en-1-minute.jpg" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », voir le calendrier.</figcaption></figure>
-    <figure><video src="../media/tournage-et-video.mp4?v=4" poster="../media/tournage-et-video.jpg" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
+    <figure><video src="../media/qg-en-1-minute.mp4?v=5" poster="../media/qg-en-1-minute.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », le calendrier et le Drive.</figcaption></figure>
+    <figure><video src="../media/tournage-et-video.mp4?v=5" poster="../media/tournage-et-video.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
   </div></div>
 
   <div class="sub"><div class="head"><div><h2>Une vidéo, du début à la fin</h2><p class="lede">Touche une étape pour ouvrir l'onglet.</p></div></div>
@@ -1032,7 +1032,7 @@ const POLES=[
  {nom:'Actualités',head:'Nathan',resume:"Le pôle raconte ce qui se passe à l'ESSEC, chaque semaine, en vidéo et en texte.",
   missions:[["Lundi Patio","Choisir la question de la semaine dans la banque de questions, organiser le tournage du lundi au Patio, puis écrire le texte du post."],["Sète et BBQ","Couvrir ces moments de l'asso en vidéo et en texte (déroulé à préciser par le head)."],["Events des assos","Couvrir les events des autres assos (Modessec, HFS…). Les events à couvrir sont dans le calendrier, en type « À couvrir » : on clique sur « J'y vais »."],["Vidéos Découvre ton asso","Organiser les interviews des présidents d'assos, préparer les questions et écrire les textes. L'annuaire des assos (onglet Bureau) dit où en est chaque asso."],["Écrire les textes","Chaque vidéo du pôle sort avec son texte. Le générateur de légendes de l'onglet Vidéos donne une base à reprendre."]],
   rubriques:[['tournages','Tournages','inscriptions, questions du Lundi Patio, check-list, droits à l\'image'],['calendrier','Calendrier','events à couvrir'],['videos','Vidéos','suivi et légendes']]},
- {nom:'Vidéos concepts',head:'Sacha',resume:"Le pôle invente et produit les formats maison de l'ESM, avec leurs textes.",
+ {nom:'Vidéos concepts',head:'Sacha',resume:"Le pôle invente et produit les formats maison d'ESM, avec leurs textes.",
   missions:[["Micro-reportage","Préparer le sujet, les questions et les lieux, tourner, puis transmettre les rushs au montage."],["Podcast","Trouver les invités, préparer le déroulé, organiser l'enregistrement et écrire le texte de sortie."],["Autres concepts vidéo","Proposer de nouveaux formats dans l'onglet Idées, les tester, puis les ajouter au suivi des vidéos une fois validés par le bureau."],["Textes","Écrire le texte de chaque vidéo du pôle avant le passage à « À valider »."]],
   rubriques:[['idees','Idées','nouveaux concepts et veille'],['videos','Vidéos','suivi, fiche vidéo, légendes'],['tournages','Tournages','dates, matériel, droits à l\'image']]},
  {nom:'Montage',head:'Lena',resume:"Le pôle monte tout ce qui est tourné : étalonnage (colo) et sous-titres compris. C'est le pôle le plus chargé, donc tout passe par son calendrier.",
@@ -1041,19 +1041,19 @@ const POLES=[
  {nom:'Réseaux',head:'Lena',resume:"Le pôle s'occupe des comptes : site, YouTube, Insta et TikTok. Il est le dernier regard avant qu'un contenu sorte.",
   missions:[["Identité des comptes","Bio, design, typographies et stories, en suivant la charte « Le Journal du Patio »."],["Miniatures","Faire la miniature de chaque vidéo YouTube et la couverture de chaque Reel."],["Dernier contrôle","Vérifier le montage, le contenu et le texte avant publication. L'aperçu de la grille Insta montre les 9 prochains posts pour garder un fil cohérent."],["Publier et mesurer","Poster aux dates du calendrier et noter les stats du mois dans l'onglet Bureau."]],
   rubriques:[['videos','Vidéos','suivi, légendes, vidéos à poster'],['banque','Ressources','Drive, charte et modèles'],['bureau','Bureau','stats Insta']]},
- {nom:'Journal',head:'Ulysse',resume:"Le pôle sort le journal hebdomadaire de l'ESM.",
-  missions:[["Lien avec les vidéos et le calendrier","Reprendre les Découvre ton asso et les dates de la semaine pour nourrir le journal."],["Design du journal","Mettre en page chaque numéro dans la charte de l'ESM."],["Rédaction","Écrire et faire écrire les articles, puis suivre chaque article jusqu'à sa parution."]],
+ {nom:'Journal',head:'Ulysse',resume:"Le pôle sort le journal hebdomadaire d'ESM.",
+  missions:[["Lien avec les vidéos et le calendrier","Reprendre les Découvre ton asso et les dates de la semaine pour nourrir le journal."],["Design du journal","Mettre en page chaque numéro dans la charte d'ESM."],["Rédaction","Écrire et faire écrire les articles, puis suivre chaque article jusqu'à sa parution."]],
   rubriques:[['journal','Journal','suivi des articles et des numéros'],['calendrier','Calendrier','ce qui se passe dans la semaine'],['videos','Vidéos','les Découvre ton asso sortis']]},
  {nom:'Ambassadeurs',head:'Radek',resume:"Le pôle cherche des partenaires pour financer et faire grandir l'asso.",
   missions:[["Recherche de partenariats","Lister les marques et structures à contacter, les contacter, relancer, puis noter chaque échange dans le suivi des partenaires."]],
   rubriques:[['bureau','Bureau','suivi des partenaires'],['annonces','Annonces','infos du bureau']]},
- {nom:'Events',head:'Maxine',resume:"Le pôle organise les events de l'ESM et gère leur communication avec les autres pôles.",
+ {nom:'Events',head:'Maxine',resume:"Le pôle organise les events d'ESM et gère leur communication avec les autres pôles.",
   missions:[["Calendrier des events","Mettre chaque event dans le calendrier dès que la date est connue."],["Organisation","AW, WESM, ETS, Comedy Club, cours d'écriture de sketch, visites de plateaux TV ou de films… : lieu, date, inscriptions, matériel."],["Communication","Préparer la comm de chaque event avec le pôle Réseaux et prévoir qui filme avec le pôle Actualités."]],
   rubriques:[['calendrier','Calendrier','dates des events'],['annonces','Annonces','sondages de disponibilités']]},
- {nom:'Intercampus',head:'Lenny',resume:"Le pôle fait vivre les campus de Rabat et de Singapour sur les comptes de l'ESM.",
+ {nom:'Intercampus',head:'Lenny',resume:"Le pôle fait vivre les campus de Rabat et de Singapour sur les comptes d'ESM.",
   missions:[["Vidéos Rabat","Visite du campus, micro-trottoirs et vidéos concept, en lien avec les étudiants sur place."],["Vidéos Singapour","Même chose pour le campus de Singapour."],["Envoi au montage","Récupérer les rushs à distance et les ajouter au suivi des vidéos avec le format « Intercampus »."]],
   rubriques:[['videos','Vidéos','suivi des vidéos Rabat et Singapour'],['tournages','Tournages','check-list et droits à l\'image'],['idees','Idées','idées de sujets']]},
- {nom:'Anciens',head:'Momo',resume:"Le pôle garde le lien avec les anciens membres de l'ESM.",
+ {nom:'Anciens',head:'Momo',resume:"Le pôle garde le lien avec les anciens membres d'ESM.",
   missions:[["Missions à préciser","Les tâches de ce pôle sont à compléter par Momo et le bureau."]],
   rubriques:[['annonces','Annonces','infos du bureau']]}
 ];
@@ -1095,8 +1095,8 @@ function ktF(k){
 }
 $('kt-add').addEventListener('click',()=>ktF(null));
 $('kt').addEventListener('click',e=>{const b=e.target.closest('[data-kted]');if(b){const k=S.kit.find(x=>x.id===b.dataset.kted);if(k)ktF(k)}});
-const LINKS=[['Instagram @esmessec','Le compte, remis à zéro le 4 janv.','https://www.instagram.com/esmessec/'],['Plan de relance','État des lieux et plan daté','https://claude.ai/artifact/2zRDkNnN2Aby8aBX9qRVH6'],['Charte DA « Journal du Patio »','Couleurs, typos, logo','https://claude.ai/artifact/Kpy4e2VdmdsacvHNqPHr8d'],['Calendrier Général','L\'ancien planning et les quotas','https://docs.google.com/spreadsheets/d/1w3KdGpNrv02T8G0IaBDuP6MtITqrzMDF4LZcSYThlDo'],['Charte matériel','À signer avant d\'emprunter','https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ'],['Statuts ESM','Bureau, membres, règles','https://drive.google.com/file/d/1NeqA4DedziioW_c5PZo89D5AeSEg2jwZ']];
-$('lk').innerHTML=LINKS.map(k=>`<a class="lk" href="${esc(k[2])}" target="_blank" rel="noopener"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></a>`).join('');
+const LINKS=[['Instagram @esmessec','Le compte, remis à zéro le 4 janv.','https://www.instagram.com/esmessec/'],['Charte DA « Journal du Patio »','Couleurs, typos, logo','charte.html'],['DA par projet','Un style de post par rubrique','da-projets.html'],['Calendrier Général','L\'ancien planning et les quotas','https://docs.google.com/spreadsheets/d/1w3KdGpNrv02T8G0IaBDuP6MtITqrzMDF4LZcSYThlDo'],['Charte matériel','À signer avant d\'emprunter','https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ'],['Statuts ESM','Bureau, membres, règles','https://drive.google.com/file/d/1NeqA4DedziioW_c5PZo89D5AeSEg2jwZ']];
+$('lk').innerHTML=LINKS.map(k=>`<a class="lk" href="${esc(k[2])}"${/^https?:/.test(k[2])?' target="_blank" rel="noopener"':''}><b>${esc(k[0])}</b><span>${esc(k[1])}</span></a>`).join('');
 
 
 // ===== ajouts : events à couvrir =====
