@@ -141,7 +141,7 @@ label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
 .col{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .col h3{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
 .col h3 em{font-style:normal;font-size:30px;line-height:1;font-weight:900}
-.col.review{box-shadow:0 0 0 3px var(--y)}
+
 .vid{background:var(--bg);border-radius:8px;padding:9px 10px;cursor:pointer;border:1.5px solid transparent;text-align:left;font:inherit;color:inherit;width:100%}
 .vid:hover{border-color:var(--ink)}
 .vid b{display:block;font-size:15px;line-height:1.25}
@@ -253,7 +253,7 @@ footer{font-size:14px;border-top:2px solid var(--ink)}
 .ann.pin{border-top-width:5px}
 .fig.y{background:transparent}
 .col{border-radius:0;border:0;border-top:2px solid var(--ink);padding:10px 0 0;box-shadow:none}
-.col.review h3{background:var(--y);padding:2px 4px}
+
 .vid{border-radius:0;background:var(--soft)}
 .wday{border-radius:0;border:1px solid var(--ink)}
 .wday.today{box-shadow:none}.wday.today .dh{background:var(--y)}
@@ -384,6 +384,9 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .bv-photo .ic{width:72px;height:72px}.bv-flow li a>div{display:flex;flex-direction:column}
 @media(max-width:600px){.bv-steps li>.btn,.bv-steps li>.ok-t{justify-self:start}}
 .bv-vsec .head{justify-content:center;text-align:center}
+.bv-hi{text-align:center}.bv-hi .lede{margin-left:auto;margin-right:auto}
+@media(min-width:901px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:0;align-items:start}.hero .wrap>div:first-child{display:contents}.hero h1{grid-column:1/-1;white-space:nowrap;font-size:clamp(26px,3.05vw,46px)}.hero .lede{grid-column:1/-1;max-width:none}.hero .count{margin-top:28px;grid-column:1/-1}.hero .count .l{max-width:none;white-space:nowrap}.hero .wrap>div:last-child{margin-top:28px;grid-column:1/-1}}
+body:not(.adm) a[href="#bureau"]{display:none!important}.shoot h3 .fil{font-weight:600;font-size:.8em;margin:0 auto 0 14px}.shoot h3 .fil b{background:var(--y);padding:0 3px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="apple-mobile-web-app-title" content="QG ESM">
@@ -460,9 +463,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <div class="band hero"><div class="wrap">
     <div>
       <h1>Nouvelle ère ESM : retour le <span class="hl">4 janvier</span></h1>
-      <p class="lede">Tout ce qu'il faut pour faire tourner l'asso : le calendrier, le suivi des vidéos, les tournages, les ressources, les idées et les annonces. Chaque membre peut ajouter et modifier.</p>
-      <div class="count"><span class="n" id="jj">J-20</span><span class="l" id="jl">avant le lancement sur Insta</span></div>
-      <p class="note" style="margin-top:6px">on compte sur toi !</p>
+      <p class="lede">Tout ce qu'il faut pour faire tourner l'asso : calendrier, vidéos, tournages, ressources, idées et annonces. Chaque membre peut ajouter et modifier.</p>
+      <div class="count"><span class="n" id="jj">J-20</span><span class="l" id="jl">avant le lancement sur Insta, on compte sur toi !</span></div>
     </div>
     <div>
       <div class="head" style="margin:0"><h3>Nos objectifs</h3><button type="button" class="btn sm y" id="but-add" hidden>+ Nouvel objectif</button></div>
@@ -494,31 +496,26 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
     <button type="button" class="btn sm" id="bv-ph-btn" hidden>Changer la photo d'équipe</button><input type="file" id="bv-ph-in" accept="image/*" style="display:none"></div>
   </div>
 
-  <div class="sub"><div class="head"><div><h2>Tes 4 premiers pas</h2><p class="lede" id="bv-prog"></p></div></div>
-  <ol class="bv-steps" id="bv-steps"></ol></div>
-
-  <div class="sub bv-vsec"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute pour prendre le site en main.</p></div></div>
-  <div class="bv-vids">
-    <figure><video src="../media/qg-en-1-minute.mp4?v=5" poster="../media/qg-en-1-minute.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », le calendrier et le Drive.</figcaption></figure>
-    <figure><video src="../media/tournage-et-video.mp4?v=5" poster="../media/tournage-et-video.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
-  </div></div>
-
   <div class="sub"><div class="head"><div><h2>Une vidéo, du début à la fin</h2><p class="lede">Touche une étape pour ouvrir l'onglet.</p></div></div>
   <ol class="bv-flow" id="bv-flow"></ol></div>
+
+  <div class="sub"><div class="head"><div><h2>Tes 4 premiers pas</h2><p class="lede" id="bv-prog"></p></div></div>
+  <ol class="bv-steps" id="bv-steps"></ol></div>
 
   <div class="sub"><div class="head"><div><h2>Qui appeler pour quoi</h2></div><a class="btn sm" href="#equipe">Toute l'équipe</a></div>
   <ul class="bv-who" id="bv-who"></ul></div>
 
-  <div class="sub"><div class="head"><div><h2>4 règles à connaître</h2></div></div>
-  <ul class="bv-rules" id="bv-rules"></ul></div>
+  <div class="sub bv-vsec"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute pour prendre le site en main.</p></div></div>
+  <div class="bv-vids">
+    <figure><video src="../media/qg-en-1-minute.mp4?v=5" poster="../media/qg-en-1-minute.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », le calendrier et le Drive.</figcaption></figure>
+    <figure><video src="../media/tournage-et-video.mp4?v=6" poster="../media/tournage-et-video.jpg?v=6" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Prendre un rôle, suivre sa vidéo jusqu'à la validation.</figcaption></figure>
+  </div></div>
 
-  <div class="sub"><div class="head"><div><h2>Questions fréquentes</h2></div><button type="button" class="btn y" id="faq-add">+ Ajouter une question</button></div>
-  <div id="faq"></div></div>
 </div></section>
 
 <section data-view="calendrier" class="band" hidden><div class="wrap">
   <div class="sub" style="margin:0 0 28px"><div class="head"><div><h2>Qui vient ?</h2><p class="lede">Les rendez-vous des 3 prochaines semaines. Réponds en un geste pour que les organisateurs sachent qui sera là.</p></div></div><div id="pres"></div></div>
-  <p class="intro"><b>Pour tout le monde :</b> les dates de tournage, de sortie et les events. Le pôle Events y ajoute ses dates, le bureau tient le reste à jour.</p>
+  <p class="intro"><b>Pour tout le monde :</b> les dates de tournage, de sortie et les events. Seuls les heads et le bureau ajoutent ou modifient les dates.</p>
   <div class="head"><h2>Calendrier</h2><span class="chips"><button type="button" class="btn" id="c-copy">Copier pour WhatsApp</button><button type="button" class="btn y" id="c-add">+ Ajouter un événement</button></span></div>
   <div class="cal-bar">
     <div class="grp">
@@ -541,34 +538,25 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="videos" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts, Montage et Réseaux :</b> chaque vidéo, de l'idée à la publication. On y suit qui monte quoi, on y valide et on y écrit les légendes.</p>
+  <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts, Montage et Réseaux :</b> chaque vidéo, de l'idée à la publication. On y suit qui monte quoi et on y valide. Les heads et le bureau ajoutent les vidéos.</p>
   <div class="head"><div><h2>Suivi des vidéos</h2><p class="lede">Chaque vidéo avance d'une colonne à l'autre. Une vidéo montée passe par « À valider » : le monteur colle le lien de sa version, le bureau écrit ses retours puis coche « Validé ».</p></div><button type="button" class="btn y" id="vd-add">+ Ajouter une vidéo</button></div>
   <div class="filters" id="vd-f" role="group" aria-label="Filtrer par format"></div>
   <div class="kan" id="kan"></div>
   <p class="status" data-st>Chargement des données en cours…</p>
   
-  <div class="sub"><div class="head"><div><h2>Générateur de légendes</h2><p class="lede">Remplis les champs : la légende suit les règles de la DA (des faits, des noms, une seule blague, à la fin).</p></div></div>
-  <div class="capgen"><div>
-    <label>Format<select id="cg-format"></select></label>
-    <label>Sujet (asso, question, event)<input id="cg-sujet" maxlength="120" placeholder="Ex. : Peak, l'asso d'escalade"></label>
-    <div class="row2"><label>Invité<input id="cg-invite" maxlength="80" placeholder="Ex. : Maël, président"></label><label>Interview par<input id="cg-itw" maxlength="80"></label></div>
-    <label>La chute (une seule blague)<input id="cg-chute" maxlength="160" placeholder="Ex. : Personne n'est tombé. Enfin, presque."></label>
-  </div><div><label>Légende<textarea id="cg-out" rows="9" readonly></textarea></label><button type="button" class="btn y" id="cg-copy">Copier la légende</button></div></div></div>
+  
 
 </div></section>
 
 <section data-view="tournages" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts et Intercampus :</b> on s'inscrit aux tournages, on choisit la question du Lundi Patio et on prépare le jour J.</p>
-  <div class="head"><div><h2>Inscriptions aux tournages</h2><p class="lede">Lundi Patio, chaque lundi à 12h30 au Patio. Prends un rôle : il faut au moins 1 intervieweur, 1 cadreur et 1 monteur pour que le tournage ait lieu.</p></div></div>
+  <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts et Intercampus :</b> les heads inscrivent leur pôle aux tournages, et on choisit le fil rouge de chaque Lundi Patio.</p>
+  <div class="head"><div><h2>Inscriptions aux tournages</h2><p class="lede">Lundi Patio, chaque lundi à 12h30 au Patio. Ton head inscrit les membres de son pôle : il faut au moins 1 intervieweur, 1 cadreur et 1 monteur pour que le tournage ait lieu.</p></div></div>
   <div class="shoots" id="shoots"></div>
   <p class="hyp"><b>Proposition</b> Nombre de places repris du planning d'octobre : 3 intervieweurs, 4 cadreurs, 1 monteur.</p>
   <p class="status" data-st>Chargement des données en cours…</p>
-  <div class="sub"><div class="head"><div><h2>Banque de questions</h2><p class="lede">Propose des questions pour Lundi Patio et vote pour tes préférées. Le bureau choisit la question de chaque lundi parmi les plus votées.</p></div><button type="button" class="btn y" id="q-add">+ Proposer une question</button></div>
+  <div class="sub"><div class="head"><div><h2>Banque de thèmes</h2><p class="lede">Un très bon thème vaut mieux que de très bonnes questions. Propose un fil rouge pour Lundi Patio et vote pour tes préférés. Le thème choisi s'affiche à côté de la date du tournage.</p></div><button type="button" class="btn y" id="q-add">+ Proposer un thème</button></div>
   <div id="qs"></div></div>
-  <div class="sub"><div class="head"><div><h2>Check-list du jour de tournage</h2><p class="lede">À cocher avant de partir. Les cases sont enregistrées sur ton téléphone seulement.</p></div></div>
-  <ul class="chk" id="chk"></ul><button type="button" class="btn sm" id="chk-reset">Tout décocher</button></div>
-  <div class="sub"><div class="head"><div><h2>Autorisations de droit à l'image</h2><p class="lede">Les statuts (article 9) imposent une autorisation écrite de chaque personne filmée. Le document signé reste sur le Drive : ici, on note seulement qui a signé.</p></div><button type="button" class="btn y" id="dr-add">+ Ajouter une autorisation</button></div>
-  <div id="dr"></div></div>
+  
 </div></section>
 
 <section data-view="banque" class="band" hidden><div class="wrap">
@@ -663,7 +651,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="bureau" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour le bureau et le pôle Ambassadeurs :</b> le suivi des membres, les stats, les partenaires, le budget et l'annuaire des assos.</p>
+  <p class="intro"><b>Réservé au bureau :</b> le suivi des membres, les stats, les partenaires, le budget et l'annuaire des assos.</p>
   <h2>Espace bureau</h2>
   <div id="who-adm" class="hyp" style="margin:10px 0 16px"></div>
   <div class="sub" id="dash-wrap" hidden style="margin:0 0 28px"><div class="head"><div><h2>Tableau de bord des membres</h2><p class="lede">Ce que chacun a fait, d'après le site : tournages, vidéos, idées, présences, annonces lues. Visible par le bureau seulement. Ce n'est qu'un indice : parle à la personne avant toute décision.</p></div></div><div id="dash"></div></div>
@@ -732,8 +720,9 @@ const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets
 
 // onglets
 const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','idees','journal','annonces','equipe','bureau'];
+const STAFF=()=>isAdmin||(S.heads||[]).some(h=>h.id===UID);
 function route(){
-  const h0=location.hash.slice(1),h=h0==='kit'||h0==='materiel'?'banque':h0;const v=VIEWS.includes(h)?h:'accueil';
+  const h0=location.hash.slice(1),h=h0==='kit'||h0==='materiel'?'banque':h0;const v=VIEWS.includes(h)&&(h!=='bureau'||isAdmin)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
   for(const a of document.querySelectorAll('#nav a,#tabbar a,.tb-grid a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const tbm=$('tb-more');if(tbm){const main=['accueil','calendrier','videos','tournages'].includes(v);tbm.toggleAttribute('aria-current',!main);if(!main)tbm.setAttribute('aria-current','page');const lk=document.querySelector('.tb-grid a[href="#'+v+'"]');$('tb-more-l').textContent=main||!lk?'Menu':lk.textContent}
@@ -901,7 +890,8 @@ function openDay(k){
   openDlg(`${JOURS[(x.getDay()+6)%7]} ${x.getDate()} ${MOIS[x.getMonth()]}`,(l.length?l.map(e=>evBtn(e)).join(''):'<p class="mute" style="margin-bottom:10px">Rien de prévu ce jour-là.</p>')+(canWrite?`<button type="button" class="btn y" data-addev="${k}" style="width:100%;margin-top:6px">+ Ajouter ce jour</button>`:''));
   onClose=()=>{dayOpen=null;renderAll()};
 }
-function evForm(e,day){
+function evForm(e,day){if(!STAFF()){if(!e)return;const c=canWrite;canWrite=false;try{return evForm0(e,day)}finally{canWrite=c}}return evForm0(e,day)}
+function evForm0(e,day){
   const back=dayOpen;dayOpen=null;
   form({title:e?(canWrite?'Modifier':'Détail'):'Nouvel événement',val:e||{date:day||(view==='week'&&monday(cur)>t0?ymd(monday(cur)):TODAY),type:'poste'},
     fields:[{k:'titre',l:'Titre',req:1,max:120},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'heure',l:'Heure',t:'time',half:1},{k:'type',l:'Type',t:'select',o:Object.entries(TYPES),half:1},{k:'format',l:'Format vidéo',t:'select',o:[['','Pas une vidéo']].concat(FMT.map(f=>[f[0],f[1]])),half:1},{k:'qui',l:'Qui',max:120,ph:'Ex. : Ulysse, pôle montage'},{k:'note',l:'Note',t:'textarea',max:600}],
@@ -952,26 +942,25 @@ function vdForm(v){
       {k:'lien',l:'Lien de la version à valider (Drive, YouTube…)',t:'url',max:500,ph:'https://'},
       {k:'retours',l:'Retours du bureau',t:'textarea',max:1500},{k:'valide',l:'Validé par le bureau, prêt à poster',t:'check'},{k:'note',l:'Note',t:'textarea',rows:2,max:600}],
     onSave:o=>save('videos',v&&v.id,o),onDelete:v?()=>del('videos',v.id):null});
-  if(v){const lb=document.createElement('button');lb.type='button';lb.className='btn';lb.textContent='Écrire la légende';lb.addEventListener('click',()=>{closeDlg();fillCaption(v)});const a0=dBody.querySelector('.d-act');a0.insertBefore(lb,a0.querySelector('.sp'))}
   const i=v?ST.findIndex(x=>x[0]===v.statut):-1;
   if(v&&canWrite&&i>=0&&i<ST.length-1){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Passer à « '+ST[i+1][1]+' »';
     b.addEventListener('click',async()=>{b.disabled=true;try{await save('videos',v.id,{...v._raw,statut:ST[i+1][0]});closeDlg()}catch(x){$('g-err').textContent=wErr(x);b.disabled=false}});
     const act=dBody.querySelector('.d-act');act.insertBefore(b,act.querySelector('.sp'))}
 }
 $('kan').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b){const v=S.videos.find(x=>x.id===b.dataset.vd);if(v)vdForm(v)}});
-$('vd-add').addEventListener('click',()=>vdForm(null));
+$('vd-add').addEventListener('click',()=>{if(STAFF())vdForm(null)});
 
 // tournages
 const ROLES=[['itw','Intervieweur',3],['cam','Cadreur',4],['mont','Monteur',1]];
 function shootDates(){let x=parse(TODAY<'2027-01-04'?'2027-01-04':TODAY);x=addD(x,(8-x.getDay())%7);return [0,1,2,3,4,5].map(i=>ymd(addD(x,7*i)))}
 function renderShoots(){
   $('shoots').innerHTML=shootDates().map(d=>{const ins=S.insc.filter(i=>i.date===d);const ok=ROLES.every(r=>ins.some(i=>i.role===r[0]));
-    return `<div class="shoot"><h3>${esc(fmtD(d))} ${ok?'<span class="tag ok">Équipe complète</span>':'<span class="tag">Il manque du monde</span>'}</h3><p class="mute" style="font-size:14px">Lundi Patio, 12h30, au Patio</p>${(()=>{const q=S.questions.find(x=>x.choisie===d);return q?`<p style="font-size:15px;margin-top:4px">Question : <b>${esc(q.texte)}</b></p>`:''})()}${ROLES.map(([k,l,n])=>{const p=ins.filter(i=>i.role===k);const mine=!!ME&&p.some(i=>i.nom===ME);
-      return `<div class="role"><div class="rh">${esc(l)} <span>${p.length}/${n}</span></div><div>${p.map(i=>`<span class="pill${ME&&i.nom===ME?' mine':''}">${esc(i.nom)}${canWrite?`<button type="button" data-unins="${esc(i.id)}" aria-label="Retirer ${esc(i.nom)}">×</button>`:''}</span>`).join('')}${canWrite&&p.length<n&&!mine?`<button type="button" class="btn sm" style="margin-top:6px" data-ins="${d}|${k}">Je m'inscris</button>`:''}</div></div>`}).join('')}</div>`}).join('');
+    return `<div class="shoot"><h3>${esc(fmtD(d))}${(()=>{const q=S.questions.find(x=>x.choisie===d);return q?` <span class="fil">Fil rouge : <b>${esc(q.texte)}</b></span>`:''})()} ${ok?'<span class="tag ok">Équipe complète</span>':'<span class="tag">Il manque du monde</span>'}</h3><p class="mute" style="font-size:14px">Lundi Patio, 12h30, au Patio</p>${ROLES.map(([k,l,n])=>{const p=ins.filter(i=>i.role===k);const mine=!!ME&&p.some(i=>i.nom===ME);
+      return `<div class="role"><div class="rh">${esc(l)} <span>${p.length}/${n}</span></div><div>${p.map(i=>`<span class="pill${ME&&i.nom===ME?' mine':''}">${esc(i.nom)}${STAFF()?`<button type="button" data-unins="${esc(i.id)}" aria-label="Retirer ${esc(i.nom)}">×</button>`:''}</span>`).join('')}${STAFF()&&p.length<n?`<button type="button" class="btn sm" style="margin-top:6px" data-ins="${d}|${k}">+ Inscrire</button>`:''}</div></div>`}).join('')}</div>`}).join('');
 }
 $('shoots').addEventListener('click',e=>{
   const a=e.target.closest('[data-ins]'),r=e.target.closest('[data-unins]');
-  if(a){const [date,role]=a.dataset.ins.split('|');needName(async()=>{a.disabled=true;try{await save('inscriptions',null,{date,role,nom:ME})}catch(x){a.disabled=false;alertBox(wErr(x))}})}
+  if(a&&STAFF()){const [date,role]=a.dataset.ins.split('|');const mm=myMember(),mp=mm?[poleOf(mm.pole),mm._raw.pole2?poleOf(mm._raw.pole2):''].filter(Boolean):[];const pris=S.insc.filter(i=>i.date===date).map(i=>i.nom);const L=S.membres.filter(m=>(isAdmin||!mp.length||mp.includes(poleOf(m.pole))||(m._raw.pole2&&mp.includes(poleOf(m._raw.pole2))))&&!pris.includes(m.prenom)).map(m=>m.prenom).sort((x,y)=>x.localeCompare(y));if(!L.length){alertBox("Aucun membre de ton pôle à inscrire. Les membres doivent d'abord remplir leur profil.");return}form({title:'Inscrire au tournage du '+fmtD(date),val:{nom:L.includes(ME)?ME:L[0]},fields:[{k:'nom',l:'Membre',t:'select',o:L.map(n=>[n,n])}],saveLabel:'Inscrire',onSave:o=>save('inscriptions',null,{date,role,nom:o.nom})})}
   if(r){r.disabled=true;del('inscriptions',r.dataset.unins).catch(x=>{r.disabled=false;alertBox(wErr(x))})}
 });
 
@@ -1113,10 +1102,10 @@ $('cv-add').addEventListener('click',()=>{form({title:'Event à couvrir',val:{da
 function renderQs(){
   const cnt={},mine=new Set();for(const v of S.qvotes){cnt[v.q]=(cnt[v.q]||0)+1;if(v.voter===VID)mine.add(v.q)}
   const l=[...S.questions].sort((a,b)=>(a.choisie?0:1)-(b.choisie?0:1)||(a.choisie||'').localeCompare(b.choisie||'')||(cnt[b.id]||0)-(cnt[a.id]||0)||a.texte.localeCompare(b.texte));
-  $('qs').innerHTML=l.length?l.map(q=>`<div class="qq${q.choisie?' chosen':''}"><button type="button" class="vote" data-qv="${esc(q.id)}" aria-pressed="${mine.has(q.id)}" aria-label="Voter pour cette question" ${canWrite?'':'disabled'}>${cnt[q.id]||0}<small>${mine.has(q.id)?'voté':'voter'}</small></button><div><div class="row"><b style="font-size:16px">${esc(q.texte)}</b><button type="button" class="btn sm" data-qed="${esc(q.id)}">${canWrite?'Modifier':'Détail'}</button></div><p class="who">${q.auteur?'Proposée par '+esc(q.auteur):''}${q.choisie?` <span class="tag y">Choisie pour le ${esc(fmtD(q.choisie))}</span>`:''}</p></div></div>`).join(''):'<div class="empty">Aucune question pour l\'instant, propose la première avec le bouton ci-dessus.</div>';
+  $('qs').innerHTML=l.length?l.map(q=>`<div class="qq${q.choisie?' chosen':''}"><button type="button" class="vote" data-qv="${esc(q.id)}" aria-pressed="${mine.has(q.id)}" aria-label="Voter pour ce thème" ${canWrite?'':'disabled'}>${cnt[q.id]||0}<small>${mine.has(q.id)?'voté':'voter'}</small></button><div><div class="row"><b style="font-size:16px">${esc(q.texte)}</b><button type="button" class="btn sm" data-qed="${esc(q.id)}">${canWrite?'Modifier':'Détail'}</button></div><p class="who">${q.auteur?'Proposé par '+esc(q.auteur):''}${q.choisie?` <span class="tag y">Fil rouge du ${esc(fmtD(q.choisie))}</span>`:''}</p></div></div>`).join(''):'<div class="empty">Aucun thème pour l\'instant, propose le premier avec le bouton ci-dessus.</div>';
   $('q-add').hidden=!canWrite;
 }
-const qF=q=>form({title:q?'Question':'Nouvelle question',val:q||{auteur:ME},fields:[{k:'texte',l:'Question',req:1,max:200,ph:'Ex. : Ton pire oral ?'},{k:'auteur',l:'Proposée par',max:60,half:1},{k:'choisie',l:'Choisie pour le lundi',t:'date',half:1}],onSave:o=>save('questions',q&&q.id,o),onDelete:q?()=>del('questions',q.id):null});
+const qF=q=>form({title:q?'Thème':'Nouveau thème',val:q||{auteur:ME},fields:[{k:'texte',l:'Thème (fil rouge)',req:1,max:200,ph:'Ex. : Les galères de la rentrée'},{k:'auteur',l:'Proposé par',max:60,half:1},{k:'choisie',l:'Fil rouge du lundi',t:'date',half:1}],onSave:o=>save('questions',q&&q.id,o),onDelete:q?()=>del('questions',q.id):null});
 $('q-add').addEventListener('click',()=>qF(null));
 $('qs').addEventListener('click',e=>{const ed=e.target.closest('[data-qed]'),vt=e.target.closest('[data-qv]');
   if(ed){const q=S.questions.find(x=>x.id===ed.dataset.qed);if(q)qF(q)}
@@ -1162,7 +1151,7 @@ $('tus').addEventListener('click',e=>{const v=e.target.closest('[data-tuv]'),ed=
 function renderCR(){
   const l=[...S.cr].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('crs').innerHTML=l.length?l.map(c=>{const acts=c.actions.split('\n').map(x=>x.trim()).filter(Boolean);return `<article class="ann"><time>${esc(fmtD(c.date))}${c.presents?', présents : '+esc(c.presents):''}</time><h3>${esc(c.titre)}</h3>${c.decisions?`<p style="font-weight:700;font-size:14px;margin-top:8px">Décisions</p><p class="txt">${esc(c.decisions)}</p>`:''}${acts.length?`<p style="font-weight:700;font-size:14px;margin-top:10px">Qui fait quoi</p><ul class="steps-list" style="padding-left:18px">${acts.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}<div class="foot"><span></span>${canWrite?`<button type="button" class="btn sm" data-cre="${esc(c.id)}">Modifier</button>`:''}</div></article>`}).join(''):'<div class="empty">Aucun compte rendu pour l\'instant.</div>';
-  $('cr-add').hidden=!canWrite;
+  $('cr-add').hidden=!(canWrite&&isAdmin);
 }
 const crF=c=>form({title:c?'Modifier le compte rendu':'Nouveau compte rendu',val:c||{date:TODAY,titre:'Réunion de bureau'},fields:[{k:'titre',l:'Réunion',req:1,max:120},{k:'date',l:'Date',t:'date',req:1,half:1},{k:'presents',l:'Présents',max:300,half:1},{k:'decisions',l:'Décisions',t:'textarea',rows:5,max:3000},{k:'actions',l:'Qui fait quoi (une ligne par action, ex. « Ya : message aux partants »)',t:'textarea',rows:5,max:3000}],onSave:o=>save('cr',c&&c.id,o),onDelete:c?()=>del('cr',c.id):null});
 $('cr-add').addEventListener('click',()=>crF(null));
@@ -1231,7 +1220,7 @@ $('c-copy').addEventListener('click',e=>{
 // ===== pour toi =====
 const mine=t=>{if(!ME)return false;const a=String(t||'').toLowerCase(),b=ME.toLowerCase().split(/\s+/)[0];return !!b&&a.split(/[^a-zà-öø-ÿ]+/i).includes(b)};
 function renderMe(){renderMe0();if($('pf-me'))$('pf-me').innerHTML=$('h-me').innerHTML;renderProfil()}
-function renderMe0(){
+function renderMe0(){try{const mm=myMember();if(mm&&mm.prenom&&mm.prenom!=='?'&&mm.prenom!==ME){ME=mm.prenom;ls.set('esm-nom',ME);showMe()}}catch(e){}
   const box=$('h-me');$('h-me-name').textContent=ME?'Changer de prénom':'Indiquer mon prénom';
   if(!ME){box.innerHTML='<p class="mute" style="grid-column:1/-1">Indique ton prénom pour voir ici tes tournages, tes vidéos, ton matériel et les annonces que tu n\'as pas lues.</p>';return}
   const sh=S.insc.filter(i=>i.nom===ME&&i.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
@@ -1241,9 +1230,9 @@ function renderMe0(){
   const ev=S.events.filter(e=>e.date>=TODAY&&mine(e.qui)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   const nl=S.annonces.filter(a=>!S.lus.some(l=>l.annonce===a.id&&l.voter===VID)).length;
   const lab=k=>(ST.find(s=>s[0]===k)||['','À tourner'])[1].toLowerCase();
-  box.innerHTML=`<div><b>Tes tournages</b><ul>${sh.length?sh.map(i=>`<li>${esc(fmtD(i.date))}, ${esc(rl[i.role]||i.role)}</li>`).join(''):'<li class="mute">Aucun. <a href="#tournages">Inscris-toi à un Lundi Patio</a>.</li>'}</ul></div>
+  box.innerHTML=`<div><b>Tes tournages</b><ul>${sh.length?sh.map(i=>`<li>${esc(fmtD(i.date))}, ${esc(rl[i.role]||i.role)}</li>`).join(''):'<li class="mute">Aucun. <a href="#tournages">Demande à ton head de t&#39;inscrire</a>.</li>'}</ul></div>
   <div><b>Tes vidéos en cours</b><ul>${vd.length?vd.map(v=>`<li>${esc(v.titre)} <span class="mute">(${esc(lab(v.statut))})</span></li>`).join(''):'<li class="mute">Aucune vidéo à ton nom.</li>'}</ul></div>
-  <div><b>Ton matériel et tes dates</b><ul>${mt.map(m=>`<li>${esc(m.nom)}, à rendre le ${esc(fmtD(m.retour))}</li>`).join('')}${ev.map(e=>`<li>${esc(fmtD(e.date))} : ${esc(e.titre)}</li>`).join('')}${!mt.length&&!ev.length?'<li class="mute">Rien d\'emprunté, aucune date à ton nom.</li>':''}</ul></div>
+  <div><b>Tes dates</b><ul>${mt.map(m=>`<li>${esc(m.nom)}, à rendre le ${esc(fmtD(m.retour))}</li>`).join('')}${ev.map(e=>`<li>${esc(fmtD(e.date))} : ${esc(e.titre)}</li>`).join('')}${!mt.length&&!ev.length?'<li class="mute">Rien d\'emprunté, aucune date à ton nom.</li>':''}</ul></div>
   <div><b>Annonces</b><ul><li>${nl?`<a href="#annonces">${nl} annonce${nl>1?'s':''} à lire</a>`:'Tu as tout lu.'}</li></ul></div>`;
 }
 $('h-me-name').addEventListener('click',()=>askName());
@@ -1255,7 +1244,7 @@ function searchAll(q){
   for(const e of S.events)if(hit(e.titre,e.qui,e.note))R.push(['Calendrier',e.titre,fmtD(e.date),()=>{location.hash='calendrier';cur=parse(e.date);renderCal();evForm(e)}]);
   for(const v of S.videos)if(hit(v.titre,v.itw,v.cam,v.monteur,v.note))R.push(['Vidéos',v.titre,(ST.find(s=>s[0]===v.statut)||['',''])[1],()=>{location.hash='videos';vdForm(v)}]);
   for(const i of S.idees)if(hit(i.titre,i.desc,i.auteur))R.push(['Idées',i.titre,i.statut,()=>{location.hash='idees';idF(i)}]);
-  for(const q2 of S.questions)if(hit(q2.texte))R.push(['Questions',q2.texte,q2.auteur,()=>{location.hash='tournages';qF(q2)}]);
+  for(const q2 of S.questions)if(hit(q2.texte))R.push(['Thèmes',q2.texte,q2.auteur,()=>{location.hash='tournages';qF(q2)}]);
   for(const a of S.annonces)if(hit(a.titre,a.texte))R.push(['Annonces',a.titre,fmtD(a.date),()=>{location.hash='annonces';closeDlg()}]);
   for(const c of S.cr)if(hit(c.titre,c.decisions,c.actions,c.presents))R.push(['Comptes rendus',c.titre,fmtD(c.date),()=>{location.hash='annonces';closeDlg()}]);
   for(const m of S.membres)if(hit(m.prenom,m.role,m.pole))R.push(['Équipe',m.prenom,m.pole+(m.role?', '+m.role:''),()=>{location.hash='equipe';mbF(m)}]);
@@ -1308,7 +1297,7 @@ function renderGrid(){
 const CG=['format','sujet','invite','itw','chute'];
 $('cg-format').innerHTML=FMT.map(f=>`<option value="${f[0]}">${esc(f[1])}</option>`).join('');
 function makeCaption(){
-  const v={};for(const k of CG)v[k]=$('cg-'+k).value.trim();
+  const v={};for(const k of CG)v[k]=String($('cg-'+k).value||'').trim();
   const F=v.format==='autre'?'':(FMT.find(f=>f[0]===v.format)||['',''])[1];
   const L=[];L.push((F?F.toUpperCase()+' : ':'')+(v.sujet||'…'));
   const who=[v.invite?'Avec '+v.invite+'.':'',v.itw?'Interview : '+v.itw+'.':''].filter(Boolean).join(' ');if(who)L.push(who);
@@ -1345,7 +1334,7 @@ function renderPolls(){
   $('polls').innerHTML=l.length?l.map(p=>{const opts=String(p.options||'').split('\n').map(x=>x.trim()).filter(Boolean);const vs=S.svotes.filter(v=>v.poll===p.id);const me=vs.find(v=>v.voter===VID);const myc=new Set(me&&Array.isArray(me.choix)?me.choix:[]);
     const cnt=opts.map((_,i)=>vs.filter(v=>Array.isArray(v.choix)&&v.choix.includes(i)));const max=Math.max(1,...cnt.map(c=>c.length));
     return `<div class="poll"><div class="row"><h3>${esc(p.question)}</h3>${canWrite?`<button type="button" class="btn sm" data-poe="${esc(p.id)}">Modifier</button>`:''}</div><p class="who">${p.multi?'Plusieurs choix possibles':'Un seul choix'}, ${vs.length} réponse${vs.length>1?'s':''}${p.clos?', <b>sondage clos</b>':''}${p.auteur?', par '+esc(p.auteur):''}</p>${opts.map((o,i)=>`<div class="opt"><button type="button" class="ob" data-pv="${esc(p.id)}|${i}" aria-pressed="${myc.has(i)}" ${p.clos||!canWrite?'disabled':''}><i style="width:${Math.round(cnt[i].length/max*100)}%"></i><span>${esc(o)}</span></button><small title="${esc(cnt[i].map(v=>v.nom).join(', '))}">${cnt[i].length} ${cnt[i].length>1?'voix':'voix'}</small></div>`).join('')}${vs.length?`<p class="who" style="margin-top:8px">Ont répondu : ${esc(vs.map(v=>v.nom).join(', '))}</p>`:''}</div>`}).join(''):'<div class="empty">Aucun sondage pour l\'instant.</div>';
-  showAdd('po-add',canWrite);
+  showAdd('po-add',canWrite&&STAFF());
 }
 const poF=p=>form({title:p?'Modifier le sondage':'Nouveau sondage',val:p||{auteur:ME},fields:[{k:'question',l:'Question',req:1,max:160,ph:'Ex. : Quel soir pour la réunion de rentrée ?'},{k:'options',l:'Choix (un par ligne)',t:'textarea',req:1,rows:5,max:1500,ph:'Lundi 4 janv., 19h\nMardi 5 janv., 19h'},{k:'multi',l:'Plusieurs choix possibles (pour des disponibilités)',t:'check'},{k:'clos',l:'Sondage clos',t:'check'},{k:'auteur',l:'Créé par',max:60}],onSave:o=>save('sondages',p&&p.id,{...o,date:p&&p.date||TODAY}),onDelete:p?()=>del('sondages',p.id):null});
 $('po-add').addEventListener('click',()=>poF(null));
@@ -1536,6 +1525,7 @@ $('bq-f').addEventListener('click',e=>{const f=e.target.closest('[data-bqf]');if
 $('bq').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-bq]');if(r){const b=S.banque.find(x=>x.id===r.dataset.bq);if(b)bqF(b)}});
 
 // ===== tableau de bord du bureau =====
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-head]');if(!b||!isAdmin)return;const id=b.dataset.head,is=(S.heads||[]).some(h=>h.id===id);b.disabled=true;(is?del('heads',id):save('heads',id,{prenom:b.dataset.hn,pole:b.dataset.hp})).catch(x=>{b.disabled=false;alertBox(wErr(x))})});
 function renderDash(){
   if(!$('dash'))return;$('dash-wrap').hidden=!isAdmin;if(!isAdmin)return;
   const n1=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').trim().toLowerCase().split(/\s+/)[0]||'';
@@ -1547,7 +1537,7 @@ function renderDash(){
   (S.lus||[]).forEach(l=>add(l.nom,'annonce lue',l.maj));
   const lim=ymd(new Date(t0.getTime()-30*864e5));
   const rows=[...S.membres].map(m=>{const a=(A[n1(m.prenom)]||[]).filter(x=>isD(x.date)&&x.date<=ymd(new Date(t0.getTime()+60*864e5)));a.sort((x,y)=>y.date.localeCompare(x.date));const last=a.find(x=>x.date<=TODAY)||a[0];const n30=a.filter(x=>x.date>=lim).length;return {m,last,n30,total:a.length}}).sort((x,y)=>x.n30-y.n30||x.m.prenom.localeCompare(y.m.prenom));
-  $('dash').innerHTML=rows.length?`<div style="overflow-x:auto"><table class="tbl stack dash"><thead><tr><th>Membre</th><th>Pôle</th><th>Dernière action</th><th class="n">Sur 30 jours</th><th class="n">Au total</th><th>À faire</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="k">${esc(r.m.prenom)}</td><td>${esc(poleOf(r.m.pole))}</td><td>${r.last?esc(r.last.quoi+', '+fmtD(r.last.date)):'<span class="mute">Rien sur le site</span>'}</td><td class="n">${r.n30}</td><td class="n">${r.total}</td><td>${r.n30===0?'<span class="relance">À relancer</span>':''}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:13px;margin-top:8px">Les noms sont rapprochés par prénom. Ce qui se passe hors du site (Insta, réunions) n'est pas compté.</p>`:'<p class="mute">Aucun membre dans l\'équipe pour l\'instant.</p>';
+  $('dash').innerHTML=rows.length?`<div style="overflow-x:auto"><table class="tbl stack dash"><thead><tr><th>Membre</th><th>Pôle</th><th>Dernière action</th><th class="n">Sur 30 jours</th><th class="n">Au total</th><th>À faire</th><th>Head</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="k">${esc(r.m.prenom)}</td><td>${esc(poleOf(r.m.pole))}</td><td>${r.last?esc(r.last.quoi+', '+fmtD(r.last.date)):'<span class="mute">Rien sur le site</span>'}</td><td class="n">${r.n30}</td><td class="n">${r.total}</td><td>${r.n30===0?'<span class="relance">À relancer</span>':''}</td><td>${r.m._raw.uid?`<button type="button" class="btn sm${(S.heads||[]).some(h=>h.id===r.m._raw.uid)?' y':''}" data-head="${esc(r.m._raw.uid)}" data-hn="${esc(r.m.prenom)}" data-hp="${esc(poleOf(r.m.pole))}">${(S.heads||[]).some(h=>h.id===r.m._raw.uid)?'Head':'Nommer head'}</button>`:'<span class="mute">Pas de compte</span>'}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:13px;margin-top:8px">Les noms sont rapprochés par prénom. Ce qui se passe hors du site (Insta, réunions) n'est pas compté.</p>`:'<p class="mute">Aucun membre dans l\'équipe pour l\'instant.</p>';
 }
 
 // ===== bienvenue =====
@@ -1570,7 +1560,7 @@ const STEPS_BV=[
  ['profil','Remplis ton profil','Pôle, rôle et photo.','Ouvrir mon profil',()=>{location.hash='profil'},()=>!!(typeof myMember==='function'&&myMember())],
  ['notif','Active les notifications','Pour savoir quand on compte sur toi.','Activer',()=>{location.hash='profil';setTimeout(()=>{const b=$('pf-nt-on');if(b&&!b.hidden)b.click()},150)},()=>typeof pushState==='function'&&pushState()==='on'],
  ['home','Mets le QG sur ton écran','Il s\'ouvre comme une appli.','Comment faire',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),80)},()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||!!ls.get('esm-home-ok')],
- ['tournage','Prends ton premier tournage','Commence comme cadreur.','Voir les tournages',()=>{location.hash='tournages'},()=>!!ME&&(S.insc||[]).some(i=>i.nom===ME)]];
+ ['tournage','Fais ton premier tournage','Ton head t\'inscrit, par exemple comme cadreur.','Voir les tournages',()=>{location.hash='tournages'},()=>!!ME&&(S.insc||[]).some(i=>i.nom===ME)]];
 const FLOW_BV=[['idee','Idée','Boîte à idées','idees'],['cam','Tournage','Onglet Tournages','tournages'],['montage','Montage','Onglet Vidéos','videos'],['valider','À valider','Le bureau relit','videos'],['poste','Posté','Sur Insta','calendrier']];
 const WHO_BV=[['Bureau','Valider une vidéo, une question d\'argent'],['Actualités','Lundi Patio, events, Découvre ton asso'],['Vidéos concepts','Podcast, micro-reportage, nouveau concept'],['Montage','Apprendre à monter, un rush, un modèle'],['Réseaux','Ce qui sort sur Insta, TikTok, YouTube'],['Journal','Écrire un article'],['Ambassadeurs','Partenaires et sponsors'],['Events','Soirées, AW, Comedy Club'],['Intercampus','Rabat, Singapour'],['Anciens','Contacter les anciens']];
 const RULES_BV=[['equipe','On contribue','Un membre qui ne fait rien peut être radié (statuts, art. 8).'],['materiel','Le matériel, c\'est pour l\'ESM','Charte signée avant d\'emprunter, tu en es responsable.'],['droit','Autorisation avant de filmer','Chaque personne filmée signe (statuts, art. 9).'],['bureau','Un doute ? Le bureau','Avant de poster quoi que ce soit de sensible.']];
@@ -1633,7 +1623,7 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
 const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderBv();renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe();renderBv()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:()=>{renderContrib();renderBv()},objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
-function renderAll(){showMe();try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+function renderAll(){showMe();try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['mt-add','id-add','eq-add'])$(b).hidden=!canWrite;for(const b of ['c-add','vd-add'])$(b).hidden=!(canWrite&&STAFF())}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
@@ -1642,11 +1632,13 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(!db){canWrite=false;setSt("Les données partagées ne sont pas disponibles : le site n'est pas encore relié à sa base. Recharge la page plus tard.");renderAll();return}
   try{usr=await window.claude.use('user')}catch(e){}
   if(usr){try{if(await usr.can('data.write')===false)canWrite=false;isAdmin=!!(await usr.canEdit())}catch(e){}}
+  document.body.classList.toggle('adm',isAdmin);route();
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
   const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
-  if(!isAdmin)delete map.suggestions;
+  if(!isAdmin){delete map.suggestions;delete map.budget;delete map.partenaires}
+  S.heads=[];try{db.collection('heads').onSnapshot(s=>{S.heads=s.docs.map(d=>({id:d.id,...(d.data()||{})}));if(!dlg.open)renderAll()},()=>{})}catch(e){}
   const total=Object.keys(map).length;let ok=0;
   const timer=setTimeout(()=>setSt("Le chargement prend du temps. Vérifie ta connexion : tout apparaîtra tout seul."),10000);
   const txt=['rep','event','jour','genre','titre','nom','prenom','date','heure','type','qui','note','statut','format','itw','cam','monteur','sortie','lien','retours','role','emprunteur','retour','desc','auteur','idee','voter','annonce','texte','pole','cat','url','assetId','semaine','meilleur','choisie','q','detail','logiciel','niveau','etapes','presents','decisions','actions','interlocuteur','relance','libelle','sens','categorie','personne','question','options','reunion','point','compte','plateforme','aime','r','mois','president','insta','poste','contenu','rubrique','lieu','script','tournage','debut'];
