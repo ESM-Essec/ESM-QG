@@ -356,8 +356,9 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=1797677395"></script>
-<script src="qg.js?v=1797677395"></script>
+<script src="vendor/firebase-messaging-compat.js"></script>
+<script src="config.js?v=1797678150"></script>
+<script src="qg.js?v=1797678150"></script>
 </head>
 <body>
 
@@ -402,6 +403,11 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
     <div class="head" style="margin:0;flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Mets le QG sur ton écran d'accueil</h3><p class="mute" style="margin:4px 0 0">Il s'ouvre ensuite comme une appli, en un geste.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn y" id="inst-go">Ajouter à l'écran d'accueil</button><button type="button" class="btn sm" id="inst-no">C'est fait</button></div></div>
     <div id="inst-how" hidden style="margin-top:12px"></div>
+  </div></div>
+  <div class="band" id="nt" hidden style="padding:14px 0;border-bottom:2px solid var(--ink);background:var(--y)"><div class="wrap">
+    <div class="head" style="margin:0;flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Active les notifications</h3><p style="margin:4px 0 0">Ton téléphone sonne quand une vidéo t'est confiée, quand le bureau publie une annonce ou quand un événement est ajouté.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="nt-go" style="background:var(--bg)">Activer</button><button type="button" class="btn sm" id="nt-no">Plus tard</button></div></div>
+    <p id="nt-msg" hidden style="margin:10px 0 0"></p>
   </div></div>
   <div class="band hero"><div class="wrap">
     <div>
@@ -587,6 +593,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <div id="pf-pole" class="roles"></div>
   <h2 class="sub">Pour moi</h2>
   <div id="pf-me" class="forme"></div>
+  <h2 class="sub">Notifications</h2>
+  <div class="pf-nt"><p id="pf-nt-txt" style="margin:12px 0 0;max-width:720px"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn y" id="pf-nt-on">Activer sur cet appareil</button><button type="button" class="btn" id="pf-nt-off" hidden>Couper sur cet appareil</button><button type="button" class="btn" id="pf-nt-test" hidden>M'envoyer un test</button></div></div>
   <h2 class="sub">Mon compte</h2>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="pf-home">Ajouter le QG à mon écran d'accueil</button><button type="button" class="btn" id="pf-out">Se déconnecter</button></div>
 </div></section>
@@ -696,7 +704,7 @@ const safeImg=u=>/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|https:\/
 const setAv=(el,name,photo)=>{if(!el)return;const u=safeImg(photo);el.textContent=u?'':((name||'?').trim().charAt(0).toUpperCase()||'?');el.style.backgroundImage=u?`url("${u}")`:'';el.classList.toggle('ph',!!u)};
 const avHTML=(name,photo)=>{const u=safeImg(photo);return u?`<i class="av-i ph" style="background-image:url(&quot;${esc(u)}&quot;)" aria-hidden="true"></i>`:`<i class="av-i" aria-hidden="true">${esc((name||'?').trim().charAt(0).toUpperCase()||'?')}</i>`};
 const myPhoto=()=>{let m=null;try{m=myMember()}catch(e){}if(m&&m._raw.photo)return m._raw.photo;if(m&&m._raw.photo==='')return '';return (window.QG_ME&&window.QG_ME.photo)||''};
-const QG_VER='19 déc. 12:00 (b)';
+const QG_VER='19 déc. 13:00';
 const meBtn=$('me-btn');const showMe=()=>{{const t=window.QG_TOP;$('am-ver').textContent='Version du '+QG_VER+(t?' · appli '+(t.st?'oui':'non')+', marge '+(getComputedStyle(document.documentElement).getPropertyValue('--sat').trim()||'0')+', écart '+t.gap:'')}$('av-n').textContent=ME||'Mon compte';setAv($('av-i'),ME,myPhoto());$('am-name').textContent=ME||'Mon compte';const q=window.QG_ME;if(q){$('am-mail').textContent=q.email;$('am-adm').innerHTML=q.admin?'<i class="dot"></i>Accès bureau':'Accès membre (pas bureau)';$('am-uid').hidden=!!q.admin}};
 
 const S={events:[],videos:[],insc:[],materiel:[],idees:[],votes:[],annonces:[],lus:[],membres:[],kit:[],stats:[],questions:[],qvotes:[],contribs:[],tutos:[],partenaires:[],budget:[],cr:[],droits:[],sondages:[],svotes:[],odj:[],sug:[],veille:[],reussites:[],faq:[],cfg:[],objectifs:[],assos:[],passation:[],fanzine:[],buts:[]};
@@ -784,6 +792,7 @@ function notify(c,d,p){
       if(nouveaux.length)queueMail({type:'video',dest:nouveaux,sujet:`Tu es ${VROLE[k]} sur « ${d.titre} »`,titre:`Tu es ${VROLE[k]}`,texte:`On compte sur toi pour la vidéo « ${d.titre} »${d.sortie?', qui doit sortir le '+fmtD(d.sortie):''}. Toutes les infos sont dans sa fiche.`,lien:'#videos'})}
     if(d.statut==='review'&&(!p||p.statut!=='review'))queueMail({type:'valider',dest:['bureau'],sujet:`À valider : « ${d.titre} »`,titre:'Une vidéo à valider',texte:`« ${d.titre} » est montée${d.monteur?' par '+d.monteur:''}. Elle attend tes retours dans la colonne « À valider ».`,lien:'#videos'});
   }
+  if(c==='events'&&!p&&d.titre)queueMail({type:'event',canal:'push',dest:['tous'],sujet:'Nouveau dans le calendrier',titre:'Nouveau dans le calendrier',texte:`${d.titre}${d.date?', le '+fmtD(d.date):''}${d.heure?' à '+d.heure:''}.`,lien:'#calendrier'});
   if(c==='annonces'&&!p)queueMail({type:'annonce',dest:['tous'],sujet:`ESM : ${d.titre}`,titre:d.titre,texte:String(d.texte||'').slice(0,1500),lien:'#annonces'});
 }
 const del=async(c,id)=>{await col(c).doc(id).delete()};
@@ -1413,6 +1422,41 @@ function renderWho(){const m=window.QG_ME;if(!m){$('who-adm').hidden=true;return
   :`<b>Pas dans le bureau</b> Ton compte (${esc(m.email)}) n'est pas dans la collection <code>admins</code> de Firebase. Ton identifiant (UID) : <code>${esc(m.uid)}</code> <button type="button" class="btn sm" id="uid-cp">Copier</button><br><span class="mute">Détail technique : ${m.adminErr==='introuvable'?'aucun document admins/'+esc(m.uid)+' trouvé':'lecture refusée ('+esc(m.adminErr)+')'}, mail vérifié : ${m.verified?'oui':'non'}.</span>`;
   const c=$('uid-cp');if(c)c.addEventListener('click',e=>copyText(m.uid,e.currentTarget));}
 
+// ===== notifications push (Firebase Cloud Messaging, gratuit) =====
+// Le site enregistre le jeton de l'appareil dans « jetons » ; le script Gmail de l'asso envoie les notifications.
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),isApp=!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let swReg=null,msgg=null;
+function pushSupported(){try{return 'serviceWorker' in navigator&&'Notification' in window&&'PushManager' in window&&window.firebase&&typeof firebase.messaging==='function'}catch(e){return false}}
+async function pushInit(){if(!pushSupported()||swReg)return swReg;swReg=await navigator.serviceWorker.register('firebase-messaging-sw.js');msgg=firebase.messaging();
+  msgg.onMessage(p=>{const n=p.notification||{},l=(p.fcmOptions&&p.fcmOptions.link)||(p.data&&p.data.lien)||'';if(swReg&&Notification.permission==='granted')swReg.showNotification(n.title||'QG ESM',{body:n.body||'',icon:'icon-192.png',data:{lien:l}})});return swReg}
+function pushState(){if(!pushSupported())return isIOS&&!isApp?'ios':'non';if(Notification.permission==='denied')return 'bloque';return Notification.permission==='granted'&&ls.get('esm-push')?'on':'off'}
+async function pushOn(){
+  if(!UID||!db)throw new Error('Connecte-toi d\'abord.');
+  const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'bloque':'refus');
+  await pushInit();await navigator.serviceWorker.ready;
+  const tok=await msgg.getToken({serviceWorkerRegistration:swReg});if(!tok)throw new Error('Pas de jeton reçu.');
+  const ua=navigator.userAgent,app=/SamsungBrowser/.test(ua)?'Samsung Internet':/CriOS|Chrome/.test(ua)?'Chrome':/Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'Navigateur';
+  await col('jetons').doc(tok).set({uid:UID,prenom:ME||'',appareil:(/Android/.test(ua)?'Android':isIOS?'iPhone':'Ordinateur')+', '+app,date:new Date().toISOString()});
+  const old=ls.get('esm-push');if(old&&old!==tok)col('jetons').doc(old).delete().catch(()=>{});ls.set('esm-push',tok);
+}
+async function pushOff(){const tok=ls.get('esm-push');try{localStorage.removeItem('esm-push')}catch(e){}if(tok)await col('jetons').doc(tok).delete().catch(()=>{});try{await pushInit();await msgg.deleteToken()}catch(e){}}
+const PUSHMSG={ios:"Sur iPhone, les notifications ne marchent que depuis l'appli : ajoute d'abord le QG à ton écran d'accueil (Partager, puis « Sur l'écran d'accueil »), ouvre-le depuis l'icône, puis reviens ici.",non:"Ce navigateur ne gère pas les notifications. Sur Android, ouvre le QG dans Chrome ou Samsung Internet.",bloque:"Les notifications sont bloquées pour le QG. Pour les autoriser : ouvre les réglages du site dans ton navigateur (le cadenas à côté de l'adresse, ou Paramètres, Sites, Notifications), autorise le QG, puis recharge la page.",refus:"Tu n'as pas autorisé les notifications. Réessaie et choisis « Autoriser »."};
+function pushErr(e){const k=e&&e.message;return PUSHMSG[k]||('Impossible d\'activer les notifications : '+((e&&(e.code||e.message))||'erreur inconnue')+'.')}
+function renderPush(){
+  const st=pushState();
+  const t=$('pf-nt-txt');if(t)t.textContent=st==='on'?"Activées sur cet appareil. Tu reçois une notification quand une vidéo t'est confiée, quand une vidéo attend le bureau, quand une annonce est publiée et quand un événement est ajouté au calendrier. Sur chaque autre appareil, active-les aussi.":st==='off'?"Pas encore activées sur cet appareil. Une notification arrive quand quelque chose te concerne, en plus des mails.":PUSHMSG[st];
+  $('pf-nt-on').hidden=!(st==='off');$('pf-nt-off').hidden=st!=='on';$('pf-nt-test').hidden=st!=='on';
+  $('nt').hidden=!(UID&&(st==='off'||st==='ios')&&!ls.get('esm-nt-no')&&(st!=='ios'||ls.get('esm-home-ok')));
+  if(st==='ios'){$('nt-go').hidden=true}
+}
+async function pushClick(msgEl){try{if(msgEl){msgEl.hidden=false;msgEl.textContent='Activation…'}await pushOn();if(msgEl)msgEl.textContent='C\'est activé sur cet appareil.';renderPush()}catch(e){const m=pushErr(e);if(msgEl)msgEl.textContent=m;else alertBox(m);renderPush()}}
+$('nt-go').addEventListener('click',()=>pushClick($('nt-msg')));
+$('nt-no').addEventListener('click',()=>{ls.set('esm-nt-no','1');$('nt').hidden=true});
+$('pf-nt-on').addEventListener('click',()=>pushClick(null));
+$('pf-nt-off').addEventListener('click',async()=>{await pushOff();renderPush()});
+$('pf-nt-test').addEventListener('click',e=>{queueMail({type:'test',canal:'push',dest:[ME||''],uid:UID,sujet:'Test',titre:'Ça marche',texte:'Les notifications du QG ESM arrivent bien sur cet appareil.',lien:'#profil'});const b=e.currentTarget;b.textContent='Envoyé : il arrive en quelques minutes';b.disabled=true});
+if(pushSupported()&&Notification.permission==='granted'&&ls.get('esm-push'))pushInit().catch(()=>{});
+
 // ===== mon profil =====
 const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
 const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
@@ -1453,7 +1497,7 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
 const RC={buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:renderContrib,objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
 // rendu
-function renderAll(){showMe();renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
+function renderAll(){showMe();try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['c-add','vd-add','mt-add','id-add','eq-add'])$(b).hidden=!canWrite}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
