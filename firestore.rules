@@ -47,6 +47,12 @@ service cloud.firestore {
       allow create, update: if isMember() && request.resource.data.uid == request.auth.uid;
       allow delete: if isMember() && resource.data.uid == request.auth.uid;
     }
+    // Dossiers des membres (genre, charte signée, preuve de cotisation) : la personne et le bureau seulement.
+    match /pieces/{uid} {
+      allow get: if isMember() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow write: if isMember() && request.auth.uid == uid;
+    }
     // Calendrier : les heads et le bureau gèrent les événements ; un membre peut seulement s'ajouter
     // dans « qui » (événements à couvrir).
     match /events/{id} {
@@ -60,14 +66,14 @@ service cloud.firestore {
       allow create, delete: if isMember() && isStaff();
     }
     // Le reste : le bureau seul modifie annonces, comptes rendus, kit, budget, config, objectifs, stats,
-    // partenaires et la liste des heads ; budget et partenaires ne sont lus que par le bureau ;
-    // les heads et le bureau gèrent les inscriptions aux tournages et les sondages ;
+    // partenaires, les photos de Bienvenue et la liste des heads ; budget et partenaires ne sont lus que par le bureau ;
+    // les heads et le bureau gèrent les inscriptions aux tournages, les sondages et les objectifs par pôle ;
     // les membres lisent tout et modifient les autres collections.
-    function adminOnly(c) { return c in ['annonces', 'cr', 'kit', 'budget', 'config', 'objectifs', 'stats', 'partenaires', 'heads', 'buts']; }
-    function staffOnly(c) { return c in ['inscriptions', 'sondages']; }
+    function adminOnly(c) { return c in ['annonces', 'cr', 'kit', 'budget', 'config', 'objectifs', 'stats', 'partenaires', 'heads', 'buts', 'photos']; }
+    function staffOnly(c) { return c in ['inscriptions', 'sondages', 'objpole']; }
     function ownRules(c)  { return c in ['events', 'videos']; }
     function bureauRead(c) { return c in ['budget', 'partenaires']; }
-    function hidden(c)    { return c in ['acces', 'admins', 'suggestions', 'mails', 'jetons']; }
+    function hidden(c)    { return c in ['acces', 'admins', 'suggestions', 'mails', 'jetons', 'pieces']; }
     match /{c}/{id} {
       allow read: if isMember() && !hidden(c) && !ownRules(c) && (!bureauRead(c) || isAdmin());
       allow write: if isMember() && !hidden(c) && !ownRules(c) && (adminOnly(c) ? isAdmin() : (staffOnly(c) ? isStaff() : true));

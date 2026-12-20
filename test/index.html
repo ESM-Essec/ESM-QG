@@ -385,6 +385,98 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 @media(max-width:600px){.bv-steps li>.btn,.bv-steps li>.ok-t{justify-self:start}}
 .bv-vsec .head{justify-content:center;text-align:center}
 .bv-hi{text-align:center}.bv-hi .lede{margin-left:auto;margin-right:auto}
+
+/* ===== retours de Morgane ===== */
+.intro{display:none}
+.mz{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:170px 170px;grid-template-areas:"a a b c" "a a d e";gap:8px;margin-top:4px}
+.mz-t{background:#e6e1d4 center/cover no-repeat;position:relative;border:0}
+.mz-t.empty{background-image:repeating-linear-gradient(135deg,#e9e4d8 0 14px,#e2dccd 14px 28px)}
+.mz-1{grid-area:a}.mz-2{grid-area:b}.mz-3{grid-area:c}.mz-4{grid-area:d}.mz-5{grid-area:e}.mz-6{grid-area:f;display:none}.mz-7{grid-area:g;display:none}
+@media(min-width:1000px){.mz{grid-template-columns:repeat(6,1fr);grid-template-rows:190px 190px;grid-template-areas:"a a b c d g" "a a e f f g"}.mz-6,.mz-7{display:block}}
+.mz-b{position:absolute;right:8px;bottom:8px;font:700 12px Archivo,sans-serif;background:#fff;border:2px solid var(--ink);padding:4px 8px;cursor:pointer;z-index:2}
+.mz-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);border:2px solid var(--ink);padding:18px 26px;text-align:center;z-index:1;width:min(92%,760px);pointer-events:none}
+.mz-title h1{font-size:clamp(28px,5vw,60px);line-height:1;margin:0}
+.mz-title p{margin:8px 0 0;font-size:clamp(14px,1.6vw,18px)}
+.mm{position:relative;height:620px;margin-top:10px}
+.mm-l{position:absolute;inset:0;width:100%;height:100%}
+.mm-l line{stroke:var(--ink);stroke-width:.25;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.mm-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:900 44px 'Archivo Black',Archivo,sans-serif}
+.mm-c span{background:var(--y);color:var(--ink);padding:0 3px}
+.mm-n{position:absolute;left:var(--mx);top:var(--my);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;width:150px;text-align:center}
+.mm-p{width:92px;height:92px;border-radius:50%;border:2px solid var(--ink);background:#e6e1d4 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:900 30px 'Archivo Black',Archivo,sans-serif}
+.mm-p.empty{background:var(--y)}
+.mm-n b{font-size:15px;background:var(--bg);padding:0 4px}.mm-n small{font-size:12px;color:var(--mute);background:var(--bg);padding:0 4px}
+.mm-n:hover .mm-p{transform:scale(1.05)}
+@media(max-width:760px){.mm{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.mm-l{display:none}.mm-c{position:static;transform:none;grid-column:1/-1;margin:0 auto;width:110px;height:110px;font-size:34px}.mm-n{position:static;transform:none;width:auto}}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
+.cp-b h3{display:flex;align-items:center;gap:10px}.cp-b h3 span{width:30px;height:30px;border-radius:50%;background:var(--y);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.cp-l{list-style:none;padding:0;margin:8px 0 0;border-top:2px solid var(--ink)}
+.cp-l li{border-bottom:1px solid #ddd}
+.cp-l a,.cp-l.fo li{display:flex;align-items:center;gap:12px;padding:10px 2px;color:inherit;text-decoration:none}
+.cp-l i{width:22px;height:22px;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;flex:none}
+.cp-l li.ok i{background:var(--y)}
+.cp-l.fo span{flex:1}.cp-l.fo small{display:block;color:var(--mute);font-size:13px}.cp-l.fo em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
+@media(max-width:760px){.cp{grid-template-columns:1fr}}
+.da2{display:grid;grid-template-columns:1fr 2fr;gap:22px;margin-top:14px;align-items:start}
+.da2-logo{display:flex;flex-direction:column;gap:6px}.logo-xl{font:900 72px/1 'Archivo Black',Archivo,sans-serif}.logo-xl span{background:var(--y)}
+.da2-pal{display:flex;height:96px;border:2px solid var(--ink)}
+.da2-pal div{display:flex;flex-direction:column;justify-content:flex-end;padding:8px;min-width:0}.da2-pal b{font-size:14px}.da2-pal i{font-style:normal;font-size:12px}
+.da2-typo .t1{font:900 30px 'Archivo Black',Archivo,sans-serif;margin:0}.da2-typo .t2{margin:4px 0}.da2-typo .t3{font:600 24px Caveat,cursive;margin:0}
+.da2-posts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pst{margin:0;aspect-ratio:1/1;max-height:300px;border:2px solid var(--ink);background:var(--bg);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;overflow:hidden}
+.pst b{font:900 clamp(20px,2.4vw,32px)/1 'Archivo Black',Archivo,sans-serif}.pst b span{background:var(--y);padding:0 4px}
+.pst i{font-style:normal;margin-top:8px}
+.pst.p1{background:linear-gradient(transparent 0 45%,var(--bg) 45%),repeating-linear-gradient(90deg,#e2dccd 0 20px,#d9d2c1 20px 40px)}
+.pst-tag{position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font:800 12px Archivo,sans-serif;padding:3px 8px}
+.pst-n{position:absolute;top:12px;right:12px;font:900 22px 'Archivo Black',Archivo,sans-serif}
+.pst.p3{border-width:10px}
+@media(max-width:760px){.da2{grid-template-columns:1fr}.da2-posts{grid-template-columns:1fr 1fr}.pst.p3{display:none}}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 28px;margin-top:14px}
+.op-p h3{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.op-o{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #ddd;padding:10px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.op-t small{display:block;color:var(--mute);font-size:13px}
+.op-g{display:flex;align-items:center;gap:8px}.op-g i,.gg i{flex:1;height:10px;border:1.5px solid var(--ink);background:#fff;display:block}.op-g i b,.gg i b{display:block;height:100%;background:var(--y)}.op-g em,.gg em{font-style:normal;font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.op-0{padding:10px 0;font-size:14px}
+.cg-w{display:flex;flex-direction:column;gap:8px;width:100%}
+.cg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cg-h{font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:none;border:0;border-bottom:2px solid var(--ink);padding:2px 0;margin-right:6px;cursor:pointer;min-width:96px;text-align:left}
+.cg-h[aria-pressed=false]{opacity:.4}
+.t-event::before,.ev.event{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+.t-tournage_vc::before,.ev.tournage_vc{background:#fff;border:1.5px solid var(--ink);box-shadow:inset 4px 0 0 var(--y)}
+.t-story::before,.ev.story{background:#fff4a8;border:1.5px solid #e8d84a}
+.t-post_vc::before,.ev.post_vc{background:var(--y);border:1.5px solid var(--ink)}
+.t-post_insta::before,.ev.post_insta{background:#fffbd6;border:1.5px solid var(--y)}
+.t-post_yt::before,.ev.post_yt{background:#ffd9e8;border:1.5px solid #f3a8c6}
+.t-actu::before,.ev.actu{background:#e3ebf5;border:1.5px solid #b9c9de}
+.vg-f,.tb-f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.vg-f .on,.tb-f .on{background:var(--ink);color:#fff}
+.vr{margin-top:24px}.vr-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.lnk{background:none;border:0;font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;color:inherit}
+.vr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.vr-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vt{display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+.vt-i{position:relative;aspect-ratio:16/9;background:var(--ink);display:block;overflow:hidden;border:2px solid var(--ink)}
+.vt-i img{width:100%;height:100%;object-fit:cover;display:block}
+.vt-ph{display:none}.vt-i.empty{background:var(--y)}.vt-i.empty .vt-ph{display:flex;position:absolute;inset:0;padding:12px;align-items:flex-end;font:900 16px/1.1 'Archivo Black',Archivo,sans-serif;text-transform:uppercase}
+.vt-i em{position:absolute;top:8px;left:8px;background:#fff;border:1.5px solid var(--ink);font:700 11px Archivo,sans-serif;font-style:normal;padding:2px 6px}
+.vt b{font-size:15px;line-height:1.25}.vt small{color:var(--mute);font-size:13px}
+.vt:hover .vt-i{outline:3px solid var(--y)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:2px solid var(--ink);padding:14px;min-height:150px;font:inherit;color:inherit;cursor:pointer;position:relative}
+.tile-n{font:900 13px 'Archivo Black',Archivo,sans-serif;text-transform:uppercase}
+.tile b{font-size:17px;line-height:1.2}.tile small{color:var(--mute);font-size:13px}
+.tile em{margin-top:auto;align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid var(--ink);padding:1px 6px}.tile em.y{background:var(--y)}
+.tile.today{background:var(--y)}
+.tile:hover{box-shadow:4px 4px 0 var(--ink)}
+.tb-g{margin-top:26px}.tb-g h3{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.tb-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;margin-top:14px}
+.tc{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.tc-p{width:96px;height:96px;background:var(--y) center/cover no-repeat;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 34px 'Archivo Black',Archivo,sans-serif}
+.tc-b b{display:block;font-size:16px}.tc-b small{display:block;color:var(--mute);font-size:13px}.tc-b p{font-size:14px;margin:6px 0}
+.gg{display:grid;grid-template-columns:78px minmax(60px,1fr) 50px;gap:8px;align-items:center;margin-top:6px}.gg span{font-size:12px;font-weight:700}
+.pd{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
+.pd b{display:block}.pd span{font-size:13px}.pd-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pf-docs{border-top:2px solid var(--ink);margin-top:12px}
 @media(min-width:901px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:0;align-items:start}.hero .wrap>div:first-child{display:contents}.hero h1{grid-column:1/-1;white-space:nowrap;font-size:clamp(26px,3.05vw,46px)}.hero .lede{grid-column:1/-1;max-width:none}.hero .count{margin-top:28px;grid-column:1/-1}.hero .count .l{max-width:none;white-space:nowrap}.hero .wrap>div:last-child{margin-top:28px;grid-column:1/-1}}
 body:not(.adm) a[href="#bureau"]{display:none!important}.shoot h3 .fil{font-weight:600;font-size:.8em;margin:0 auto 0 14px}.shoot h3 .fil b{background:var(--y);padding:0 3px}
 </style>
@@ -418,14 +510,13 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <nav class="scroll" aria-label="Onglets" id="nav">
     <a href="#accueil">Accueil</a>
     <a href="#bienvenue">Bienvenue</a>
-    <a href="#calendrier">Calendrier</a>
-    <a href="#videos">Vidéos</a>
-    <a href="#tournages">Tournages</a>
-    <a href="#banque">Ressources</a>
-    <a href="#idees">Idées</a>
-    <a href="#journal">Journal</a>
     <a href="#annonces">Annonces</a>
-    <a href="#equipe">Équipe</a>
+    <a href="#calendrier">Calendrier</a>
+    <a href="#tournages">Créneaux</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#journal">Journal</a>
+    <a href="#idees">Idées</a>
+    <a href="#equipe">Trombi</a>
     <a href="#bureau">Bureau</a>
   </nav>
   <button type="button" class="me find" id="find-btn" aria-label="Rechercher dans le site" title="Rechercher"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
@@ -440,11 +531,11 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
       <button type="button" class="am-l" id="am-out">Se déconnecter</button>
     </div></div>
 </div></header>
-<nav class="tabbar" id="tabbar" aria-label="Navigation principale"><a href="#accueil" data-tb="accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="#calendrier" data-tb="calendrier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span></a><a href="#videos" data-tb="videos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Vidéos</span></a><a href="#tournages" data-tb="tournages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tournages</span></a><button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false" aria-controls="tb-sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="tb-more-l">Menu</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale"><a href="#accueil" data-tb="accueil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="#calendrier" data-tb="calendrier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span></a><a href="#videos" data-tb="videos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Vidéos</span></a><a href="#tournages" data-tb="tournages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Créneaux</span></a><button type="button" id="tb-more" aria-haspopup="true" aria-expanded="false" aria-controls="tb-sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="tb-more-l">Menu</span></button></nav>
 <div class="tb-sheet" id="tb-sheet" hidden><div class="tb-back" data-close></div><div class="tb-panel" role="dialog" aria-label="Tous les onglets">
   <div class="tb-head"><b>Tous les onglets</b><button type="button" class="btn sm" data-close>Fermer</button></div>
   <div class="tb-grid">
-    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#calendrier">Calendrier</a><a href="#videos">Vidéos</a><a href="#tournages">Tournages</a><a href="#banque">Ressources</a><a href="#idees">Idées</a><a href="#journal">Journal</a><a href="#annonces">Annonces</a><a href="#equipe">Équipe</a><a href="#bureau">Bureau</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
+    <a href="#accueil">Accueil</a><a href="#bienvenue">Bienvenue</a><a href="#annonces">Annonces</a><a href="#calendrier">Calendrier</a><a href="#tournages">Créneaux</a><a href="#videos">Vidéos</a><a href="#journal">Journal</a><a href="#idees">Idées</a><a href="#equipe">Trombi</a><a href="#bureau">Bureau</a><a href="#profil">Mon profil</a><button type="button" id="tb-find">Rechercher</button>
   </div></div></div>
 
 <div style="background:#141414;color:#FFE600;font:700 13px/1.3 Archivo,sans-serif;padding:8px max(5vw,16px);text-align:center">Version de test allégée : mêmes données que le vrai QG. <a href="../" style="color:#FFE600">Retour au vrai QG</a></div>
@@ -488,35 +579,68 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   </div></div>
 </section>
 
-<section data-view="bienvenue" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour les nouveaux :</b> 5 minutes pour être prêt, à faire une fois en arrivant.</p>
-  <div class="bv-hero">
-    <figure class="bv-photo" id="bv-photo"></figure>
-    <div class="bv-hi"><h2>Bienvenue à ESM</h2><p class="lede">Le média des étudiants de l'ESSEC. Ici, tu trouves tout pour tourner, monter et poster avec nous.</p>
-    <button type="button" class="btn sm" id="bv-ph-btn" hidden>Changer la photo d'équipe</button><input type="file" id="bv-ph-in" accept="image/*" style="display:none"></div>
+<section data-view="bienvenue" class="band bv2" hidden><div class="wrap">
+  <div class="mz" id="mz"></div>
+  <input type="file" id="mz-in" accept="image/*" style="display:none">
+
+  <div class="sub"><div class="head"><div><h2>Les pôles</h2><p class="lede">Touche un pôle pour voir ce qu'il fait.</p></div></div>
+  <div class="mm" id="mm"></div></div>
+
+  <div class="sub"><div class="head"><div><h2>Complète ton profil</h2><p class="lede" id="cp-prog"></p></div><a class="btn y" href="#profil">Ouvrir mon profil</a></div>
+  <div class="cp">
+    <div class="cp-b"><h3><span>1</span>Ta carte d'identité</h3><ul class="cp-l" id="cp-list"></ul></div>
+    <div class="cp-b"><h3><span>2</span>La formation</h3><p class="mute" style="margin:4px 0 10px">5 vidéos à regarder en entier. Elles arrivent bientôt.</p><ol class="cp-l fo" id="fo-list"></ol></div>
+  </div></div>
+
+  <div class="sub"><div class="head"><div><h2>La DA d'ESM</h2><p class="lede">Le style de tous nos posts, en un coup d'œil.</p></div><span class="chips"><a class="btn" href="charte.html">La charte complète</a><a class="btn" href="da-projets.html">Un style par rubrique</a></span></div>
+  <div class="da2">
+    <div class="da2-logo"><span class="logo-xl">ES<span>M</span></span><small>Un seul logo, le M surligné.</small></div>
+    <div class="da2-pal"><div style="background:#F1EEE6;flex:65"><b>Papier</b><i>65 %</i></div><div style="background:#141414;color:#F1EEE6;flex:20"><b>Encre</b><i>20 %</i></div><div style="background:#FFE600;flex:12"><b>Stabilo</b><i>12 %</i></div><div style="background:#FF4F9A;flex:3" title="Rose, pour le live seulement"></div></div>
+    <div class="da2-typo"><p class="t1">ARCHIVO BLACK</p><p class="t2">Archivo pour le texte courant.</p><p class="t3">Caveat, une annotation maximum</p></div>
+    <div class="da2-posts">
+      <figure class="pst p1"><span class="pst-tag">LIVE</span><b>LUNDI <span>PATIO</span></b><i>Ton pire oral ?</i></figure>
+      <figure class="pst p2"><span class="pst-n">1/13</span><b>DÉCOUVRE TON <span>ASSO</span></b><i>Peak, avec Maël</i></figure>
+      <figure class="pst p3"><b>LE <span>PODCAST</span></b><i>Épisode 1</i></figure>
+    </div>
   </div>
+  <div style="margin-top:22px"><div class="rules">
+    <div><h3>On fait</h3><ul>
+      <li>Fond papier beige, texte noir, titres en Archivo Black et en capitales.</li>
+      <li>Un seul mot surligné en jaune Stabilo, ou un numéro d'épisode.</li>
+      <li>Le rose uniquement pour le live de Lundi Patio.</li>
+      <li>Des photos d'étudiants du campus, pas de mascottes au premier plan.</li>
+      <li>Des faits, des noms, des dates, et une seule blague, en fin de légende.</li>
+    </ul></div>
+    <div><h3>On évite</h3><ul>
+      <li>Plus d'un mot surligné.</li>
+      <li>Les grands aplats noirs, le feutre, les textures et les effets.</li>
+      <li>Les emojis en rafale.</li>
+      <li>L'ancien badge micro : un seul logo, ES<b>M</b> avec le M surligné.</li>
+      <li>Un post sans rubrique.</li>
+    </ul></div>
+  </div></div></div>
 
   <div class="sub"><div class="head"><div><h2>Une vidéo, du début à la fin</h2><p class="lede">Touche une étape pour ouvrir l'onglet.</p></div></div>
   <ol class="bv-flow" id="bv-flow"></ol></div>
 
-  <div class="sub"><div class="head"><div><h2>Tes 4 premiers pas</h2><p class="lede" id="bv-prog"></p></div></div>
-  <ol class="bv-steps" id="bv-steps"></ol></div>
-
-  <div class="sub"><div class="head"><div><h2>Qui appeler pour quoi</h2></div><a class="btn sm" href="#equipe">Toute l'équipe</a></div>
-  <ul class="bv-who" id="bv-who"></ul></div>
+  <div class="sub"><div class="head"><div><h2>Les outils</h2></div></div>
+  <div class="drv"><a class="drv-big" id="drv-open" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 6.5h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le Drive ESM</b><span>Rushes, montages et modèles. Dépose tes rushes directement dans le bon dossier.</span></span></a></div>
+  <div style="margin-top:28px"><div class="head"><div><h3>Tutos montage</h3><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
+  <div class="cards" id="tus"></div></div>
+  <h3 style="margin-top:28px">Liens utiles</h3>
+  <div class="links" id="lk"></div></div>
 
   <div class="sub bv-vsec"><div class="head"><div><h2>Le QG en vidéo</h2><p class="lede">Deux vidéos d'une minute pour prendre le site en main.</p></div></div>
   <div class="bv-vids">
-    <figure><video src="../media/qg-en-1-minute.mp4?v=5" poster="../media/qg-en-1-minute.jpg?v=5" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », le calendrier et le Drive.</figcaption></figure>
-    <figure><video src="../media/tournage-et-video.mp4?v=6" poster="../media/tournage-et-video.jpg?v=6" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Les heads inscrivent leur pôle, puis la vidéo avance jusqu'à la validation.</figcaption></figure>
+    <figure><video src="../media/qg-en-1-minute.mp4?v=7" poster="../media/qg-en-1-minute.jpg?v=7" controls playsinline preload="none"></video><figcaption><b>Le QG en 1 minute</b>Se repérer, répondre « Je viens », le calendrier.</figcaption></figure>
+    <figure><video src="../media/tournage-et-video.mp4?v=7" poster="../media/tournage-et-video.jpg?v=7" controls playsinline preload="none"></video><figcaption><b>Du tournage à Insta</b>Les heads inscrivent leur pôle, puis la vidéo avance jusqu'à la validation.</figcaption></figure>
   </div></div>
-
 </div></section>
 
 <section data-view="calendrier" class="band" hidden><div class="wrap">
   <div class="sub" style="margin:0 0 28px"><div class="head"><div><h2>Qui vient ?</h2><p class="lede">Les rendez-vous des 3 prochaines semaines. Réponds en un geste pour que les organisateurs sachent qui sera là.</p></div></div><div id="pres"></div></div>
   <p class="intro"><b>Pour tout le monde :</b> les dates de tournage, de sortie et les events. Seuls les heads et le bureau ajoutent ou modifient les dates.</p>
-  <div class="head"><h2>Calendrier</h2><span class="chips"><button type="button" class="btn" id="c-copy">Copier pour WhatsApp</button><button type="button" class="btn y" id="c-add">+ Ajouter un événement</button></span></div>
+  <div class="head"><h2>Calendrier général</h2><span class="chips"><button type="button" class="btn" id="c-copy">Copier pour WhatsApp</button><button type="button" class="btn y" id="c-add">+ Ajouter un événement</button></span></div>
   <div class="cal-bar">
     <div class="grp">
       <button type="button" class="btn" id="c-prev" aria-label="Période précédente">Précédent</button>
@@ -539,7 +663,10 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
 <section data-view="videos" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts, Montage et Réseaux :</b> chaque vidéo, de l'idée à la publication. On y suit qui monte quoi et on y valide. Les heads et le bureau ajoutent les vidéos.</p>
-  <div class="head"><div><h2>Suivi des vidéos</h2><p class="lede">Chaque vidéo avance d'une colonne à l'autre. Une vidéo montée passe par « À valider » : le monteur colle le lien de sa version, le bureau écrit ses retours puis coche « Validé ».</p></div><button type="button" class="btn y" id="vd-add">+ Ajouter une vidéo</button></div>
+  <div class="head"><div><h2>Nos vidéos</h2></div><span class="chips"><a class="btn" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener">Déposer des rushes</a></span></div>
+  <div class="vg-f" id="vg-f" role="group" aria-label="Catégories"></div>
+  <div id="vg"></div>
+  <div class="head sub"><div><h2>Suivi de production</h2><p class="lede">Chaque vidéo avance d'une colonne à l'autre. Une vidéo montée passe par « À valider » : le monteur colle le lien de sa version, le bureau écrit ses retours puis coche « Validé ».</p></div><button type="button" class="btn y" id="vd-add">+ Ajouter une vidéo</button></div>
   <div class="filters" id="vd-f" role="group" aria-label="Filtrer par format"></div>
   <div class="kan" id="kan"></div>
   <p class="status" data-st>Chargement des données en cours…</p>
@@ -550,49 +677,14 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
 <section data-view="tournages" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour les pôles Actualités, Vidéos concepts et Intercampus :</b> les heads inscrivent leur pôle aux tournages, et on choisit le fil rouge de chaque Lundi Patio.</p>
-  <div class="head"><div><h2>Inscriptions aux tournages</h2><p class="lede">Lundi Patio, chaque lundi à 12h30 au Patio. Ton head inscrit les membres de son pôle : il faut au moins 1 intervieweur, 1 cadreur et 1 monteur pour que le tournage ait lieu.</p></div></div>
+  <div class="head"><div><h2>Créneaux de tournage</h2><p class="lede">Lundi Patio, chaque lundi à 12h30 au Patio. Ton head inscrit les membres de son pôle : il faut au moins 1 intervieweur, 1 cadreur et 1 monteur pour que le tournage ait lieu.</p></div></div>
   <div class="shoots" id="shoots"></div>
-  <p class="hyp"><b>Proposition</b> Nombre de places repris du planning d'octobre : 3 intervieweurs, 4 cadreurs, 1 monteur.</p>
   <p class="status" data-st>Chargement des données en cours…</p>
   <div class="sub"><div class="head"><div><h2>Banque de thèmes</h2><p class="lede">Un très bon thème vaut mieux que de très bonnes questions. Propose un fil rouge pour Lundi Patio et vote pour tes préférés. Le thème choisi s'affiche à côté de la date du tournage.</p></div><button type="button" class="btn y" id="q-add">+ Proposer un thème</button></div>
   <div id="qs"></div></div>
   
 </div></section>
 
-<section data-view="banque" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour tous les pôles :</b> le Drive de l'asso, les liens rangés par format, la charte, les modèles et les tutos montage.</p>
-    <div class="drv"><a class="drv-big" id="drv-open" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 6.5h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Ouvrir le Drive ESM</b><span>Le vrai Google Drive de l'asso : rushes, montages, modèles. Sur téléphone, il s'ouvre dans l'appli Drive.</span></span></a></div>
-  <div class="sub" style="margin-top:0;padding-top:0;border:0"><div class="head"><div><h2>Liens rangés par format</h2><p class="lede">Avant de monter, regarde ici : le bon modèle ou le bon plan existe peut-être déjà.</p></div><button type="button" class="btn y" id="bq-add">+ Ajouter un lien</button></div>
-  <div class="filt" id="bq-f" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
-  <div id="bq"></div></div>
-
-  <div class="sub">
-  <div class="head"><div><h2>Kit DA et montage</h2><p class="lede">Logo, modèles, intro et outro, sous-titres, musiques : tout ce qu'il faut pour que chaque vidéo ait le même style.</p></div><button type="button" class="btn y" id="kt-add" hidden>+ Ajouter au kit</button></div>
-  <div class="cards" id="kt"></div>
-  <p class="status" data-st>Chargement des données en cours…</p>
-  <div class="sub"><div class="head"><div><h2>Tutos montage</h2><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
-  <div class="cards" id="tus"></div></div>
-  <h2 style="margin-top:40px">La DA en bref</h2>
-  <div class="rules">
-    <div><h3>On fait</h3><ul>
-      <li>Fond papier beige, texte noir, titres en Archivo Black et en capitales.</li>
-      <li>Un seul mot surligné en jaune Stabilo, ou un numéro d'épisode.</li>
-      <li>Le rose uniquement pour le live de Lundi Patio.</li>
-      <li>Des photos d'étudiants du campus, pas de mascottes au premier plan.</li>
-      <li>Des faits, des noms, des dates, et une seule blague, en fin de légende.</li>
-    </ul></div>
-    <div><h3>On évite</h3><ul>
-      <li>Plus d'un mot surligné.</li>
-      <li>Les grands aplats noirs, le feutre, les textures et les effets.</li>
-      <li>Les emojis en rafale.</li>
-      <li>L'ancien badge micro : un seul logo, ES<b>M</b> avec le M surligné.</li>
-      <li>Un post sans rubrique.</li>
-    </ul></div>
-  </div>
-  <h2 style="margin-top:40px">Liens utiles</h2>
-  <div class="links" id="lk"></div>
-</div>
-</div></section>
 
 <section data-view="idees" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour tout le monde, surtout le pôle Vidéos concepts :</b> on propose des idées de contenus, et on vote pour celles qu'on veut voir tourner.</p>
@@ -605,8 +697,10 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
 <section data-view="journal" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour le pôle Journal :</b> le suivi des articles et des numéros du journal hebdomadaire.</p>
-  <div class="head"><div><h2>Journal</h2><p class="lede">Les articles du fanzine du Patio, de l'idée à la publication. Chaque article a un auteur, une rubrique et un numéro.</p></div><button type="button" class="btn y" id="fz-add">+ Proposer un article</button></div>
+  <div class="head"><div><h2>Le journal hebdo</h2><p class="lede">Les articles, de l'idée à la publication.</p></div><button type="button" class="btn y" id="fz-add">+ Proposer un article</button></div>
   <div id="fz"></div>
+  <div class="sub"><div class="head"><div><h2>Point du jour</h2><p class="lede">Une journée internationale, des dates et des faits marquants.</p></div><button type="button" class="btn y" id="pdj-add">+ Ajouter</button></div>
+  <div id="pdj"></div></div>
   <p class="status" data-st>Chargement des données en cours…</p>
 </div></section>
 
@@ -614,6 +708,8 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <p class="intro"><b>Pour tout le monde :</b> les infos du bureau, les comptes rendus et les sondages.</p>
   <div class="head"><div><h2>Annonces du bureau</h2><p class="lede">Les infos importantes. Clique sur « J'ai lu » pour que le bureau sache qui est au courant.</p></div><button type="button" class="btn y" id="an-add" hidden>+ Publier une annonce</button></div>
   <div id="anns"></div>
+  <div class="sub"><div class="head"><div><h2>Objectifs du semestre</h2><p class="lede">Par pôle, avec un responsable. Mis à jour à chaque réunion du lundi.</p></div><button type="button" class="btn y" id="op-add" hidden>+ Nouvel objectif</button></div>
+  <div class="op" id="op"></div></div>
   <p class="status" data-st>Chargement des données en cours…</p>
   <div class="sub"><div class="head"><div><h2>Comptes rendus de réunion</h2><p class="lede">Les décisions prises et qui fait quoi, pour que les absents soient au courant.</p></div><button type="button" class="btn y" id="cr-add">+ Nouveau compte rendu</button></div>
   <div id="crs"></div></div>
@@ -626,8 +722,10 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 <section data-view="profil" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour toi :</b> tes infos, ton pôle, tes missions et ce qui t'attend cette semaine.</p>
   <div class="head"><div><h2>Mon profil</h2><p class="lede">Tes infos, ton pôle, ce qu'on attend de toi et ce qui t'attend cette semaine.</p></div><button type="button" class="btn y" id="pf-edit">Modifier mon profil</button></div>
-  <div class="pf-ph"><span class="av-i" id="pf-av">?</span><div><div class="pf-btns"><button type="button" class="btn" id="pf-ph-btn">Changer ma photo</button><button type="button" class="btn del" id="pf-ph-del" hidden>Retirer</button></div><p id="pf-ph-txt">Une photo carrée de ton visage, c'est parfait. Elle apparaît en haut à droite et dans l'équipe.</p><input type="file" id="pf-ph-in" accept="image/*" style="display:none"></div></div>
+  <div class="pf-ph"><span class="av-i" id="pf-av">?</span><div><div class="pf-btns"><button type="button" class="btn" id="pf-ph-btn">Changer ma photo</button><button type="button" class="btn del" id="pf-ph-del" hidden>Retirer</button></div><p id="pf-ph-txt">Ta photo fun pour le trombi, carrée de préférence. Elle apparaît en haut à droite et dans l'équipe.</p><input type="file" id="pf-ph-in" accept="image/*" style="display:none"></div></div>
   <dl class="pf" id="pf-card"></dl>
+  <h2 class="sub">Mes documents</h2>
+  <div id="pf-docs"></div><input type="file" id="pd-in" accept="image/*,application/pdf" style="display:none">
   <h2 class="sub">Mon pôle</h2>
   <div id="pf-pole" class="roles"></div>
   <h2 class="sub">Pour moi</h2>
@@ -639,21 +737,16 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="equipe" class="band" hidden><div class="wrap">
-  <p class="intro"><b>Pour tout le monde :</b> qui fait quoi dans chaque pôle, et la liste de l'équipe.</p>
-  <h2>Qui fait quoi</h2>
-  <p class="lede">Chaque pôle, son head, ce qu'il doit faire et les onglets du site à ouvrir le plus souvent. Clique sur un pôle pour le détail.</p>
-  <p class="hyp"><b>Version de travail</b> Rôles repris de la nouvelle répartition, en attente de relecture par la présidence.</p>
-  <div id="pl" class="roles"></div>
-  <div class="head sub"><div><h2>L'équipe</h2><p class="lede">Ajoute-toi avec ton prénom, ton pôle et ton rôle. Pas de téléphone ni d'adresse ici.</p></div><button type="button" class="btn y" id="eq-add">+ M'ajouter</button></div>
-  <div class="ppl" id="ppl"></div>
-  <p class="status" data-st>Chargement des données en cours…</p>
-  
+  <div class="head"><div><h2>Le trombi</h2><p class="lede">Tout le monde, par pôle. Les jauges se mettent à jour toutes seules : présence aux réunions, et participation comparée au membre le plus investi.</p></div><a class="btn y" href="#profil">Ma fiche</a></div>
+  <div class="tb-f" id="tb-f" role="group" aria-label="Pôles"></div>
+  <div id="tb"></div>
 </div></section>
 
 <section data-view="bureau" class="band" hidden><div class="wrap">
   <p class="intro"><b>Réservé au bureau :</b> le suivi des membres, les stats, les partenaires, le budget et l'annuaire des assos.</p>
   <h2>Espace bureau</h2>
   <div id="who-adm" class="hyp" style="margin:10px 0 16px"></div>
+  <div class="sub" style="margin:0 0 28px"><div class="head"><div><h2>Dossiers des membres</h2><p class="lede">Genre, charte du matériel signée et preuve de cotisation. Visible par le bureau seulement.</p></div><button type="button" class="btn" id="dos-go">Afficher</button></div><div id="dos"></div></div>
   <div class="sub" id="dash-wrap" hidden style="margin:0 0 28px"><div class="head"><div><h2>Tableau de bord des membres</h2><p class="lede">Ce que chacun a fait, d'après le site : tournages, vidéos, idées, présences, annonces lues. Visible par le bureau seulement. Ce n'est qu'un indice : parle à la personne avant toute décision.</p></div></div><div id="dash"></div></div>
   <p class="lede">Les stats Insta, les partenariats et le budget. Tout se remplit à la main : rien n'est relié automatiquement à Instagram ou au compte en banque.</p>
 
@@ -722,7 +815,7 @@ const loaded={};let UID=null,db=null,usr=null,canWrite=true,isAdmin=false,assets
 const VIEWS=['accueil','profil','bienvenue','calendrier','videos','tournages','banque','idees','journal','annonces','equipe','bureau'];
 const STAFF=()=>isAdmin||(S.heads||[]).some(h=>h.id===UID);
 function route(){
-  const h0=location.hash.slice(1),h=h0==='kit'||h0==='materiel'?'banque':h0;const v=VIEWS.includes(h)&&(h!=='bureau'||isAdmin)?h:'accueil';
+  const h0=location.hash.slice(1),h=h0==='kit'||h0==='materiel'||h0==='banque'?'bienvenue':h0;const v=VIEWS.includes(h)&&(h!=='bureau'||isAdmin)?h:'accueil';
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.dataset.view!==v;
   for(const a of document.querySelectorAll('#nav a,#tabbar a,.tb-grid a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const tbm=$('tb-more');if(tbm){const main=['accueil','calendrier','videos','tournages'].includes(v);tbm.toggleAttribute('aria-current',!main);if(!main)tbm.setAttribute('aria-current','page');const lk=document.querySelector('.tb-grid a[href="#'+v+'"]');$('tb-more-l').textContent=main||!lk?'Menu':lk.textContent}
@@ -841,14 +934,15 @@ function renderHome(){
 }
 
 // calendrier
-const TYPES={poste:'On poste',live:'Live',tournage:'Tournage',montage:'Montage',reunion:'Réunion',deadline:'Deadline',couvrir:'Event à couvrir'};
+const TYPES={event:'Event ESM',tournage:'Tournage Campus',tournage_vc:'Tournage VC',reunion:'Réunion',montage:'Montage',deadline:'Deadline',story:'Story',poste:'Post Campus',post_vc:'Post VC',post_insta:'Autre post Insta',post_yt:'YouTube',live:'Live',couvrir:'Event inter-assos',actu:'Actualité'};
+const CALG=[['esm','Calendrier ESM',['event','tournage','tournage_vc','reunion','montage','deadline']],['posts','Calendrier des posts',['story','poste','post_vc','post_insta','post_yt','live']],['interasso','Inter-assos',['couvrir']],['actu','Actualité',['actu']]];
 const cal=$('cal');let view=['month','year','list'].includes(ls.get('esm-cal-view'))?ls.get('esm-cal-view'):'week',cur=t0,dayOpen=null;
 const evType=e=>TYPES[e.type]?e.type:'reunion';
 let calOff=new Set(String(ls.get('esm-cal-off')||'').split(',').filter(Boolean)),calFmt=ls.get('esm-cal-fmt')||'';
 const calOk=e=>!calOff.has(evType(e))&&(!calFmt||(calFmt==='none'?!e.format:e.format===calFmt));
 function renderFilt(){
   const fo=[['','Tous les formats'],['none','Pas une vidéo']].concat(FMT.map(f=>[f[0],f[1]]));
-  $('c-filt').innerHTML=`<div class="cf-t" role="group" aria-label="Types affichés">${Object.entries(TYPES).map(([k,l])=>`<button type="button" class="cf t-${k}" data-cf="${k}" aria-pressed="${!calOff.has(k)}">${esc(l)}</button>`).join('')}</div><label class="cf-f">Format <select id="c-fmt">${fo.map(([k,l])=>`<option value="${k}"${k===calFmt?' selected':''}>${esc(l)}</option>`).join('')}</select></label>${calOff.size||calFmt?'<button type="button" class="btn sm" id="c-reset">Tout afficher</button>':''}`;
+  $('c-filt').innerHTML=`<div class="cg-w">${CALG.map(([g,gl,ks])=>`<div class="cg" role="group" aria-label="${esc(gl)}"><button type="button" class="cg-h" data-cg="${g}" aria-pressed="${ks.some(k=>!calOff.has(k))}">${esc(gl)}</button>${ks.length>1?ks.map(k=>`<button type="button" class="cf t-${k}" data-cf="${k}" aria-pressed="${!calOff.has(k)}">${esc(TYPES[k])}</button>`).join(''):''}</div>`).join('')}</div><label class="cf-f">Format <select id="c-fmt">${fo.map(([k,l])=>`<option value="${k}"${k===calFmt?' selected':''}>${esc(l)}</option>`).join('')}</select></label>${calOff.size||calFmt?'<button type="button" class="btn sm" id="c-reset">Tout afficher</button>':''}`;
 }
 const ofDay=k=>S.events.filter(e=>e.date===k&&calOk(e)).sort((a,b)=>(a.heure||'99').localeCompare(b.heure||'99')||a.titre.localeCompare(b.titre));
 const evBtn=(e,short)=>`<button type="button" class="ev ${TYPES[e.type]?e.type:'reunion'}" data-ev="${esc(e.id)}" title="${esc(e.titre)}">${short?'':`<b>${esc(TYPES[e.type]||'Autre')}${e.heure?', '+esc(e.heure):''}</b>`}${short&&e.heure?esc(e.heure)+' ':''}${esc(e.titre)}${!short&&(e.qui||e.format)?`<i>${esc([e.format?(FMT.find(f=>f[0]===e.format)||[,''])[1]:'',e.qui].filter(Boolean).join(', '))}</i>`:''}</button>`;
@@ -914,7 +1008,7 @@ $('c-next').addEventListener('click',()=>{cur=view==='week'?addD(cur,7):view==='
 $('c-today').addEventListener('click',()=>{cur=t0;renderCal()});
 const setView=v=>{view=v;ls.set('esm-cal-view',v);renderCal()};
 $('v-week').addEventListener('click',()=>setView('week'));$('v-month').addEventListener('click',()=>setView('month'));$('v-year').addEventListener('click',()=>setView('year'));$('v-list').addEventListener('click',()=>setView('list'));
-$('c-filt').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b){const k=b.dataset.cf;calOff.has(k)?calOff.delete(k):calOff.add(k);if(calOff.size===Object.keys(TYPES).length)calOff.clear();ls.set('esm-cal-off',[...calOff].join(','));renderCal();return}
+$('c-filt').addEventListener('click',e=>{const g=e.target.closest('[data-cg]');if(g){const ks=CALG.find(x=>x[0]===g.dataset.cg)[2];const on=ks.some(k=>!calOff.has(k));ks.forEach(k=>on?calOff.add(k):calOff.delete(k));if(calOff.size===Object.keys(TYPES).length)calOff.clear();ls.set('esm-cal-off',[...calOff].join(','));renderCal();return}const b=e.target.closest('[data-cf]');if(b){const k=b.dataset.cf;calOff.has(k)?calOff.delete(k):calOff.add(k);if(calOff.size===Object.keys(TYPES).length)calOff.clear();ls.set('esm-cal-off',[...calOff].join(','));renderCal();return}
   if(e.target.id==='c-reset'){calOff.clear();calFmt='';ls.set('esm-cal-off','');ls.set('esm-cal-fmt','');renderCal()}});
 $('c-filt').addEventListener('change',e=>{if(e.target.id==='c-fmt'){calFmt=e.target.value;ls.set('esm-cal-fmt',calFmt);renderCal()}});
 cal.addEventListener('click',e=>{const m=e.target.closest('[data-month]');if(m){cur=parse(m.dataset.month);setView('month')}});
@@ -1017,19 +1111,19 @@ $('anns').addEventListener('click',annClick);$('h-ann').addEventListener('click'
 const POLES=[
  {nom:'Bureau',head:'Ruben (président), Charles (VP), Manon (secrétaire), Théotime (trésorier), à confirmer',resume:"Le bureau fait tourner l'asso : il fixe les priorités, valide ce qui sort et tient le budget. Il est limité à 4 personnes par les statuts.",
   missions:[["Valider avant publication","Chaque vidéo passe par « À valider » dans l'onglet Vidéos. Le bureau la regarde, laisse ses retours dans la fiche et la valide, ou la renvoie au montage."],["Tenir le calendrier","Le bureau garde le calendrier à jour avec les heads : dates de sortie, tournages, events. Une date qui bouge se change tout de suite sur le site."],["Informer l'équipe","Les annonces, l'ordre du jour et les comptes rendus de réunion se publient dans l'onglet Annonces."],["Gérer l'argent et les partenaires","Le trésorier note chaque entrée et chaque dépense dans le budget. Le suivi des partenariats se fait avec le pôle Ambass."],["Suivre l'implication","Le bureau fixe le quota de contributions et décide des départs en réunion, comme le prévoit l'article 8 des statuts."]],
-  rubriques:[['bureau','Bureau','stats, budget, partenaires, objectifs, passation'],['videos','Vidéos','validation avant publication'],['annonces','Annonces','annonces, ordre du jour, sondages, suggestions'],['equipe','Équipe','contributions et quota']]},
+  rubriques:[['bureau','Bureau','stats, budget, partenaires, objectifs, passation'],['videos','Vidéos','validation avant publication'],['annonces','Annonces','annonces, ordre du jour, sondages, suggestions'],['equipe','Trombi','contributions et quota']]},
  {nom:'Actualités',head:'Nathan',resume:"Le pôle raconte ce qui se passe à l'ESSEC, chaque semaine, en vidéo et en texte.",
-  missions:[["Lundi Patio","Choisir la question de la semaine dans la banque de questions, organiser le tournage du lundi au Patio, puis écrire le texte du post."],["Sète et BBQ","Couvrir ces moments de l'asso en vidéo et en texte (déroulé à préciser par le head)."],["Events des assos","Couvrir les events des autres assos (Modessec, HFS…). Les events à couvrir sont dans le calendrier, en type « À couvrir » : on clique sur « J'y vais »."],["Vidéos Découvre ton asso","Organiser les interviews des présidents d'assos, préparer les questions et écrire les textes. L'annuaire des assos (onglet Bureau) dit où en est chaque asso."],["Écrire les textes","Chaque vidéo du pôle sort avec son texte. Le générateur de légendes de l'onglet Vidéos donne une base à reprendre."]],
-  rubriques:[['tournages','Tournages','inscriptions, questions du Lundi Patio, check-list, droits à l\'image'],['calendrier','Calendrier','events à couvrir'],['videos','Vidéos','suivi et légendes']]},
+  missions:[["Lundi Patio","Choisir le fil rouge de la semaine dans la banque de thèmes, organiser le tournage du lundi au Patio, puis écrire le texte du post."],["Sète et BBQ","Couvrir ces moments de l'asso en vidéo et en texte (déroulé à préciser par le head)."],["Events des assos","Couvrir les events des autres assos (Modessec, HFS…). Les events à couvrir sont dans le calendrier, en type « À couvrir » : on clique sur « J'y vais »."],["Vidéos Découvre ton asso","Organiser les interviews des présidents d'assos, préparer les questions et écrire les textes. L'annuaire des assos (onglet Bureau) dit où en est chaque asso."],["Écrire les textes","Chaque vidéo du pôle sort avec son texte."]],
+  rubriques:[['tournages','Créneaux','inscriptions et fil rouge du Lundi Patio'],['calendrier','Calendrier','events à couvrir'],['videos','Vidéos','suivi de production']]},
  {nom:'Vidéos concepts',head:'Sacha',resume:"Le pôle invente et produit les formats maison d'ESM, avec leurs textes.",
   missions:[["Micro-reportage","Préparer le sujet, les questions et les lieux, tourner, puis transmettre les rushs au montage."],["Podcast","Trouver les invités, préparer le déroulé, organiser l'enregistrement et écrire le texte de sortie."],["Autres concepts vidéo","Proposer de nouveaux formats dans l'onglet Idées, les tester, puis les ajouter au suivi des vidéos une fois validés par le bureau."],["Textes","Écrire le texte de chaque vidéo du pôle avant le passage à « À valider »."]],
-  rubriques:[['idees','Idées','nouveaux concepts et veille'],['videos','Vidéos','suivi, fiche vidéo, légendes'],['tournages','Tournages','dates, matériel, droits à l\'image']]},
+  rubriques:[['idees','Idées','nouveaux concepts et veille'],['videos','Vidéos','suivi, fiche vidéo'],['tournages','Créneaux','inscriptions et fil rouge du Lundi Patio']]},
  {nom:'Montage',head:'Lena',resume:"Le pôle monte tout ce qui est tourné : étalonnage (colo) et sous-titres compris. C'est le pôle le plus chargé, donc tout passe par son calendrier.",
   missions:[["Calendrier tournage et montage","Pour chaque tournage, prévoir qui monte et pour quand. Le monteur se met dans la fiche de la vidéo."],["Montage actu","Lundi Patio, events et Découvre ton asso, dans les délais de sortie."],["Montage des vidéos concepts","Micro-reportages, podcasts et autres concepts."],["Shorts et teasers","Couper des formats courts pour Insta et TikTok, et des teasers avant les grosses sorties."],["Faire avancer le suivi","Une vidéo montée passe à « À valider » avec le lien du fichier. Le head forme les nouveaux monteurs avec les tutos."]],
   rubriques:[['videos','Vidéos','toutes les vidéos à monter et leurs étapes'],['calendrier','Calendrier','dates de tournage et de sortie'],['banque','Ressources','Drive, charte, sous-titres']]},
  {nom:'Réseaux',head:'Lena',resume:"Le pôle s'occupe des comptes : site, YouTube, Insta et TikTok. Il est le dernier regard avant qu'un contenu sorte.",
   missions:[["Identité des comptes","Bio, design, typographies et stories, en suivant la charte « Le Journal du Patio »."],["Miniatures","Faire la miniature de chaque vidéo YouTube et la couverture de chaque Reel."],["Dernier contrôle","Vérifier le montage, le contenu et le texte avant publication. L'aperçu de la grille Insta montre les 9 prochains posts pour garder un fil cohérent."],["Publier et mesurer","Poster aux dates du calendrier et noter les stats du mois dans l'onglet Bureau."]],
-  rubriques:[['videos','Vidéos','suivi, légendes, vidéos à poster'],['banque','Ressources','Drive, charte et modèles'],['bureau','Bureau','stats Insta']]},
+  rubriques:[['videos','Vidéos','suivi, vidéos à poster'],['banque','Ressources','Drive, charte et modèles'],['bureau','Bureau','stats Insta']]},
  {nom:'Journal',head:'Ulysse',resume:"Le pôle sort le journal hebdomadaire d'ESM.",
   missions:[["Lien avec les vidéos et le calendrier","Reprendre les Découvre ton asso et les dates de la semaine pour nourrir le journal."],["Design du journal","Mettre en page chaque numéro dans la charte d'ESM."],["Rédaction","Écrire et faire écrire les articles, puis suivre chaque article jusqu'à sa parution."]],
   rubriques:[['journal','Journal','suivi des articles et des numéros'],['calendrier','Calendrier','ce qui se passe dans la semaine'],['videos','Vidéos','les Découvre ton asso sortis']]},
@@ -1041,7 +1135,7 @@ const POLES=[
   rubriques:[['calendrier','Calendrier','dates des events'],['annonces','Annonces','sondages de disponibilités']]},
  {nom:'Intercampus',head:'Lenny',resume:"Le pôle fait vivre les campus de Rabat et de Singapour sur les comptes d'ESM.",
   missions:[["Vidéos Rabat","Visite du campus, micro-trottoirs et vidéos concept, en lien avec les étudiants sur place."],["Vidéos Singapour","Même chose pour le campus de Singapour."],["Envoi au montage","Récupérer les rushs à distance et les ajouter au suivi des vidéos avec le format « Intercampus »."]],
-  rubriques:[['videos','Vidéos','suivi des vidéos Rabat et Singapour'],['tournages','Tournages','check-list et droits à l\'image'],['idees','Idées','idées de sujets']]},
+  rubriques:[['videos','Vidéos','suivi des vidéos Rabat et Singapour'],['tournages','Créneaux','inscriptions et fil rouge du Lundi Patio'],['idees','Idées','idées de sujets']]},
  {nom:'Anciens',head:'Momo',resume:"Le pôle garde le lien avec les anciens membres d'ESM.",
   missions:[["Missions à préciser","Les tâches de ce pôle sont à compléter par Momo et le bureau."]],
   rubriques:[['annonces','Annonces','infos du bureau']]}
@@ -1084,7 +1178,7 @@ function ktF(k){
 }
 $('kt-add').addEventListener('click',()=>ktF(null));
 $('kt').addEventListener('click',e=>{const b=e.target.closest('[data-kted]');if(b){const k=S.kit.find(x=>x.id===b.dataset.kted);if(k)ktF(k)}});
-const LINKS=[['Instagram @esmessec','Le compte, remis à zéro le 4 janv.','https://www.instagram.com/esmessec/'],['Charte DA « Journal du Patio »','Couleurs, typos, logo','charte.html'],['DA par projet','Un style de post par rubrique','da-projets.html'],['Calendrier Général','L\'ancien planning et les quotas','https://docs.google.com/spreadsheets/d/1w3KdGpNrv02T8G0IaBDuP6MtITqrzMDF4LZcSYThlDo'],['Charte matériel','À signer avant d\'emprunter','https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ'],['Statuts ESM','Bureau, membres, règles','https://drive.google.com/file/d/1NeqA4DedziioW_c5PZo89D5AeSEg2jwZ']];
+const LINKS=[['Instagram @esmessec','Le compte de l\'asso','https://www.instagram.com/esmessec/'],['Charte DA « Journal du Patio »','Couleurs, typos, logo','charte.html'],['DA par projet','Un style de post par rubrique','da-projets.html'],['Calendrier Général','L\'ancien planning et les quotas','https://docs.google.com/spreadsheets/d/1w3KdGpNrv02T8G0IaBDuP6MtITqrzMDF4LZcSYThlDo'],['Charte matériel','À signer avant d\'emprunter','https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ'],['Statuts ESM','Bureau, membres, règles','https://drive.google.com/file/d/1NeqA4DedziioW_c5PZo89D5AeSEg2jwZ']];
 $('lk').innerHTML=LINKS.map(k=>`<a class="lk" href="${esc(k[2])}"${/^https?:/.test(k[2])?' target="_blank" rel="noopener"':''}><b>${esc(k[0])}</b><span>${esc(k[1])}</span></a>`).join('');
 
 
@@ -1410,7 +1504,7 @@ $('ps-add').addEventListener('click',()=>psF(null));onEd('pass','data-ps',()=>S.
 
 // ===== journal / fanzine =====
 const FZS=['Idée','En rédaction','À relire','Prêt','Publié'].map(x=>[x,x]);
-function renderFz(){
+function renderFz(){return renderFz2();
   const ord=x=>{const i=FZS.findIndex(s=>s[0]===x);return i<0?0:i};
   const l=[...S.fanzine].sort((a,b)=>(Number(b.numero)||0)-(Number(a.numero)||0)||ord(a.statut)-ord(b.statut)||String(a.titre).localeCompare(String(b.titre)));
   $('fz').innerHTML=l.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Article</th><th>Rubrique</th><th>Auteur</th><th class="n">Numéro</th><th>Étape</th></tr></thead><tbody>${l.map(a=>`<tr class="click" data-fz="${esc(a.id)}" tabindex="0"><td><b>${esc(a.titre)}</b></td><td>${esc(a.rubrique)}</td><td>${esc(a.auteur)}</td><td class="n">${a.numero?esc(a.numero):''}</td><td>${a.statut==='À relire'?'<span class="tag y">À relire</span>':esc(a.statut||'Idée')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun article pour l\'instant. Propose le premier sujet du fanzine du Patio.</div>';
@@ -1556,43 +1650,125 @@ const ICB={
  materiel:'<rect x="10" y="16" width="28" height="20" rx="2"/><path d="M18 16v-4h12v4"/><path d="M10 24h28"/>',
  droit:'<path d="M14 8h14l8 8v24H14z"/><path d="M28 8v8h8M19 26h12M19 32h8"/><path d="M30 34l3 3 6-7" stroke="#141414"/>',
  bureau:'<path d="M8 13h32v20H22l-8 7v-7H8z"/><path d="M16 21h16M16 26h10"/>'};
-const STEPS_BV=[
- ['profil','Remplis ton profil','Pôle, rôle et photo.','Ouvrir mon profil',()=>{location.hash='profil'},()=>!!(typeof myMember==='function'&&myMember())],
- ['notif','Active les notifications','Pour savoir quand on compte sur toi.','Activer',()=>{location.hash='profil';setTimeout(()=>{const b=$('pf-nt-on');if(b&&!b.hidden)b.click()},150)},()=>typeof pushState==='function'&&pushState()==='on'],
- ['home','Mets le QG sur ton écran','Il s\'ouvre comme une appli.','Comment faire',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),80)},()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||!!ls.get('esm-home-ok')],
- ['tournage','Fais ton premier tournage','Ton head t\'inscrit, par exemple comme cadreur.','Voir les tournages',()=>{location.hash='tournages'},()=>!!ME&&(S.insc||[]).some(i=>i.nom===ME)]];
-const FLOW_BV=[['idee','Idée','Boîte à idées','idees'],['cam','Tournage','Onglet Tournages','tournages'],['montage','Montage','Onglet Vidéos','videos'],['valider','À valider','Le bureau relit','videos'],['poste','Posté','Sur Insta','calendrier']];
-const WHO_BV=[['Bureau','Valider une vidéo, une question d\'argent'],['Actualités','Lundi Patio, events, Découvre ton asso'],['Vidéos concepts','Podcast, micro-reportage, nouveau concept'],['Montage','Apprendre à monter, un rush, un modèle'],['Réseaux','Ce qui sort sur Insta, TikTok, YouTube'],['Journal','Écrire un article'],['Ambassadeurs','Partenaires et sponsors'],['Events','Soirées, AW, Comedy Club'],['Intercampus','Rabat, Singapour'],['Anciens','Contacter les anciens']];
-const RULES_BV=[['equipe','On contribue','Un membre qui ne fait rien peut être radié (statuts, art. 8).'],['materiel','Le matériel, c\'est pour l\'ESM','Charte signée avant d\'emprunter, tu en es responsable.'],['droit','Autorisation avant de filmer','Chaque personne filmée signe (statuts, art. 9).'],['bureau','Un doute ? Le bureau','Avant de poster quoi que ce soit de sensible.']];
+// ===== retours de Morgane (20 déc.) =====
+for(const k of ['objpole','photos','pdj','presences','fanzine','lus','insc','idees','videos','events','membres'])if(!S[k])S[k]=[];
+const photoOf=id=>{const p=(S.photos||[]).find(x=>x.id===id);return p?safeImg(p._raw.img):''};
+function shrinkImg(file,W,q){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);const r=Math.min(1,W/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*r);cv.height=Math.round(img.naturalHeight*r);if(!cv.width){ko(new Error('format'));return}const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('format'))};img.src=u})}
+const imgErr=err=>alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas (format HEIC ?). Fais une capture d'écran de la photo et réessaie.":wErr(err));
+const n1k=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').trim().toLowerCase().split(/\s+/)[0]||'';
+const pct=(n,d)=>d>0?Math.max(0,Math.min(100,Math.round(100*n/d))):0;
+const gauge=(label,p,txt)=>`<div class="gg"><span>${esc(label)}</span><i><b style="width:${p}%"></b></i><em>${esc(txt)}</em></div>`;
+
+// --- pièces privées (genre, charte, cotisation) : pieces/{uid}, lues par la personne et le bureau
+let MYP=null,mypLoading=false;
+async function loadMyP(){if(mypLoading||MYP||!UID||!db)return;mypLoading=true;try{const d=await col('pieces').doc(UID).get();MYP=d.exists?(d.data()||{}):{}}catch(e){MYP={}}mypLoading=false;renderBv();renderDocs()}
+async function savePieces(patch){MYP={...(MYP||{}),...patch,uid:UID,prenom:ME||'',maj:new Date().toISOString()};await col('pieces').doc(UID).set(MYP);renderBv();renderDocs()}
+function readDoc(file){if(/^image\//.test(file.type))return shrinkImg(file,1500,.72);if(file.type==='application/pdf'){if(file.size>650000)return Promise.reject(new Error('lourd'));return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ko(new Error('format'));r.readAsDataURL(file)})}return Promise.reject(new Error('type'))}
+function openData(d){try{const [h,b]=d.split(',');const mime=(h.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const u=URL.createObjectURL(new Blob([a],{type:mime}));window.open(u,'_blank','noopener')}catch(e){alertBox("Ce document ne s'ouvre pas.")}}
+const CHARTE_URL='https://docs.google.com/document/d/1ksQ4YgTRExslJH8RbDTGbxSCZtC9IFAMAoDTXR6IufQ';
+let docSlot='';
+function renderDocs(){const box=$('pf-docs');if(!box||!box.isConnected)return;if(!UID){box.innerHTML='';return}
+  const p=MYP||{};const row=(k,t,sub,extra)=>`<div class="pd"><div><b>${esc(t)}</b><span class="mute">${esc(sub)}</span></div><div class="pd-a">${extra||''}${p[k]?`<span class="tag ok">Déposé</span><button type="button" class="btn sm" data-pdv="${k}">Voir</button>`:''}<button type="button" class="btn sm${p[k]?'':' y'}" data-pdu="${k}">${p[k]?'Remplacer':'Déposer'}</button></div></div>`;
+  box.innerHTML=row('charte','Charte Respect du matériel','Télécharge-la, signe-la, puis dépose une photo ou un PDF.',`<a class="btn sm" href="${CHARTE_URL}" target="_blank" rel="noopener">Télécharger</a>`)+row('cotis','Preuve du virement de la cotisation','Une capture d\'écran du virement suffit.')+'<p class="mute" style="font-size:13px;margin-top:8px">Seuls toi et le bureau voyez ces documents.</p>'}
+document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('[data-pdu]'),v=e.target.closest&&e.target.closest('[data-pdv]');
+  if(u){docSlot=u.dataset.pdu;$('pd-in').click()}
+  if(v&&MYP&&MYP[v.dataset.pdv])openData(MYP[v.dataset.pdv])});
+$('pd-in').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!docSlot)return;
+  try{const d=await readDoc(f);await savePieces({[docSlot]:d,[docSlot+'Date']:TODAY})}catch(err){if(err&&err.message==='lourd')alertBox('Ce PDF est trop lourd (650 Ko maximum). Envoie plutôt une photo ou une capture d\'écran.');else if(err&&err.message==='type')alertBox('Dépose une image ou un PDF.');else imgErr(err)}});
+
+// --- Bienvenue
+const FORMATION=[['La DA, l\'humour et les règles','Ce qu\'on peut faire ou pas'],['Bien filmer et prendre le son',''],['Quel logiciel pour le montage',''],['La colo','Avec quel logiciel'],['Le montage','Pas à pas']];
+const MZ=['mz1','mz2','mz3','mz4','mz5','mz6','mz7'];let mzSlot='';
 function renderBv(){
-  if(!document.getElementById('bv-steps'))return;
-  const cfg=(S.cfg||[]).find(c=>c.id==='equipe');const ph=cfg&&safeImg(cfg._raw.photo);
-  const f=$('bv-photo');f.style.backgroundImage=ph?`url("${ph}")`:'';f.innerHTML=ph?'':`<div class="ph0">${SV(ICB.equipe)}La photo de toute l'équipe arrive ici<span>${isAdmin?'Ajoute-la avec le bouton « Changer la photo d\'équipe ».':'Le bureau l\'ajoutera bientôt.'}</span></div>`;
-  $('bv-ph-btn').hidden=!isAdmin;
-  const done=STEPS_BV.map(x=>{try{return x[5]()}catch(e){return false}});const n=done.filter(Boolean).length;
-  $('bv-prog').textContent=n===4?'Tout est fait, tu es prêt.':`${n} sur 4 faits.`;
-  $('bv-steps').innerHTML=STEPS_BV.map((x,i)=>`<li class="${done[i]?'ok':''}">${SV(ICB[x[0]])}<b>${esc(x[1])}</b><span class="mute">${esc(x[2])}</span>${done[i]?'<span class="ok-t">Fait</span>':`<button type="button" class="btn sm" data-bvs="${i}">${esc(x[3])}</button>`}</li>`).join('');
+  if(!document.getElementById('mz'))return;
+  loadMyP();
+  $('mz').innerHTML=MZ.map((id,i)=>{const u=photoOf(id);return `<div class="mz-t mz-${i+1}${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${isAdmin?`<button type="button" class="mz-b" data-mz="${id}">${u?'Changer':'+ Photo'}</button>`:''}</div>`}).join('')+`<div class="mz-title"><h1>ESSEC STUDENT <span class="hl">MEDIA</span></h1><p>Le média de tous les étudiants ESSEC</p></div>`;
+  const pls=POLES;const n=pls.length;
+  $('mm').innerHTML=`<svg class="mm-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return `<line x1="50" y1="50" x2="${(50+40*Math.cos(a)).toFixed(1)}" y2="${(50+38*Math.sin(a)).toFixed(1)}"/>`}).join('')}</svg><div class="mm-c">ES<span>M</span></div>`+pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;const u=photoOf(poleId(P));const head=P.head.replace(/\s*\(.*?\)/g,'').replace(/, à confirmer/,'');return `<button type="button" class="mm-n" data-mm="${i}" style="--mx:${(50+40*Math.cos(a)).toFixed(1)}%;--my:${(50+38*Math.sin(a)).toFixed(1)}%"><span class="mm-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(P.nom.charAt(0))}</span><b>${esc(P.nom)}</b><small>${esc(head)}</small></button>`}).join('');
+  const m=(()=>{try{return myMember()}catch(e){return null}})(),r=m?m._raw:{},p=MYP||{};
+  const items=[['Photo fun',!!r.photo],['Prénom',!!(m&&m.prenom&&m.prenom!=='?')],['Nom',!!r.nom],['Genre',!!p.genre],['B00',!!r.b00],['Année',!!r.annee],['Programme',!!r.programme],['Pôle',!!r.pole],['Charte du matériel signée',!!p.charte],['Preuve de cotisation',!!p.cotis]];
+  const ok=items.filter(x=>x[1]).length;
+  $('cp-prog').textContent=ok===items.length?'Ton profil est complet.':`${ok} sur ${items.length}. Tant qu'il n'est pas complet, tu ne pourras pas réserver de créneau d'interview.`;
+  $('cp-list').innerHTML=items.map(([t,d])=>`<li class="${d?'ok':''}"><a href="#profil"><i>${d?'✓':''}</i>${esc(t)}</a></li>`).join('');
+  $('fo-list').innerHTML=FORMATION.map(([t,s])=>`<li><i></i><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span><em>Bientôt</em></li>`).join('');
   $('bv-flow').innerHTML=FLOW_BV.map(x=>`<li><a href="#${x[3]}">${SV(ICB[x[0]])}<div><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div></a></li>`).join('');
-  $('bv-who').innerHTML=WHO_BV.map(([p,quoi])=>{const P=POLES.find(x=>x.nom===p);const h=P?P.head.replace(/\s*\(.*?\)/g,'').replace(/, à confirmer/,''):'';return `<li><div><b>${esc(quoi)}</b><span>${esc(p)}</span></div><em>${esc(p==='Bureau'?'Ruben ou Charles':h)}</em></li>`}).join('');
-  $('bv-rules').innerHTML=RULES_BV.map(x=>`<li>${SV(ICB[x[0]])}<b>${esc(x[1])}</b><span>${esc(x[2])}</span></li>`).join('');
 }
-$('bv-steps').addEventListener('click',e=>{const b=e.target.closest('[data-bvs]');if(b)STEPS_BV[+b.dataset.bvs][4]()});
-$('bv-ph-btn').addEventListener('click',()=>$('bv-ph-in').click());
-$('bv-ph-in').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
-  try{const d=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);const W=1400,r=Math.min(1,W/img.naturalWidth),cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*r);cv.height=Math.round(img.naturalHeight*r);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);let q=.82,x=cv.toDataURL('image/jpeg',q);while(x.length>700000&&q>.4){q-=.1;x=cv.toDataURL('image/jpeg',q)}ok(x)};img.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('format'))};img.src=u});
-    const cur=(S.cfg||[]).find(c=>c.id==='equipe');await save('config','equipe',{...(cur?cur._raw:{}),photo:d});renderBv()}
-  catch(err){alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas (format HEIC ?). Fais une capture d'écran de la photo et réessaie.":wErr(err))}});
+const FLOW_BV=[['idee','Idée','Boîte à idées','idees'],['cam','Tournage','Créneaux','tournages'],['montage','Montage','Onglet Vidéos','videos'],['valider','À valider','Le bureau relit','videos'],['poste','Posté','Sur Insta','calendrier']];
+$('mz').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(b&&isAdmin){mzSlot=b.dataset.mz;$('mz-in').click()}});
+$('mz-in').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!mzSlot)return;try{const d=await shrinkImg(f,mzSlot.startsWith('pole-')?600:1100,.72);await save('photos',mzSlot,{img:d})}catch(err){imgErr(err)}});
+$('mm').addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const P=POLES[+b.dataset.mm];
+  openDlg(P.nom,`${poleHTML(P,true,'mm-')}${isAdmin?`<p style="margin-top:12px"><button type="button" class="btn sm" data-mz="${esc(poleId(P))}" id="mm-ph">Changer la photo du pôle</button></p>`:''}`);
+  const ph=$('mm-ph');if(ph&&ph.isConnected)ph.addEventListener('click',()=>{mzSlot=poleId(P);closeDlg();$('mz-in').click()})});
+
+// --- Annonces : objectifs du semestre par pôle
+function renderObjP(){const box=$('op');if(!box||!box.isConnected)return;const st=STAFF();
+  const pls=POLES.filter(P=>P.nom!=='Bureau');
+  box.innerHTML=pls.map(P=>{const l=S.objpole.filter(o=>poleOf(o.pole)===P.nom).sort((a,b)=>(Number(a.ordre)||0)-(Number(b.ordre)||0)||a.titre.localeCompare(b.titre));
+    return `<div class="op-p"><h3>${esc(P.nom)}</h3>${l.length?l.map(o=>{const v=Math.max(0,Math.min(100,Number(o._raw.avancement)||0));return `<button type="button" class="op-o" data-op="${esc(o.id)}"><span class="op-t"><b>${esc(o.titre)}</b>${o.qui?`<small>${esc(o.qui)}</small>`:''}</span><span class="op-g"><i><b style="width:${v}%"></b></i><em>${v} %</em></span></button>`}).join(''):'<p class="mute op-0">À définir à la prochaine réunion.</p>'}</div>`}).join('');
+  showAdd('op-add',canWrite&&st)}
+const opF=o=>{const ro=!STAFF();const c=canWrite;if(ro)canWrite=false;try{form({title:o?o.titre:'Nouvel objectif',val:o?{...o,avancement:Number(o._raw.avancement)||0}:{pole:'Actualités',avancement:0},fields:[{k:'pole',l:'Pôle',t:'select',o:POLES.filter(P=>P.nom!=='Bureau').map(P=>[P.nom,P.nom]),half:1},{k:'qui',l:'Responsable',max:60,half:1},{k:'titre',l:'Objectif',req:1,max:140,ph:'Ex. : un Lundi Patio par semaine'},{k:'avancement',l:'Avancement (0 à 100 %)',t:'number',half:1},{k:'ordre',l:'Ordre',t:'number',half:1}],onSave:x=>save('objpole',o&&o.id,{...x,avancement:Math.max(0,Math.min(100,Number(x.avancement)||0))}),onDelete:o?()=>del('objpole',o.id):null})}finally{canWrite=c}};
+$('op-add').addEventListener('click',()=>opF(null));onEd('op','data-op',()=>S.objpole,opF);
+
+// --- Vidéos : miniatures par catégorie
+const VCAT=[['eventesm','Event ESM',['sete','bbq']],['concepts','Concepts',['micro','concept','rabat','singapour']],['podcast','Podcasts',['podcast']],['patio','Lundi Patio',['patio']],['eventasso','Events assos',['event']],['prez','Prez d\'asso',['asso']],['autres','Shorts et autres',['short','teaser','autre']]];
+let vgCat='',vgOpen=new Set();
+const vcatOf=v=>(VCAT.find(c=>c[2].includes(v.format))||VCAT[VCAT.length-1])[0];
+function thumbOf(u){u=String(u||'');let m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);if(m)return 'https://i.ytimg.com/vi/'+m[1]+'/mqdefault.jpg';m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);if(m&&/google\./.test(u))return 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w640';return ''}
+function renderVG(){const box=$('vg');if(!box||!box.isConnected)return;
+  $('vg-f').innerHTML=`<button type="button" class="btn sm${vgCat?'':' on'}" data-vgc="">Tout</button>`+VCAT.map(c=>`<button type="button" class="btn sm${vgCat===c[0]?' on':''}" data-vgc="${c[0]}">${esc(c[1])}</button>`).join('');
+  const all=[...S.videos].sort((a,b)=>String(b.sortie||b.maj||'').localeCompare(String(a.sortie||a.maj||'')));
+  const cats=VCAT.filter(c=>!vgCat||c[0]===vgCat);
+  const card=v=>{const t=thumbOf(v.lien),st=(ST.find(s=>s[0]===v.statut)||['',''])[1];const inner=`<span class="vt-i${t?'':' empty'}">${t?`<img src="${esc(t)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.remove()">`:''}<span class="vt-ph">${esc(v.titre)}</span>${v.statut!=='posted'?`<em>${esc(st)}</em>`:''}</span><b>${esc(v.titre)}</b><small>${esc([v.sortie?fmtD(v.sortie):'',v.monteur?'Montage : '+v.monteur:''].filter(Boolean).join(', '))}</small>`;return safeUrl(v.lien)?`<a class="vt" href="${esc(v.lien)}" target="_blank" rel="noopener">${inner}</a>`:`<button type="button" class="vt" data-vd="${esc(v.id)}">${inner}</button>`};
+  const html=cats.map(c=>{const l=all.filter(v=>vcatOf(v)===c[0]);if(!l.length&&!vgCat)return '';const open=vgOpen.has(c[0])||!!vgCat;return `<div class="vr"><div class="vr-h"><h3>${esc(c[1])}</h3>${l.length>4&&!vgCat?`<button type="button" class="lnk" data-vgo="${c[0]}">${open?'Voir moins':'Voir plus'}</button>`:''}</div>${l.length?`<div class="vr-g">${(open?l:l.slice(0,4)).map(card).join('')}</div>`:'<p class="mute">Aucune vidéo dans cette catégorie.</p>'}</div>`}).join('');
+  box.innerHTML=html||'<div class="empty">Aucune vidéo pour l\'instant.</div>'}
+$('vg-f').addEventListener('click',e=>{const b=e.target.closest('[data-vgc]');if(b){vgCat=b.dataset.vgc;renderVG()}});
+$('vg').addEventListener('click',e=>{const o=e.target.closest('[data-vgo]');if(o){const k=o.dataset.vgo;vgOpen.has(k)?vgOpen.delete(k):vgOpen.add(k);renderVG();return}const b=e.target.closest('[data-vd]');if(b){const v=S.videos.find(x=>x.id===b.dataset.vd);if(v)vdForm(v)}});
+
+// --- Journal : vignettes + Point du jour
+function renderFz2(){const box=$('fz');if(!box||!box.isConnected)return;
+  const ord=x=>{const i=FZS.findIndex(s=>s[0]===x);return i<0?0:i};
+  const l=[...S.fanzine].sort((a,b)=>(Number(b.numero)||0)-(Number(a.numero)||0)||ord(a.statut)-ord(b.statut)||String(a.titre).localeCompare(String(b.titre)));
+  box.innerHTML=l.length?`<div class="tiles">${l.map(a=>`<button type="button" class="tile" data-fz="${esc(a.id)}"><span class="tile-n">${a.numero?'N° '+esc(a.numero):'Hors numéro'}</span><b>${esc(a.titre)}</b><small>${esc([a.rubrique,a.auteur].filter(Boolean).join(', '))}</small>${a.statut&&a.statut!=='Publié'?`<em class="${a.statut==='À relire'?'y':''}">${esc(a.statut)}</em>`:''}</button>`).join('')}</div>`:'<div class="empty">Aucun article pour l\'instant. Propose le premier sujet.</div>';
+  showAdd('fz-add',canWrite)}
+function renderPdj(){const box=$('pdj');if(!box||!box.isConnected)return;
+  const l=[...S.pdj].filter(p=>isD(p.date)).sort((a,b)=>b.date.localeCompare(a.date));
+  box.innerHTML=l.length?`<div class="tiles">${l.map(p=>`<button type="button" class="tile pdj-t${p.date===TODAY?' today':''}" data-pdj="${esc(p.id)}"><span class="tile-n">${esc(fmtD(p.date))}${p.date===TODAY?' : aujourd\'hui':''}</span><b>${esc(p.titre)}</b><small>${esc(String(p.texte||'').slice(0,140))}${String(p.texte||'').length>140?'…':''}</small></button>`).join('')}</div>`:'<div class="empty">Aucun point du jour. Ajoute le premier, par exemple une journée internationale.</div>';
+  showAdd('pdj-add',canWrite)}
+const pdjF=p=>form({title:p?p.titre:'Nouveau point du jour',val:p||{date:TODAY,auteur:ME},fields:[{k:'date',l:'Date',t:'date',req:1,half:1},{k:'auteur',l:'Écrit par',max:60,half:1},{k:'titre',l:'Titre',req:1,max:120,ph:'Ex. : Journée internationale des droits des femmes'},{k:'texte',l:'Dates et faits marquants',t:'textarea',rows:6,max:3000},{k:'lien',l:'Lien (source, post)',t:'url',max:500,ph:'https://'}],onSave:x=>save('pdj',p&&p.id,x),onDelete:p?()=>del('pdj',p.id):null});
+$('pdj-add').addEventListener('click',()=>pdjF(null));onEd('pdj','data-pdj',()=>S.pdj,pdjF);
+
+// --- Trombi
+let tbPole='';
+function renderTrombi(){const box=$('tb');if(!box||!box.isConnected)return;
+  const reus=S.events.filter(e=>e.type==='reunion'&&e.date<=TODAY).map(e=>e.id);
+  const A={};const add=nom=>{const k=n1k(nom);if(k&&k!=='?')A[k]=(A[k]||0)+1};
+  (S.insc||[]).forEach(i=>add(i.nom));(S.videos||[]).forEach(v=>{for(const r of ['monteur','itw','cam'])splitN(v[r]).forEach(add)});(S.idees||[]).forEach(i=>add(i.auteur));(S.presences||[]).filter(p=>p.rep==='oui').forEach(p=>add(p.nom));(S.lus||[]).forEach(l=>add(l.nom));(S.fanzine||[]).forEach(f=>add(f.auteur));
+  const mx=Math.max(0,...S.membres.map(m=>A[n1k(m.prenom)]||0));
+  $('tb-f').innerHTML=`<button type="button" class="btn sm${tbPole?'':' on'}" data-tbp="">Tous</button>`+POLES.map(P=>`<button type="button" class="btn sm${tbPole===P.nom?' on':''}" data-tbp="${esc(P.nom)}">${esc(P.nom)}</button>`).join('');
+  const groups=POLES.map(P=>[P.nom,S.membres.filter(m=>poleOf(m.pole)===P.nom||(m._raw.pole2&&poleOf(m._raw.pole2)===P.nom))]).concat([['Sans pôle',S.membres.filter(m=>!POLES.some(P=>P.nom===poleOf(m.pole)))]]).filter(g=>g[1].length&&(!tbPole||g[0]===tbPole));
+  box.innerHTML=groups.length?groups.map(([nom,l])=>`<div class="tb-g"><h3>${esc(nom)}</h3><div class="tb-c">${l.sort((a,b)=>a.prenom.localeCompare(b.prenom)).map(m=>{const r=m._raw,u=safeImg(r.photo);const pres=reus.length?S.presences.filter(p=>reus.includes(p.event)&&p.rep==='oui'&&((r.uid&&p._raw.uid===r.uid)||n1k(p.nom)===n1k(m.prenom))).length:0;const act=A[n1k(m.prenom)]||0;
+    return `<article class="tc"><div class="tc-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(m.prenom.charAt(0))}</div><div class="tc-b"><b>${esc((m.prenom+' '+(r.nom||'')).trim())}</b><small>${esc([r.b00,[r.programme,r.annee].filter(Boolean).join(', '),m.role].filter(Boolean).join(' / '))}</small>${r.bio?`<p>${esc(r.bio)}</p>`:''}${gauge('Réunions',pct(pres,reus.length),reus.length?pct(pres,reus.length)+' %':'Aucune')}${gauge('Participation',pct(act,mx),pct(act,mx)+' %')}</div></article>`}).join('')}</div></div>`).join(''):'<div class="empty">Personne dans le trombi pour l\'instant. Remplis ton profil pour y apparaître.</div>'}
+$('tb-f').addEventListener('click',e=>{const b=e.target.closest('[data-tbp]');if(b){tbPole=b.dataset.tbp;renderTrombi()}});
+
+// --- Bureau : dossiers des membres
+async function renderDossiers(){const box=$('dos');if(!box||!box.isConnected||!isAdmin)return;box.innerHTML='<p class="mute">Chargement…</p>';
+  try{const snap=await col('pieces').get();const P={};snap.docs.forEach(d=>P[d.id]=d.data()||{});window.__dos=P;
+    const rows=S.membres.map(m=>{const p=(m._raw.uid&&P[m._raw.uid])||{};return {m,p}}).sort((a,b)=>a.m.prenom.localeCompare(b.m.prenom));
+    box.innerHTML=`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Membre</th><th>Genre</th><th>Charte</th><th>Cotisation</th></tr></thead><tbody>${rows.map(({m,p})=>`<tr><td class="k">${esc((m.prenom+' '+(m._raw.nom||'')).trim())}</td><td>${esc(p.genre||'')}</td><td>${p.charte?`<button type="button" class="btn sm" data-dv="${esc(m._raw.uid)}|charte">Voir</button>`:'<span class="relance">Manquante</span>'}</td><td>${p.cotis?`<button type="button" class="btn sm" data-dv="${esc(m._raw.uid)}|cotis">Voir</button>`:'<span class="relance">Manquante</span>'}</td></tr>`).join('')}</tbody></table></div>`}
+  catch(e){box.innerHTML='<p class="mute">Impossible de charger les dossiers. Les nouvelles règles de sécurité sont-elles publiées ?</p>'}}
+$('dos-go').addEventListener('click',renderDossiers);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dv]');if(!b||!window.__dos)return;const [u,k]=b.dataset.dv.split('|');const p=window.__dos[u];if(p&&p[k])openData(p[k])});
 
 // ===== mon profil =====
 const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
 const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
-function renderProfil(){
+function renderProfil(){try{renderDocs()}catch(e){}
   if(!$('pf-card'))return;
   const m=myMember(),me=window.QG_ME||{};
   setAv($('pf-av'),m?m.prenom:ME,myPhoto());$('pf-ph-del').hidden=!(m&&m._raw.photo);
   const poles=m?[poleOf(m.pole),m._raw.pole2?poleOf(m._raw.pole2):''].filter(Boolean):[];
   const row=(k,v)=>`<dt>${esc(k)}</dt><dd>${v}</dd>`;
-  $('pf-card').innerHTML=m?row('Prénom',esc(m.prenom))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Mails de l\'ESM',m._raw.mails===false?'Non':'Oui')+row('Accès bureau sur le site',me.admin?'Oui':'Non')
+  $('pf-card').innerHTML=m?row('Prénom et nom',esc((m.prenom+' '+(m._raw.nom||'')).trim()))+row('B00',esc(m._raw.b00||'À compléter'))+row('Programme',esc([m._raw.programme,m._raw.annee].filter(Boolean).join(', ')||'À compléter'))+row('Mail',esc(me.email||''))+row('Pôle',esc(poles.join(' et ')||'À choisir'))+row('Statut',esc((STATUTS.find(x=>x[0]===m._raw.statut)||['','Membre'])[1]))+row('Rôle',esc(m.role||'À préciser'))+row('Mails d\'ESM',m._raw.mails===false?'Non':'Oui')+row('Accès bureau sur le site',me.admin?'Oui':'Non')
     :row('Mail',esc(me.email||''))+row('Profil','<span class="mute">Pas encore rempli. Clique sur « Modifier mon profil » pour choisir ton pôle et ton rôle.</span>');
   const opn=new Set([...document.querySelectorAll('#pf-pole details[open]')].map(d=>d.id));
   const ps=POLES.filter(P=>poles.includes(P.nom));
@@ -1600,13 +1776,13 @@ function renderProfil(){
 }
 function pfF(){
   const m=myMember();const free=S.membres.filter(x=>!x._raw.uid);
-  const f=[{k:'prenom',l:'Prénom (et initiale)',req:1,max:40},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom]),half:1},{k:'pole2',l:'Deuxième pôle',t:'select',o:[['','Aucun']].concat(POLES.map(p=>[p.nom,p.nom])),half:1},{k:'statut',l:'Statut',t:'select',o:STATUTS,half:1},{k:'role',l:'Rôle précis',max:80,ph:'Ex. : head montage, cadreur, rédactrice',half:1},{k:'mails',l:'Recevoir les mails de l\'ESM (vidéos, annonces, rappels)',t:'check'}];
+  const f=[{k:'prenom',l:'Prénom',req:1,max:40,half:1},{k:'nom',l:'Nom',max:40,half:1},{k:'genre',l:'Genre (visible par le bureau seulement)',t:'select',o:[['','Je préfère ne pas le dire'],['Féminin','Féminin'],['Masculin','Masculin'],['Autre','Autre']],half:1},{k:'b00',l:'B00',max:12,half:1,ph:'B00123456'},{k:'programme',l:'Programme',max:40,half:1,ph:'Ex. : BBA, Grande École'},{k:'annee',l:'Année',max:20,half:1,ph:'Ex. : 2e année'},{k:'pole',l:'Pôle',t:'select',o:POLES.map(p=>[p.nom,p.nom]),half:1},{k:'pole2',l:'Deuxième pôle',t:'select',o:[['','Aucun']].concat(POLES.map(p=>[p.nom,p.nom])),half:1},{k:'statut',l:'Statut',t:'select',o:STATUTS,half:1},{k:'role',l:'Rôle précis',max:80,ph:'Ex. : head montage, cadreur, rédactrice',half:1},{k:'bio',l:'Présente-toi en quelques mots (trombi)',t:'textarea',rows:2,max:200},{k:'mails',l:'Recevoir les mails d\'ESM (vidéos, annonces, rappels)',t:'check'}];
   if(!m&&free.length)f.unshift({k:'claim',l:'Tu es déjà dans la liste de l\'équipe ?',t:'select',o:[['','Non, je crée mon profil']].concat(free.map(x=>[x.id,x.prenom+' ('+poleOf(x.pole)+')']))});
-  const val=m?{prenom:m.prenom,pole:poleOf(m.pole),pole2:m._raw.pole2?poleOf(m._raw.pole2):'',statut:m._raw.statut||'membre',role:m.role,mails:m._raw.mails!==false}:{prenom:ME,pole:'Actualités',pole2:'',statut:'membre',claim:'',mails:true};
+  const val=m?{nom:m._raw.nom||'',b00:m._raw.b00||'',programme:m._raw.programme||'',annee:m._raw.annee||'',bio:m._raw.bio||'',genre:(MYP&&MYP.genre)||'',prenom:m.prenom,pole:poleOf(m.pole),pole2:m._raw.pole2?poleOf(m._raw.pole2):'',statut:m._raw.statut||'membre',role:m.role,mails:m._raw.mails!==false}:{prenom:ME,pole:'Actualités',pole2:'',statut:'membre',claim:'',mails:true};
   form({title:'Mon profil',val,fields:f,onSave:async o=>{
     const base=m?m:(o.claim?S.membres.find(x=>x.id===o.claim):null);const id=base?base.id:UID;
-    const d={...(base?base._raw:{}),prenom:o.prenom,pole:o.pole,pole2:o.pole2||'',statut:o.statut,role:o.role||(base&&base._raw.role)||'',mails:o.mails!==false,uid:UID};
-    await save('membres',id,d);ME=o.prenom;ls.set('esm-nom',ME);showMe();renderMe()}});
+    const d={...(base?base._raw:{}),prenom:o.prenom,pole:o.pole,pole2:o.pole2||'',statut:o.statut,role:o.role||(base&&base._raw.role)||'',mails:o.mails!==false,uid:UID,nom:o.nom||'',b00:String(o.b00||'').toUpperCase(),programme:o.programme||'',annee:o.annee||'',bio:o.bio||''};
+    await save('membres',id,d);if((o.genre||'')!==((MYP&&MYP.genre)||''))try{await savePieces({genre:o.genre||''})}catch(x){}ME=o.prenom;ls.set('esm-nom',ME);showMe();renderMe()}});
 }
 $('pf-edit').addEventListener('click',()=>{if(!UID){alertBox("Connecte-toi pour remplir ton profil.");return}pfF()});
 $('pf-home').addEventListener('click',()=>{location.hash='accueil';$('inst').hidden=false;setTimeout(()=>$('inst-go').click(),50)});
@@ -1622,8 +1798,10 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
   catch(err){t.textContent=old;alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas dans le navigateur (format HEIC ?). Fais une capture d'écran de la photo et réessaie avec la capture.":wErr(err))}});
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
 const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderBv();renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe();renderBv()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:()=>{renderContrib();renderBv()},objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
+RC.objpole=renderObjP;RC.photos=()=>{renderBv();renderTrombi()};RC.pdj=renderPdj;RC.fanzine=()=>{renderFz2();renderTrombi()};
+{const _rc={...RC};for(const k of ['membres','presences','events','inscriptions','videos','idees','lus','questions'])RC[k]=()=>{(_rc[k]||renderAll)();try{renderTrombi();renderVG();renderObjP()}catch(e){console.error(e)}};}
 // rendu
-function renderAll(){showMe();try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['mt-add','id-add','eq-add'])$(b).hidden=!canWrite;for(const b of ['c-add','vd-add'])$(b).hidden=!(canWrite&&STAFF())}
+function renderAll(){showMe();try{renderTrombi();renderVG();renderObjP();renderPdj();renderFz2()}catch(e){console.error(e)}try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['mt-add','id-add','eq-add'])$(b).hidden=!canWrite;for(const b of ['c-add','vd-add'])$(b).hidden=!(canWrite&&STAFF())}
 renderAll();
 const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textContent=t};
 
@@ -1636,7 +1814,7 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque',objpole:'objpole',photos:'photos',pdj:'pdj'};
   if(!isAdmin){delete map.suggestions;delete map.budget;delete map.partenaires}
   S.heads=[];try{db.collection('heads').onSnapshot(s=>{S.heads=s.docs.map(d=>({id:d.id,...(d.data()||{})}));if(!dlg.open)renderAll()},()=>{})}catch(e){}
   const total=Object.keys(map).length;let ok=0;
@@ -1647,7 +1825,7 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
       S[key]=snap.docs.map(d=>{const x=d.data()||{},o={id:d.id};for(const k in x){const v=x[k];o[k]=typeof v==='string'||typeof v==='number'||typeof v==='boolean'||Array.isArray(v)?v:''}for(const k of txt)o[k]=x[k]==null?'':String(x[k]);o.valide=x.valide===true;o.epingle=x.epingle===true;o.taille=Number(x.taille)||0;for(const k of ['abonnes','vues','posts','montant','ordre','numero','c_abonnes','c_posts','c_videos'])o[k]=Number(x[k])||0;
         o._raw=x;o.titre=o.titre||'Sans titre';o.nom=o.nom||(c==='inscriptions'||c==='lus'?'?':'Sans nom');o.prenom=o.prenom||'?';return o});
       if(c==='events')S.events=S.events.filter(e=>isD(e.date));
-      if(!snap.metadata.fromCache&&!loaded[c]){loaded[c]=1;if(++ok===total){clearTimeout(timer);setSt(canWrite?'Données partagées : ce que tu ajoutes ou modifies est visible tout de suite par tous les membres.':'Tu es en lecture seule. Pour modifier, demande à Ya de te passer en « Contributeur ».')}}
+      if(!snap.metadata.fromCache&&!loaded[c]){loaded[c]=1;if(++ok===total){clearTimeout(timer);setSt(canWrite?'':'Tu es en lecture seule. Pour modifier, demande à Ya de te passer en « Contributeur ».')}}
       if(!dlg.open)(RC[c]||renderAll)();
     },()=>{clearTimeout(timer);setSt("Les données ne sont plus joignables. Recharge la page plus tard.")});
   }
