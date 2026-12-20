@@ -477,6 +477,46 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .pd{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
 .pd b{display:block}.pd span{font-size:13px}.pd-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #pf-docs{border-top:2px solid var(--ink);margin-top:12px}
+
+/* ===== profil : progression et travaux ===== */
+#pf-av{display:none}
+.pf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start;margin:10px 0 10px}
+.pf-id{text-align:center}
+.pola{position:relative;display:inline-block;margin:14px 0 6px;background:#fff;border:2px solid var(--ink);padding:12px 12px 8px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+.pola-t{position:absolute;top:-12px;left:50%;width:96px;height:22px;margin-left:-48px;background:var(--y);opacity:.9;transform:rotate(2deg)}
+.pola-i{width:220px;height:220px;background:#e6e1d4 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.pola figcaption{font:600 24px Caveat,cursive;margin-top:6px}
+.pf-nm{font-size:clamp(28px,4vw,40px);margin:12px 0 0;text-transform:uppercase}
+.pf-ml{margin:4px 0 10px}
+.pf-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill-k,.pill-y{font:800 13px Archivo,sans-serif;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;text-decoration:none}
+.pill-k{background:var(--ink);color:#fff}.pill-y{background:var(--y);color:var(--ink)}
+.pg-card{border:2px solid var(--ink);background:#fff;padding:18px 20px}
+.pg-card h2{margin:0 0 2px}
+.pg-top{display:flex;align-items:center;gap:18px;margin:10px 0}
+.pg-n{font:900 clamp(48px,7vw,72px)/1 'Archivo Black',Archivo,sans-serif}
+.pg-m{display:block;font:900 20px 'Archivo Black',Archivo,sans-serif}.pg-top span{font:600 20px Caveat,cursive}
+.pg-bar{height:18px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--bg)}.pg-bar i{display:block;height:100%;background:var(--ink)}
+.pg-r{font-size:13px;margin:8px 0 12px}
+.btn.k{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:999px}
+.pg-h{font-size:15px;margin:22px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+.pg-ch{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:140px;align-items:end}
+.pg-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.pg-c i{display:block;width:100%;background:var(--ink);border:2px solid var(--ink);max-height:78%}
+.pg-c.now i{background:var(--y)}
+.pg-c em{font-style:normal;font:800 12px Archivo,sans-serif}.pg-c small{font-size:11px;color:var(--mute);white-space:nowrap}
+.pg-l{list-style:none;padding:0;margin:0}
+.pg-l li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #bbb;font-size:14px}
+.pg-l li span{flex:1}.pg-l em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.pg-l .x{background:none;border:0;font-size:18px;cursor:pointer;color:var(--mute)}
+.tv-f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tv-f .on{background:var(--ink);color:#fff}
+.tv-i{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;border:2px solid var(--ink);background:#fff;padding:14px;margin-bottom:10px}
+.tv-c{width:30px;height:30px;border:2px solid var(--ink);background:#fff;font:900 16px Archivo,sans-serif;cursor:pointer}
+.tv-i.rendu .tv-c{background:var(--ink);color:#fff}.tv-i.rendu b{text-decoration:line-through}
+.tv-i b{display:block;font-size:16px}.tv-i small{display:block;color:var(--mute);font-size:13px;margin:2px 0 6px}
+.tv-t{display:inline-block;font:800 12px Archivo,sans-serif;border:2px solid var(--ink);border-radius:999px;padding:2px 10px}
+.tv-t.y{background:var(--y)}.tv-t.k{background:var(--ink);color:#fff}
+@media(max-width:820px){.pf2{grid-template-columns:1fr}.tv-i{grid-template-columns:auto 1fr}.tv-i .btn{grid-column:2;justify-self:start}}
 @media(min-width:901px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:0;align-items:start}.hero .wrap>div:first-child{display:contents}.hero h1{grid-column:1/-1;white-space:nowrap;font-size:clamp(26px,3.05vw,46px)}.hero .lede{grid-column:1/-1;max-width:none}.hero .count{margin-top:28px;grid-column:1/-1}.hero .count .l{max-width:none;white-space:nowrap}.hero .wrap>div:last-child{margin-top:28px;grid-column:1/-1}}
 body:not(.adm) a[href="#bureau"]{display:none!important}.shoot h3 .fil{font-weight:600;font-size:.8em;margin:0 auto 0 14px}.shoot h3 .fil b{background:var(--y);padding:0 3px}
 </style>
@@ -721,7 +761,10 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
 <section data-view="profil" class="band" hidden><div class="wrap">
   <p class="intro"><b>Pour toi :</b> tes infos, ton pôle, tes missions et ce qui t'attend cette semaine.</p>
-  <div class="head"><div><h2>Mon profil</h2><p class="lede">Tes infos, ton pôle, ce qu'on attend de toi et ce qui t'attend cette semaine.</p></div><button type="button" class="btn y" id="pf-edit">Modifier mon profil</button></div>
+  <div class="head" style="margin-bottom:0"><div></div><button type="button" class="btn y" id="pf-edit">Modifier mon profil</button></div>
+  <div class="pf2"><div class="pf-id" id="pf-id"></div><div class="pg-card"><h2>Ma progression</h2><div id="pg"></div></div></div>
+  <div class="sub"><div class="head"><div><h2>Mes travaux</h2><p class="lede" id="tv-n"></p></div><button type="button" class="btn y" id="tv-add">+ Ajouter un travail</button></div><div class="tv-f" id="tv-f"></div><div id="tv"></div></div>
+  <h2 class="sub">Mes infos</h2>
   <div class="pf-ph"><span class="av-i" id="pf-av">?</span><div><div class="pf-btns"><button type="button" class="btn" id="pf-ph-btn">Changer ma photo</button><button type="button" class="btn del" id="pf-ph-del" hidden>Retirer</button></div><p id="pf-ph-txt">Ta photo fun pour le trombi, carrée de préférence. Elle apparaît en haut à droite et dans l'équipe.</p><input type="file" id="pf-ph-in" accept="image/*" style="display:none"></div></div>
   <dl class="pf" id="pf-card"></dl>
   <h2 class="sub">Mes documents</h2>
@@ -1742,7 +1785,7 @@ let tbPole='';
 function renderTrombi(){const box=$('tb');if(!box||!box.isConnected)return;
   const reus=S.events.filter(e=>e.type==='reunion'&&e.date<=TODAY).map(e=>e.id);
   const A={};const add=nom=>{const k=n1k(nom);if(k&&k!=='?')A[k]=(A[k]||0)+1};
-  (S.insc||[]).forEach(i=>add(i.nom));(S.videos||[]).forEach(v=>{for(const r of ['monteur','itw','cam'])splitN(v[r]).forEach(add)});(S.idees||[]).forEach(i=>add(i.auteur));(S.presences||[]).filter(p=>p.rep==='oui').forEach(p=>add(p.nom));(S.lus||[]).forEach(l=>add(l.nom));(S.fanzine||[]).forEach(f=>add(f.auteur));
+  (S.insc||[]).forEach(i=>add(i.nom));(S.videos||[]).forEach(v=>{for(const r of ['monteur','itw','cam'])splitN(v[r]).forEach(add)});(S.idees||[]).forEach(i=>add(i.auteur));(S.presences||[]).filter(p=>p.rep==='oui').forEach(p=>add(p.nom));(S.lus||[]).forEach(l=>add(l.nom));(S.fanzine||[]).forEach(f=>add(f.auteur));(S.logs||[]).forEach(l=>{const k=n1k(l.nom);if(k&&k!=='?')A[k]=(A[k]||0)+(l.type==='perm'?2.5:1)});
   const mx=Math.max(0,...S.membres.map(m=>A[n1k(m.prenom)]||0));
   $('tb-f').innerHTML=`<button type="button" class="btn sm${tbPole?'':' on'}" data-tbp="">Tous</button>`+[...POLES].sort((a,b)=>{const T=['Bureau','Actualités','Vidéos concepts','Réseaux','Montage','Events','Ambassadeurs'],ia=T.indexOf(a.nom),ib=T.indexOf(b.nom);return (ia<0?99:ia)-(ib<0?99:ib)}).map(P=>`<button type="button" class="btn sm${tbPole===P.nom?' on':''}" data-tbp="${esc(P.nom)}">${esc(P.nom)}</button>`).join('');
   const TBO=['Bureau','Actualités','Vidéos concepts','Réseaux','Montage','Events','Ambassadeurs'];const PO=[...POLES].sort((a,b)=>{const ia=TBO.indexOf(a.nom),ib=TBO.indexOf(b.nom);return (ia<0?99:ia)-(ib<0?99:ib)});const groups=PO.map(P=>[P.nom,S.membres.filter(m=>poleOf(m.pole)===P.nom||(m._raw.pole2&&poleOf(m._raw.pole2)===P.nom))]).concat([['Sans pôle',S.membres.filter(m=>!POLES.some(P=>P.nom===poleOf(m.pole)))]]).filter(g=>g[1].length&&(!tbPole||g[0]===tbPole));
@@ -1759,10 +1802,54 @@ async function renderDossiers(){const box=$('dos');if(!box||!box.isConnected||!i
 $('dos-go').addEventListener('click',renderDossiers);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dv]');if(!b||!window.__dos)return;const [u,k]=b.dataset.dv.split('|');const p=window.__dos[u];if(p&&p[k])openData(p[k])});
 
+// ===== profil : progression, perms et travaux (maquette du 20 déc.) =====
+for(const k of ['logs','travaux'])if(!S[k])S[k]=[];
+const wkStart=d=>{const x=typeof d==='string'?parse(d):new Date(d.getFullYear(),d.getMonth(),d.getDate());return addD(x,-((x.getDay()+6)%7))};
+const myLogs=()=>UID?S.logs.filter(l=>l._raw.uid===UID):[];
+const myTrav=()=>UID?S.travaux.filter(t=>t._raw.uid===UID):[];
+const wkPct=(logs,ws)=>{const a=ymd(ws),b=ymd(addD(ws,7));const l=logs.filter(x=>isD(x.date)&&x.date>=a&&x.date<b);return Math.min(100,25*l.filter(x=>x.type==='perm').length+10*l.filter(x=>x.type==='rendu').length)};
+const travSt=t=>t._raw.rendu===true?'rendu':(isD(t.echeance)&&t.echeance<TODAY?'retard':'atemps');
+const jdiff=d=>Math.round((parse(d)-parse(TODAY))/864e5);
+let pfFilt='tous';
+function renderProg(){const box=$('pg');if(!box||!box.isConnected)return;
+  const m=(()=>{try{return myMember()}catch(e){return null}})(),me=window.QG_ME||{};const u=safeImg(myPhoto());
+  const late=myTrav().filter(t=>travSt(t)==='retard').length;
+  $('pf-id').innerHTML=`<figure class="pola"><span class="pola-t"></span><div class="pola-i${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':'Ta photo fun'}</div><figcaption>c'est moi !</figcaption></figure><h2 class="pf-nm">${esc(((m?m.prenom:ME)+' '+(m&&m._raw.nom||'')).trim()||'Mon profil')}</h2><p class="mute pf-ml">${esc(me.email||'')}</p><p class="pf-pills">${m&&m.pole?`<span class="pill-k">Pôle ${esc(poleOf(m.pole))}</span>`:'<a class="pill-k" href="#" id="pf-pole-go">Choisis ton pôle</a>'}${late?`<span class="pill-y">${late} ${late>1?'travaux':'travail'} en retard</span>`:''}</p>`;
+  const ws=wkStart(TODAY),L=myLogs(),p=wkPct(L,ws);
+  const msg=p>=80?['ÉNORME !','Semaine au top.']:p>=50?['YES !','Bien parti, continue comme ça.']:p>0?['C\'EST PARTI','Encore un effort cette semaine.']:['À TOI DE JOUER','Une perm suffit pour démarrer.'];
+  const W=[...Array(6)].map((_,i)=>addD(ws,-7*(5-i)));
+  box.innerHTML=`<p class="mute">Semaine du ${esc(fmtD(ymd(ws)).replace(/^\S+\s/,''))}</p><div class="pg-top"><b class="pg-n">${p} %</b><div><b class="pg-m">${esc(msg[0])}</b><span>${esc(msg[1])}</span></div></div><div class="pg-bar"><i style="width:${p}%"></i></div><p class="mute pg-r">1 perm = 25 %, 1 travail rendu = 10 %</p><button type="button" class="btn k" id="pg-log">+ Logger une perm</button>
+  <h3 class="pg-h">Les 6 dernières semaines</h3><div class="pg-ch">${W.map((w,i)=>{const v=wkPct(L,w);return `<div class="pg-c${i===5?' now':''}"><em>${v} %</em><i style="height:${Math.max(4,v)}%"></i><small>${esc(w.getDate()+' '+MC[w.getMonth()])}</small></div>`}).join('')}</div>
+  <h3 class="pg-h">Derniers logs</h3>${L.length?`<ul class="pg-l">${[...L].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.maj).localeCompare(String(a.maj))).slice(0,5).map(l=>`<li><span>${l.type==='rendu'?'Rendu : ':''}${esc(l.titre)}</span><em>${esc(fmtD(l.date))}</em>${l.type==='perm'?`<button type="button" class="x" data-lgdel="${esc(l.id)}" aria-label="Supprimer ce log">×</button>`:''}</li>`).join('')}</ul>`:'<p class="mute">Rien pour l\'instant. Logge ta première perm.</p>'}`;
+  renderTrav()}
+function renderTrav(){const box=$('tv');if(!box||!box.isConnected)return;$('tv-add').textContent=STAFF()?'+ Donner un travail':'+ Ajouter un travail';const l=myTrav();const n={retard:0,atemps:0,rendu:0};l.forEach(t=>n[travSt(t)]++);
+  $('tv-n').textContent=l.length?`${n.rendu} / ${l.length} rendus`:'';
+  $('tv-f').innerHTML=[['tous','Tous'],['retard',`En retard${n.retard?' ('+n.retard+')':''}`],['atemps','À temps'],['rendu','Rendus']].map(([k,t])=>`<button type="button" class="btn sm${pfFilt===k?' on':''}" data-tvf="${k}">${esc(t)}</button>`).join('');
+  const ord={retard:0,atemps:1,rendu:2};
+  const v=l.filter(t=>pfFilt==='tous'||travSt(t)===pfFilt).sort((a,b)=>ord[travSt(a)]-ord[travSt(b)]||String(a.echeance).localeCompare(String(b.echeance)));
+  box.innerHTML=v.length?v.map(t=>{const st=travSt(t),d=isD(t.echeance)?jdiff(t.echeance):null;const tag=st==='rendu'?'<span class="tv-t k">Rendu</span>':st==='retard'?`<span class="tv-t y">En retard, J+${-d}</span>`:`<span class="tv-t">À temps${d===0?", c'est aujourd'hui":d===1?', demain':d!=null?', dans '+d+' j':''}</span>`;
+    return `<div class="tv-i ${st}"><button type="button" class="tv-c" data-tvok="${esc(t.id)}" aria-pressed="${st==='rendu'}" aria-label="${st==='rendu'?'Marquer comme pas rendu':'Marquer comme rendu'}">${st==='rendu'?'✓':''}</button><div><b>${esc(t.titre)}</b><small>${esc([t.cat,t.echeance?'à rendre '+fmtD(t.echeance):''].filter(Boolean).join(', '))}${t.par?', donné par '+esc(t.par):''}</small>${tag}</div><button type="button" class="btn sm" data-tved="${esc(t.id)}">Modifier</button></div>`}).join(''):`<div class="empty">${l.length?'Rien dans ce filtre.':'Aucun travail pour l\'instant. Ton head t\'en donnera, ou ajoute les tiens.'}</div>`}
+const logF=()=>form({title:'Logger une perm',val:{date:TODAY},fields:[{k:'titre',l:'Quelle perm ?',req:1,max:100,ph:'Ex. : perm stand Patio, tournage School Week'},{k:'date',l:'Date',t:'date',req:1}],saveLabel:'Logger',force:true,onSave:o=>save('logs',null,{type:'perm',titre:o.titre,date:o.date,uid:UID,nom:ME})});
+function travF(t){const st=STAFF();const L=S.membres.filter(m=>m._raw.uid).map(m=>[m._raw.uid,m.prenom+' ('+poleOf(m.pole)+')']).sort((a,b)=>a[1].localeCompare(b[1]));
+  const f=[{k:'titre',l:'Travail',req:1,max:120,ph:'Ex. : monter l\'épisode 12 du podcast'},{k:'cat',l:'Catégorie',max:40,half:1,ph:'Ex. : Podcast, Insta'},{k:'echeance',l:'À rendre le',t:'date',req:1,half:1}];
+  if(st&&L.length)f.unshift({k:'uid',l:'Pour qui ?',t:'select',o:L});
+  form({title:t?t.titre:(st?'Donner un travail':'Ajouter un travail'),val:t?{...t,uid:t._raw.uid}:{uid:UID,echeance:ymd(addD(t0,7))},fields:f,force:true,
+    onSave:async o=>{const uid=st&&o.uid?o.uid:(t?t._raw.uid:UID);const mm=S.membres.find(m=>m._raw.uid===uid);await save('travaux',t&&t.id,{...(t?t._raw:{}),titre:o.titre,cat:o.cat||'',echeance:o.echeance,uid,nom:mm?mm.prenom:ME,par:t?(t._raw.par||''):(uid===UID?'':ME),rendu:t?t._raw.rendu===true:false})},
+    onDelete:t?()=>del('travaux',t.id):null})}
+document.addEventListener('click',async e=>{const c=x=>e.target.closest&&e.target.closest(x);
+  if(c('#pg-log')){if(!UID){alertBox('Connecte-toi pour logger une perm.');return}logF();return}
+  if(c('#pf-pole-go')){e.preventDefault();pfF();return}
+  if(c('#tv-add')){if(!UID){alertBox('Connecte-toi d\'abord.');return}travF(null);return}
+  const f=c('[data-tvf]');if(f){pfFilt=f.dataset.tvf;renderTrav();return}
+  const ed=c('[data-tved]');if(ed){const t=S.travaux.find(x=>x.id===ed.dataset.tved);if(t)travF(t);return}
+  const lg=c('[data-lgdel]');if(lg){lg.disabled=true;del('logs',lg.dataset.lgdel).catch(x=>{lg.disabled=false;alertBox(wErr(x))});return}
+  const ok=c('[data-tvok]');if(ok){const t=S.travaux.find(x=>x.id===ok.dataset.tvok);if(!t)return;ok.disabled=true;const now=t._raw.rendu!==true;
+    try{await save('travaux',t.id,{...t._raw,rendu:now,renduLe:now?TODAY:''});if(now)await save('logs','rendu_'+t.id,{type:'rendu',titre:t.titre,date:TODAY,uid:t._raw.uid,nom:t.nom||ME,travail:t.id});else await del('logs','rendu_'+t.id).catch(()=>{})}catch(x){alertBox(wErr(x))}ok.disabled=false}});
+
 // ===== mon profil =====
 const STATUTS=[['membre','Membre'],['head','Head de pôle'],['bureau','Membre du bureau']];
 const myMember=()=>UID?S.membres.find(m=>m._raw.uid===UID):null;
-function renderProfil(){try{renderDocs()}catch(e){}
+function renderProfil(){try{renderDocs();renderProg()}catch(e){console.error(e)}
   if(!$('pf-card'))return;
   const m=myMember(),me=window.QG_ME||{};
   setAv($('pf-av'),m?m.prenom:ME,myPhoto());$('pf-ph-del').hidden=!(m&&m._raw.photo);
@@ -1798,7 +1885,7 @@ $('pf-ph-in').addEventListener('change',async e=>{const f=e.target.files&&e.targ
   catch(err){t.textContent=old;alertBox(err&&err.message==='format'?"Cette image ne s'ouvre pas dans le navigateur (format HEIC ?). Fais une capture d'écran de la photo et réessaie avec la capture.":wErr(err))}});
 $('pf-ph-del').addEventListener('click',async()=>{try{await savePhoto('');showMe();renderProfil()}catch(err){alertBox(wErr(err))}});
 const RC={presences:()=>{renderPres();renderDash()},banque:renderBanque,buts:renderButs,events:()=>{renderCal();renderHome();renderCouvrir();renderMe();renderGrid()},videos:()=>{renderVideos();renderMe();renderObj()},inscriptions:()=>{renderBv();renderShoots();renderContrib();renderMe()},materiel:()=>{renderMat();renderMe()},idees:renderIdeas,votes:renderIdeas,annonces:()=>{renderAnn();renderHome()},lus:()=>{renderAnn();renderHome();renderMe()},membres:()=>{renderTeam();renderProfil();showMe();renderBv()},kit:renderKit,questions:()=>{renderQs();renderShoots()},qvotes:renderQs,contribs:renderContrib,tutos:renderTutos,partenaires:renderPart,budget:renderBudget,cr:renderCR,droits:renderDroits,sondages:renderPolls,svotes:renderPolls,odj:renderOdj,suggestions:renderSug,veille:renderVeille,reussites:renderWins,faq:renderFaq,config:()=>{renderContrib();renderBv()},objectifs:renderObj,stats:()=>{renderStats();renderObj()},assos:renderAssos,passation:renderPass,fanzine:renderFz};
-RC.objpole=renderObjP;RC.photos=()=>{renderBv();renderTrombi()};RC.pdj=renderPdj;RC.fanzine=()=>{renderFz2();renderTrombi()};
+RC.objpole=renderObjP;RC.logs=()=>{renderProg();renderTrombi()};RC.travaux=()=>{renderProg()};RC.photos=()=>{renderBv();renderTrombi()};RC.pdj=renderPdj;RC.fanzine=()=>{renderFz2();renderTrombi()};
 {const _rc={...RC};for(const k of ['membres','presences','events','inscriptions','videos','idees','lus','questions'])RC[k]=()=>{(_rc[k]||renderAll)();try{renderTrombi();renderVG();renderObjP()}catch(e){console.error(e)}};}
 // rendu
 function renderAll(){showMe();try{renderTrombi();renderVG();renderObjP();renderPdj();renderFz2()}catch(e){console.error(e)}try{renderBv()}catch(e){console.error(e)}try{renderPres();renderBanque();renderDash()}catch(e){console.error(e)}try{renderPush()}catch(e){}renderButs();renderWho();renderMe();renderDroits();renderPolls();renderOdj();renderSug();renderVeille();renderWins();renderFaq();renderObj();renderAssos();renderPass();renderFz();renderGrid();renderChk();renderCouvrir();renderQs();renderContrib();renderTutos();renderCR();renderStats();renderPart();renderBudget();renderCal();renderVideos();renderShoots();renderMat();renderIdeas();renderAnn();renderTeam();renderKit();renderHome();for(const b of ['mt-add','id-add','eq-add'])$(b).hidden=!canWrite;for(const b of ['c-add','vd-add'])$(b).hidden=!(canWrite&&STAFF())}
@@ -1814,7 +1901,7 @@ const setSt=t=>{for(const p of document.querySelectorAll('[data-st]'))p.textCont
   if(isAdmin){try{assets=await window.claude.use('assets')}catch(e){}}
   if(usr){try{UID=await usr.id()}catch(e){}}
   renderAll();
-  const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque',objpole:'objpole',photos:'photos',pdj:'pdj'};
+  const map={events:'events',videos:'videos',inscriptions:'insc',idees:'idees',votes:'votes',annonces:'annonces',lus:'lus',membres:'membres',kit:'kit',stats:'stats',questions:'questions',qvotes:'qvotes',tutos:'tutos',partenaires:'partenaires',budget:'budget',cr:'cr',droits:'droits',sondages:'sondages',svotes:'svotes',faq:'faq',config:'cfg',assos:'assos',fanzine:'fanzine',buts:'buts',presences:'presences',banque:'banque',objpole:'objpole',photos:'photos',pdj:'pdj',logs:'logs',travaux:'travaux'};
   if(!isAdmin){delete map.suggestions;delete map.budget;delete map.partenaires}
   S.heads=[];try{db.collection('heads').onSnapshot(s=>{S.heads=s.docs.map(d=>({id:d.id,...(d.data()||{})}));if(!dlg.open)renderAll()},()=>{})}catch(e){}
   const total=Object.keys(map).length;let ok=0;
