@@ -469,11 +469,11 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .tile.today{background:var(--y)}
 .tile:hover{box-shadow:4px 4px 0 var(--ink)}
 .tb-g{margin-top:26px}.tb-g h3{border-bottom:2px solid var(--ink);padding-bottom:6px}
-.tb-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;margin-top:14px}
-.tc{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.tb-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(560px,100%),1fr));gap:18px;margin-top:14px}
+.tc{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(170px,220px);gap:16px;align-items:center;border-bottom:1px solid #ddd;padding-bottom:14px}.tc-g{border-left:2px solid var(--ink);padding-left:14px}.tc-b small{margin-top:2px}@media(max-width:600px){.tc{grid-template-columns:80px minmax(0,1fr)}.tc-p{width:80px;height:80px}.tc-g{grid-column:1/-1;border:0;padding:0}}
 .tc-p{width:96px;height:96px;background:var(--y) center/cover no-repeat;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 34px 'Archivo Black',Archivo,sans-serif}
 .tc-b b{display:block;font-size:16px}.tc-b small{display:block;color:var(--mute);font-size:13px}.tc-b p{font-size:14px;margin:6px 0}
-.gg{display:grid;grid-template-columns:78px minmax(60px,1fr) 50px;gap:8px;align-items:center;margin-top:6px}.gg span{font-size:12px;font-weight:700}
+.gg{display:grid;grid-template-columns:70px minmax(60px,1fr) 50px;gap:8px;align-items:center;margin-top:6px}.gg span{font-size:12px;font-weight:700}
 .pd{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
 .pd b{display:block}.pd span{font-size:13px}.pd-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #pf-docs{border-top:2px solid var(--ink);margin-top:12px}
@@ -737,7 +737,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 </div></section>
 
 <section data-view="equipe" class="band" hidden><div class="wrap">
-  <div class="head"><div><h2>Le trombi</h2><p class="lede">Tout le monde, par pôle. Les jauges se mettent à jour toutes seules : présence aux réunions, et participation comparée au membre le plus investi.</p></div><a class="btn y" href="#profil">Ma fiche</a></div>
+  <div class="head"><div><h2>Le trombi</h2><p class="lede">Tout le monde, par pôle. Les jauges se mettent à jour toutes seules : présence aux réunions, et quota de participation comparé au membre le plus investi.</p></div><a class="btn y" href="#profil">Ma fiche</a></div>
   <div class="tb-f" id="tb-f" role="group" aria-label="Pôles"></div>
   <div id="tb"></div>
 </div></section>
@@ -1744,10 +1744,10 @@ function renderTrombi(){const box=$('tb');if(!box||!box.isConnected)return;
   const A={};const add=nom=>{const k=n1k(nom);if(k&&k!=='?')A[k]=(A[k]||0)+1};
   (S.insc||[]).forEach(i=>add(i.nom));(S.videos||[]).forEach(v=>{for(const r of ['monteur','itw','cam'])splitN(v[r]).forEach(add)});(S.idees||[]).forEach(i=>add(i.auteur));(S.presences||[]).filter(p=>p.rep==='oui').forEach(p=>add(p.nom));(S.lus||[]).forEach(l=>add(l.nom));(S.fanzine||[]).forEach(f=>add(f.auteur));
   const mx=Math.max(0,...S.membres.map(m=>A[n1k(m.prenom)]||0));
-  $('tb-f').innerHTML=`<button type="button" class="btn sm${tbPole?'':' on'}" data-tbp="">Tous</button>`+POLES.map(P=>`<button type="button" class="btn sm${tbPole===P.nom?' on':''}" data-tbp="${esc(P.nom)}">${esc(P.nom)}</button>`).join('');
-  const groups=POLES.map(P=>[P.nom,S.membres.filter(m=>poleOf(m.pole)===P.nom||(m._raw.pole2&&poleOf(m._raw.pole2)===P.nom))]).concat([['Sans pôle',S.membres.filter(m=>!POLES.some(P=>P.nom===poleOf(m.pole)))]]).filter(g=>g[1].length&&(!tbPole||g[0]===tbPole));
+  $('tb-f').innerHTML=`<button type="button" class="btn sm${tbPole?'':' on'}" data-tbp="">Tous</button>`+[...POLES].sort((a,b)=>{const T=['Bureau','Actualités','Vidéos concepts','Réseaux','Montage','Events','Ambassadeurs'],ia=T.indexOf(a.nom),ib=T.indexOf(b.nom);return (ia<0?99:ia)-(ib<0?99:ib)}).map(P=>`<button type="button" class="btn sm${tbPole===P.nom?' on':''}" data-tbp="${esc(P.nom)}">${esc(P.nom)}</button>`).join('');
+  const TBO=['Bureau','Actualités','Vidéos concepts','Réseaux','Montage','Events','Ambassadeurs'];const PO=[...POLES].sort((a,b)=>{const ia=TBO.indexOf(a.nom),ib=TBO.indexOf(b.nom);return (ia<0?99:ia)-(ib<0?99:ib)});const groups=PO.map(P=>[P.nom,S.membres.filter(m=>poleOf(m.pole)===P.nom||(m._raw.pole2&&poleOf(m._raw.pole2)===P.nom))]).concat([['Sans pôle',S.membres.filter(m=>!POLES.some(P=>P.nom===poleOf(m.pole)))]]).filter(g=>g[1].length&&(!tbPole||g[0]===tbPole));
   box.innerHTML=groups.length?groups.map(([nom,l])=>`<div class="tb-g"><h3>${esc(nom)}</h3><div class="tb-c">${l.sort((a,b)=>a.prenom.localeCompare(b.prenom)).map(m=>{const r=m._raw,u=safeImg(r.photo);const pres=reus.length?S.presences.filter(p=>reus.includes(p.event)&&p.rep==='oui'&&((r.uid&&p._raw.uid===r.uid)||n1k(p.nom)===n1k(m.prenom))).length:0;const act=A[n1k(m.prenom)]||0;
-    return `<article class="tc"><div class="tc-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(m.prenom.charAt(0))}</div><div class="tc-b"><b>${esc((m.prenom+' '+(r.nom||'')).trim())}</b><small>${esc([r.b00,[r.programme,r.annee].filter(Boolean).join(', '),m.role].filter(Boolean).join(' / '))}</small>${r.bio?`<p>${esc(r.bio)}</p>`:''}${gauge('Réunions',pct(pres,reus.length),reus.length?pct(pres,reus.length)+' %':'Aucune')}${gauge('Participation',pct(act,mx),pct(act,mx)+' %')}</div></article>`}).join('')}</div></div>`).join(''):'<div class="empty">Personne dans le trombi pour l\'instant. Remplis ton profil pour y apparaître.</div>'}
+    return `<article class="tc"><div class="tc-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(m.prenom.charAt(0))}</div><div class="tc-b"><b>${esc((m.prenom+' '+(r.nom||'')).trim())}</b><small>${esc(r.b00||'B00 à compléter')}</small><small>${esc([r.programme,r.annee].filter(Boolean).join(', ')||'Programme et année à compléter')}</small>${r.bio?`<p>${esc(r.bio)}</p>`:m.role?`<p>${esc(m.role)}</p>`:''}</div><div class="tc-g">${gauge('Réunions',pct(pres,reus.length),reus.length?pct(pres,reus.length)+' %':'Aucune')}${gauge('Quota',pct(act,mx),pct(act,mx)+' %')}</div></article>`}).join('')}</div></div>`).join(''):'<div class="empty">Personne dans le trombi pour l\'instant. Remplis ton profil pour y apparaître.</div>'}
 $('tb-f').addEventListener('click',e=>{const b=e.target.closest('[data-tbp]');if(b){tbPole=b.dataset.tbp;renderTrombi()}});
 
 // --- Bureau : dossiers des membres
