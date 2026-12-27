@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charte DA ESM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F1EEE6,#141414);--ink:light-dark(#141414,#F1EEE6);--card:light-dark(#ffffff,#1f1f1f);--mut:light-dark(#57534b,#b8b3a8);--line:light-dark(#d9d4c7,#333);--y:#FFE600;--p:#FF4F9A;--E:#141414;--P:#F1EEE6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.dark{background:light-dark(#ffffff,#1b1b1b);color:var(--ink)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;margin:0;line-height:1.02;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,60px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:18px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+
+.hl{background:linear-gradient(transparent 52%,var(--y) 52%,var(--y) 90%,transparent 90%);color:inherit;padding:0 .08em}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;margin-top:24px}
+.scroll a{flex:none;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:9px 15px;font-weight:600;font-size:15px}
+a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.card{background:var(--card);border-radius:10px;padding:20px;border:1px solid var(--line)}
+.dark .card{background:var(--bg)}
+.note{font-size:14px;color:var(--mut)}
+
+.post{aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;container-type:inline-size;box-shadow:0 16px 36px -18px rgba(0,0,0,.5)}
+.reel{aspect-ratio:9/16;border-radius:8px;overflow:hidden;position:relative;container-type:inline-size;box-shadow:0 16px 36px -18px rgba(0,0,0,.5);max-width:300px;margin:0 auto}
+.lg{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:170px;border-radius:8px;padding:18px;border:1px solid var(--line)}
+.word{font:400 60px/1 'Archivo Black',sans-serif;letter-spacing:-.02em}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw .c{height:120px;display:flex;align-items:flex-end;padding:12px;font:400 30px 'Archivo Black'}
+.sw .t{padding:14px 16px;font-size:14px}
+.sw .t b{font-size:16px;display:block}
+.sw code{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 6px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.tw{overflow-x:auto}
+.spec{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.spec li{padding:6px 0;border-top:1px solid var(--line)}
+.spec b{display:inline-block;min-width:6.5em}
+.do,.dont{border-radius:10px;padding:20px}
+.do{background:var(--y);color:#141414}
+.dont{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.do ul,.dont ul{margin:8px 0 0;padding-left:20px}
+.do li,.dont li{margin-bottom:6px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+.ex div{padding:14px 16px;font-size:15px}
+.ex div:first-child{border-right:1px solid var(--line);color:var(--mut)}
+.ex small{display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--y);color:#141414;font:400 17px/36px 'Archivo Black';text-align:center}
+.prof{max-width:420px;background:#fff;color:#141414;border-radius:14px;padding:18px;border:1px solid var(--line);font:14px/1.45 Archivo}
+.hi{display:flex;gap:10px;margin-top:14px;overflow-x:auto}
+.hi div{flex:none;text-align:center;font-size:12px;width:62px}
+.hi i{display:flex;width:56px;height:56px;border-radius:50%;margin:0 auto 4px;align-items:center;justify-content:center;font:400 13px 'Archivo Black';border:2px solid #141414}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.hero,.g2,.g3,.ex{grid-template-columns:minmax(0,1fr)}.ex div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="./#banque" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:2px solid #141414;color:#141414;text-decoration:none;font:800 15px Archivo,sans-serif"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Retour au QG</a>
+
+
+<header class="band" style="border:0">
+ <div class="in hero">
+  <div>
+   <div class="word" style="font-size:clamp(56px,9vw,96px)">ES<span class="hl">M</span></div>
+   <h1 style="margin-top:22px">La charte du Journal du Patio</h1>
+   <p class="lead" style="margin-top:14px">Le média étudiant de l'ESSEC, mis en page comme un journal : fond papier clair, texte noir, titre en capitales, <span class="hl" style="color:var(--ink)">un seul mot surligné</span>, une vraie photo. Le sérieux vient de la mise en page, l'humour vient des mots.</p>
+   <p class="note">Version 2, plus claire · 15 décembre 2026 · pour le lancement du lundi 4 janvier 2027</p>
+   <nav class="scroll" aria-label="Sections">
+    <a href="#v2">Avant, après</a><a href="#logo">Logo</a><a href="#couleurs">Couleurs</a><a href="#typos">Typos</a><a href="#elements">Éléments</a><a href="#modeles">Modèles</a><a href="#ton">Ton</a><a href="#regles">Règles</a><a href="#insta">Profil Insta</a><a href="#canva">Canva</a>
+   </nav>
+  </div>
+  <div class="g2" id="heroPosts" style="gap:12px"></div>
+ </div>
+</header>
+
+<section class="band" id="v2">
+ <div class="in">
+  <h2>Avant, après</h2>
+  <p class="lead">La version 1 donnait trop de place au noir (55 % du compte, Podcast et photo de profil sur fond noir). La version 2 passe au blanc cassé partout : le noir ne sert plus qu'au texte et aux cadres photo, et le jaune reste l'accent.</p>
+  <div class="g2" style="margin-top:24px">
+   <div><h3>Version 1</h3><div class="bar"><i style="flex:55;background:#141414"></i><i style="flex:32;background:#F1EEE6"></i><i style="flex:10;background:#FFE600"></i><i style="flex:3;background:#FF4F9A"></i></div><p class="note">55 % encre · 32 % papier · 10 % Stabilo · 3 % rose</p><div class="g3" id="vA" style="gap:8px"></div></div>
+   <div><h3>Version 2</h3><div class="bar"><i style="flex:65;background:#F1EEE6"></i><i style="flex:20;background:#141414"></i><i style="flex:12;background:#FFE600"></i><i style="flex:3;background:#FF4F9A"></i></div><p class="note">65 % papier · 20 % encre · 12 % Stabilo · 3 % rose</p><div class="g3" id="vB" style="gap:8px"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="logo">
+ <div class="in">
+  <h2>Logo</h2>
+  <p class="lead">Un seul logo partout : ESM en Archivo Black, le M surligné en jaune comme sur une copie. Il remplace l'ancien badge micro et le logo dessiné.</p>
+  <div class="g4" style="margin-top:24px">
+   <div><div class="lg" style="background:#F1EEE6;color:#141414"><div class="word">ES<span class="hl">M</span></div><div style="font:600 13px Archivo;margin-top:8px">ESSEC Student Media</div></div><p class="note" style="margin-top:8px"><b>Principal</b>, sur papier.</p></div>
+   <div><div class="lg" style="background:#141414;color:#F1EEE6"><div class="word">ES<span class="hl" style="color:#141414">M</span></div><div style="font:600 13px Archivo;margin-top:8px">ESSEC Student Media</div></div><p class="note" style="margin-top:8px"><b>Inversé</b>, seulement sur une photo sombre.</p></div>
+   <div><div class="lg" style="background:transparent"><div style="width:130px;height:130px;border-radius:50%;background:#F1EEE6;border:3px solid #141414;display:flex;align-items:center;justify-content:center"><span class="word" style="font-size:40px;color:#141414">ES<span class="hl">M</span></span></div></div><p class="note" style="margin-top:8px"><b>Photo de profil</b> Insta, TikTok, LinkedIn.</p></div>
+   <div><div class="lg" style="background:#fff;color:#141414"><div class="word">ESM</div></div><p class="note" style="margin-top:8px"><b>Une couleur</b> : broderie, tampon, coussin de micro.</p></div>
+  </div>
+  <div class="g2" style="margin-top:22px">
+   <div class="card"><h3>Règles d'usage</h3><p>Une marge autour du logo égale à la hauteur du E. Taille minimale : 24 px de haut à l'écran, 15 mm en impression. Le surlignage couvre la moitié basse du M, jamais toute la lettre.</p></div>
+   <div class="card"><h3>À ne pas faire</h3><p>Pas de M en rose, pas de contour, pas d'ombre, pas de logo étiré ou penché, pas de logo posé sur une photo chargée sans bande unie derrière.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="couleurs">
+ <div class="in">
+  <h2>Couleurs</h2>
+  <p class="lead">Quatre couleurs, chacune avec un rôle. Le blanc cassé est partout, le noir sert au texte, le jaune met en valeur. Sur un même visuel : fond papier, texte encre, et au plus une couleur d'accent.</p>
+  <div class="bar" aria-label="Répartition"><i style="flex:65;background:#F1EEE6"></i><i style="flex:20;background:#141414"></i><i style="flex:12;background:#FFE600"></i><i style="flex:3;background:#FF4F9A"></i></div>
+  <p class="note">Répartition sur l'ensemble du compte : 65 % papier, 20 % encre (surtout du texte), 12 % Stabilo, 3 % rose.</p>
+  <div class="g4" id="sw" style="margin-top:20px"></div>
+  <div class="card" style="margin-top:20px"><h3>Combinaisons lisibles</h3><p style="margin:0">Encre sur papier (le cas normal), encre sur Stabilo, encre sur rose, et papier sur encre uniquement pour les sous-titres de vidéo. <b>Jamais</b> de texte blanc ou papier sur jaune ou rose, ni de jaune sur papier : ce n'est pas lisible.</p></div>
+ </div>
+</section>
+
+<section class="band" id="typos">
+ <div class="in">
+  <h2>Typos</h2>
+  <p class="lead">Trois polices, toutes gratuites sur Google Fonts et disponibles dans Canva. Pas une de plus.</p>
+  <div class="g3" style="margin-top:24px">
+   <div class="card"><div style="font:400 40px/1 'Archivo Black'">TON PIRE ORAL</div><h3 style="margin-top:14px">Archivo Black</h3><p class="note" style="margin:0">Titres, toujours en capitales, interlignage serré. Une à trois lignes maximum.</p></div>
+   <div class="card"><div style="font:400 19px/1.35 Archivo">On a posé la question à 30 étudiants du Patio. Réponses en vidéo.</div><h3 style="margin-top:14px">Archivo</h3><p class="note" style="margin:0">Textes, bandeaux et légendes, en Regular, Semi-bold ou Extra-bold.</p></div>
+   <div class="card"><div style="font:600 32px/1 Caveat">(Léa, 2A, encore traumatisée)</div><h3 style="margin-top:14px">Caveat</h3><p class="note" style="margin:0">Une seule annotation manuscrite par post, entre parenthèses. C'est la petite blague, pas le titre.</p></div>
+  </div>
+  <div class="tw" style="margin-top:22px">
+   <table class="stack">
+    <thead><tr><th>Élément</th><th>Police</th><th>Taille sur un post 1080 × 1350</th><th>Couleur</th></tr></thead>
+    <tbody>
+     <tr><td>Titre</td><td>Archivo Black, capitales</td><td>120 à 150 px</td><td>Encre ou papier</td></tr>
+     <tr><td>Bandeau rubrique</td><td>Archivo Extra-bold, capitales</td><td>40 px</td><td>Encre</td></tr>
+     <tr><td>Texte court</td><td>Archivo Semi-bold</td><td>38 à 42 px</td><td>Encre ou papier</td></tr>
+     <tr><td>Annotation</td><td>Caveat</td><td>60 à 70 px</td><td>Encre ou papier</td></tr>
+     <tr><td>Numéro d'épisode</td><td>Archivo Black</td><td>40 px, dans une étiquette jaune</td><td>Encre sur Stabilo</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="elements">
+ <div class="in">
+  <h2>Éléments graphiques</h2>
+  <p class="lead">Cinq éléments suffisent à construire tous les posts.</p>
+  <div class="g3" id="els" style="margin-top:24px"></div>
+ </div>
+</section>
+
+<section class="band dark" id="modeles">
+ <div class="in">
+  <h2>Les quatre modèles</h2>
+  <p class="lead">Chaque post appartient à une rubrique, et chaque rubrique a son modèle. Les textes ci-dessous sont des exemples, sauf l'interview de Peak.</p>
+  <div class="g4" id="tpl" style="margin-top:28px;align-items:start"></div>
+  <div class="g2" style="margin-top:36px;align-items:center">
+   <div class="reel" id="reel"></div>
+   <div>
+    <h3 style="font-size:22px">Couverture de Reel et story</h3>
+    <p>Même logique en 9:16 : bandeau rubrique en haut, titre au centre, photo en dessous. Garde le titre dans le carré central (1080 × 1080) pour qu'il reste lisible dans la grille du profil, qui recadre les Reels.</p>
+    <ul class="spec">
+     <li><b>Format</b> 1080 × 1920</li>
+     <li><b>Zone sûre</b> 250 px libres en haut et en bas (interface Insta)</li>
+     <li><b>Sous-titres</b> Archivo Extra-bold, papier sur bande encre, toujours</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ton">
+ <div class="in">
+  <h2>Ton</h2>
+  <p class="lead">Sérieux d'abord, drôle ensuite. On informe comme un journal, et on garde une seule blague par post, à la fin ou dans l'annotation.</p>
+  <div class="g2" style="margin-top:24px">
+   <div>
+    <h3>Quatre principes</h3>
+    <ul>
+     <li><b>Des faits concrets</b> : un nom, une date, un lieu, un chiffre.</li>
+     <li><b>Une seule blague</b>, jamais dans le titre si le sujet est sérieux.</li>
+     <li><b>Tutoiement</b>, argot léger accepté, pas de vulgarité.</li>
+     <li><b>Trois emojis au maximum</b> par légende, et aucun dans les titres.</li>
+    </ul>
+    <h3 style="margin-top:20px">Structure d'une légende</h3>
+    <ol>
+     <li>Ce qu'on a fait (une phrase).</li>
+     <li>Le détail drôle ou surprenant.</li>
+     <li>Où voir la suite : « vidéo en bio », « épisode complet sur le site ».</li>
+    </ol>
+   </div>
+   <div id="exs"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="regles">
+ <div class="in">
+  <h2>Toujours, jamais</h2>
+  <div class="g2" style="margin-top:20px">
+   <div class="do"><h3>Toujours</h3><ul>
+    <li>Fond papier. Le noir est réservé au texte et aux cadres.</li>
+    <li>Titre en Archivo Black, en capitales.</li>
+    <li>Un seul mot surligné en jaune.</li>
+    <li>Le bandeau de la rubrique en haut.</li>
+    <li>Une vraie photo d'étudiant, nette et cadrée serré.</li>
+    <li>Le rose uniquement pour le direct.</li>
+   </ul></div>
+   <div class="dont"><h3>Jamais</h3><ul>
+    <li>Dégradés, néons, effets 3D, ombres portées.</li><li>Un post à fond noir (sauf photo sombre).</li>
+    <li>Plus de deux couleurs (hors photo) sur un visuel.</li>
+    <li>Une police hors des trois.</li>
+    <li>L'ancien badge micro ou l'ancien logo.</li>
+    <li>Un post qui n'appartient à aucune rubrique.</li>
+    <li>Des mascottes en sujet principal : elles restent pour les stickers et le merch.</li>
+   </ul></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Photos</h3><p style="margin:0">Lumière naturelle du Patio, cadrage à hauteur des yeux, une personne ou deux par image. Pas de filtre Insta, pas de photo prise de loin. Pour le Podcast, la photo de l'invité est placée dans un cadre noir, sur le fond papier.</p></div>
+ </div>
+</section>
+
+<section class="band dark" id="insta">
+ <div class="in g2" style="align-items:center">
+  <div>
+   <h2>Profil Instagram</h2>
+   <p class="lead">À mettre en place juste avant le 4 janvier, une fois les anciens posts supprimés.</p>
+   <ul class="spec">
+    <li><b>Photo</b> le rond papier cerclé de noir, avec le M surligné</li>
+    <li><b>Nom</b> ESSEC Student Media</li>
+    <li><b>Bio</b> le programme de la semaine (voir maquette)</li>
+    <li><b>Lien</b> le site ESM une fois en ligne, sinon un Linktree gratuit</li>
+    <li><b>Highlights</b> 5 ronds papier, initiale en Archivo Black</li>
+   </ul>
+   <p class="note" style="margin-top:12px">Les jours et heures de la bio reprennent la proposition de Charles. À confirmer avec le planning réel de l'équipe.</p>
+  </div>
+  <div class="prof">
+   <div style="display:flex;gap:16px;align-items:center">
+    <div style="flex:none;width:76px;height:76px;border-radius:50%;background:#F1EEE6;border:2px solid #141414;display:flex;align-items:center;justify-content:center"><span style="font:400 24px 'Archivo Black';color:#141414">ES<span class="hl">M</span></span></div>
+    <div><b style="font-size:16px">esmessec</b><br>ESSEC Student Media</div>
+   </div>
+   <p style="margin:12px 0 0">Le média étudiant de l'ESSEC.<br>Lun. 12h30 · Lundi Patio en live<br>Mer. · ESM Podcast<br>Ven. · School Week<br>Découvre ton asso : une asso, une interview.</p>
+   <div class="hi" id="hi"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="canva">
+ <div class="in g2">
+  <div>
+   <h2>Mise en place sur Canva</h2>
+   <p class="lead">Pour que n'importe quel membre puisse sortir un post propre en dix minutes.</p>
+   <ol class="steps" style="margin-top:20px">
+    <li><b>Un compte Canva de l'asso</b>, partagé par le pôle com'. Le compte gratuit suffit pour démarrer.</li>
+    <li><b>Les 4 modèles + la couverture de Reel</b> créés dans un même dossier « ESM Charte 2027 », avec les blocs verrouillés (logo, bandeau, fond).</li>
+    <li><b>Les couleurs</b> ajoutées en couleurs du document : #141414, #F1EEE6, #FFE600, #FF4F9A.</li>
+    <li><b>Le surlignage</b> fait avec un rectangle jaune placé derrière le mot, à 45 % de la hauteur des lettres.</li>
+    <li><b>Partage</b> du dossier en « Utiliser comme modèle » pour que personne n'abîme l'original.</li>
+   </ol>
+  </div>
+  <div>
+   <div class="card"><h3>Hypothèses à valider</h3>
+    <ul style="margin:0">
+     <li>Le Brand Kit de Canva est payant : ici, tout passe par des modèles partagés. Si l'asso a accès à Canva pour les associations, ce sera plus simple.</li>
+     <li>« Découvre ton asso » devient la 4e rubrique, avec sa numérotation sur 13 épisodes.</li>
+     <li>Les mascottes de Charles servent pour les stickers, le merch et les annonces d'équipe, pas pour les posts.</li>
+     <li>Les teintes du merch (coupe-vent, coussins) sont à vérifier chez le fournisseur, l'écran ne rend pas pareil que le tissu.</li>
+    </ul>
+   </div>
+   <div class="card" style="margin-top:16px"><h3>Prochaine étape</h3><p style="margin:0">Le site ESM avec cette même charte, puis l'habillage du site interne des membres.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const Y='#FFE600',E='#141414',Pa='#F1EEE6',R='#FF4F9A';
+const person=(a,b)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:auto 0 0 0;width:100%;height:86%" aria-hidden="true"><ellipse cx="50" cy="38" rx="15" ry="17" fill="${a}"/><path d="M14 100 C16 72 30 60 50 60 C70 60 84 72 86 100Z" fill="${b}"/></svg>`;
+const hl=w=>`<span style="background:linear-gradient(transparent 55%,${Y} 55%,${Y} 92%,transparent 92%)">${w}</span>`;
+const photo=(bg,a,b,extra='')=>`<div style="flex:1;margin-top:4cqi;border-radius:2cqi;background:${bg};position:relative;overflow:hidden">${person(a,b)}${extra}</div>`;
+const T=[
+{name:'Lundi Patio',when:'Lundi 12h30, en live',fond:'Papier',acc:'Sticker rose LIVE, mot surligné',
+ html:`<div style="position:absolute;inset:0;background:${Pa};color:${E};display:flex;flex-direction:column;padding:7cqi">
+  <div style="display:flex;justify-content:space-between;align-items:center;font:800 4.2cqi Archivo"><span>LUNDI PATIO · ÉP. 03</span><span style="background:${R};padding:1.2cqi 3cqi;border-radius:99px">● LIVE 12H30</span></div>
+  <div style="font:400 14cqi/.95 'Archivo Black';margin-top:6cqi">TON PIRE<br>${hl('ORAL')} ?</div>
+  ${photo('linear-gradient(160deg,#cfc9bb,#a9a294)','#8b8476','#6f695d',`<span style="position:absolute;right:4cqi;top:4cqi;font:600 7.5cqi Caveat;transform:rotate(-4deg)">(Léa, 2A, encore traumatisée)</span>`)}
+  <div style="font:600 4cqi Archivo;margin-top:3cqi">30 étudiants, une question. Réponses en vidéo.</div></div>`},
+{name:'ESM Podcast',when:'Mercredi',fond:'Papier, photo dans un cadre noir',acc:'Numéro d’épisode en jaune',
+ html:`<div style="position:absolute;inset:0;background:${Pa};color:${E};display:flex;flex-direction:column;padding:7cqi">
+  <div style="display:flex;justify-content:space-between;font:800 4.2cqi Archivo"><span>ESM PODCAST</span><span style="background:${Y};color:${E};padding:1cqi 2.5cqi;font-family:'Archivo Black';font-weight:400">ÉP. 14</span></div>
+  <div style="font:400 12cqi/.97 'Archivo Black';margin-top:6cqi">PARTIR EN<br>${hl('ÉCHANGE')}<br>SANS SE RUINER</div>
+  ${photo('#141414','#6b6b6b','#4d4d4d')}
+  <div style="font:600 4cqi Archivo;margin-top:3cqi">Avec Inès, partie à Singapour · 32 min</div></div>`},
+{name:'School Week',when:'Vendredi',fond:'Papier',acc:'Bandeau jaune pleine largeur',
+ html:`<div style="position:absolute;inset:0;background:${Pa};color:${E};display:flex;flex-direction:column">
+  <div style="background:${Y};padding:4cqi 7cqi;font:400 7.5cqi 'Archivo Black';border-bottom:1cqi solid ${E}">SCHOOL WEEK 02</div>
+  <div style="padding:6cqi 7cqi;display:flex;flex-direction:column;flex:1">
+  <div style="font:400 10cqi/1 'Archivo Black'">CE QU'IL FALLAIT RETENIR CETTE SEMAINE</div>
+  <ol style="font:600 4.6cqi/1.35 Archivo;margin:5cqi 0 0;padding-left:6cqi"><li>Les listes BDE sont tombées</li><li>La cafét' ferme plus tard</li><li>Le gala a une date</li></ol>
+  <div style="margin-top:auto;font:600 7cqi Caveat;text-align:right">(on t'a fait gagner 2 h)</div></div></div>`},
+{name:'Découvre ton asso',when:'Une par semaine, 13 épisodes',fond:'Papier + photo pleine',acc:'Compteur « 1/13 » en jaune',
+ html:`<div style="position:absolute;inset:0;background:${Pa};color:${E};display:flex;flex-direction:column">
+  <div style="flex:1;position:relative;background:linear-gradient(165deg,#bdb6a6,#8f8878);overflow:hidden">${person('#7a7365','#5c5649')}
+   <div style="position:absolute;left:6cqi;top:6cqi;font:800 4.2cqi Archivo;background:${Pa};padding:1.5cqi 3cqi">DÉCOUVRE TON ASSO</div>
+   <div style="position:absolute;right:6cqi;top:6cqi;font:400 4.6cqi 'Archivo Black';background:${Y};padding:1.5cqi 3cqi">1/13</div></div>
+  <div style="padding:5cqi 7cqi 6cqi"><div style="font:400 13cqi/.95 'Archivo Black'">${hl('PEAK')}</div>
+  <div style="font:600 4.2cqi Archivo;margin-top:2cqi">L'asso d'escalade, avec son président Maël Cuq</div></div></div>`}
+];
+document.getElementById('tpl').innerHTML=T.map(t=>`<div><div class="post">${t.html}</div><h3 style="margin-top:16px;font-size:20px">${t.name}</h3><ul class="spec"><li><b>Rythme</b> ${t.when}</li><li><b>Fond</b> ${t.fond}</li><li><b>Accent</b> ${t.acc}</li></ul></div>`).join('');
+document.getElementById('heroPosts').innerHTML=T.map(t=>`<div class="post">${t.html}</div>`).join('');
+
+document.getElementById('reel').innerHTML=`<div style="position:absolute;inset:0;background:${Pa};color:${E};display:flex;flex-direction:column;padding:12cqi 8cqi">
+ <div style="display:flex;justify-content:space-between;font:800 5cqi Archivo"><span>LUNDI PATIO</span><span style="background:${R};padding:1.2cqi 3cqi;border-radius:99px">● LIVE</span></div>
+ <div style="font:400 15cqi/.95 'Archivo Black';margin-top:16cqi">QUI A<br>${hl('RÉVISÉ')} ?</div>
+ ${photo('linear-gradient(160deg,#cfc9bb,#a9a294)','#8b8476','#6f695d',`<div style="position:absolute;left:0;right:0;bottom:8cqi;text-align:center"><span style="background:${E};color:${Pa};font:800 5cqi Archivo;padding:1.5cqi 3cqi">« J'ai ouvert le poly. »</span></div>`)}</div>`;
+
+const C=[['Papier','#F1EEE6','241, 238, 230','Fond de tous les posts, 65 %',E],['Encre','#141414','20, 20, 20','Titres, textes, cadres photo, 20 %',Pa],['Stabilo','#FFE600','255, 230, 0','Un mot surligné, un numéro, le bandeau School Week',E],['Rose live','#FF4F9A','255, 79, 154','Uniquement le direct Lundi Patio',E]];
+document.getElementById('sw').innerHTML=C.map(c=>`<div class="sw"><div class="c" style="background:${c[1]};color:${c[4]}">Aa</div><div class="t"><b>${c[0]}</b>${c[3]}<br><code>${c[1]} · RVB ${c[2]}</code></div></div>`).join('');
+
+const EL=[
+['Le surlignage',`<span style="font:400 34px 'Archivo Black'">${hl('ORAL')}</span>`,'Un rectangle jaune derrière la moitié basse d’un seul mot. Le mot qui porte le sujet ou la blague.'],
+['Le bandeau rubrique',`<span style="font:800 15px Archivo;border-bottom:3px solid ${E};padding-bottom:4px">LUNDI PATIO · ÉP. 03</span>`,'En haut à gauche, Archivo Extra-bold en capitales, avec le numéro.'],
+['Le sticker LIVE',`<span style="background:${R};color:${E};font:800 15px Archivo;padding:6px 14px;border-radius:99px">● LIVE 12H30</span>`,'Rose, en pilule, en haut à droite. Seulement pour le direct.'],
+['L’étiquette numéro',`<span style="background:${Y};color:${E};font:400 18px 'Archivo Black';padding:4px 10px">ÉP. 14</span>`,'Jaune, angles droits. Pour les épisodes du Podcast et le compteur 1/13.'],
+['L’annotation',`<span style="font:600 30px Caveat">(on a demandé, on regrette)</span>`,'Caveat entre parenthèses, légèrement penchée, posée sur la photo.'],
+['Le cadre photo',`<span style="display:block;width:120px;height:80px;border-radius:6px;background:linear-gradient(160deg,#cfc9bb,#a9a294);position:relative;overflow:hidden">${person('#8b8476','#6f695d')}</span>`,'Coins légèrement arrondis, pas de bordure, la photo occupe 40 à 55 % du post.']
+];
+document.getElementById('els').innerHTML=EL.map(e=>`<div class="card"><div style="min-height:90px;display:flex;align-items:center;justify-content:center;background:${Pa};color:${E};border-radius:8px;margin-bottom:14px;padding:10px">${e[1]}</div><h3>${e[0]}</h3><p class="note" style="margin:0">${e[2]}</p></div>`).join('');
+
+const X=[['Titre','INCROYABLE !!! 😱 Le BDE a fait un truc de fou','LES LISTES BDE SONT TOMBÉES'],['Légende','Venez voir notre nouvelle vidéo trop drôle sur le patio, c’est incroyable mdr','On a demandé leur pire oral à 30 étudiants. Il y a un « Bonjour Madame » adressé à un monsieur. Vidéo en bio.'],['Annotation','LOL 😂😂','(Léa, 2A, encore traumatisée)']];
+document.getElementById('exs').innerHTML='<h3>Avant, après</h3>'+X.map(x=>`<div class="ex"><div><small>${x[0]} à éviter</small>${x[1]}</div><div><small>${x[0]} ESM</small>${x[2]}</div></div>`).join('')+'<p class="note">Exemples inventés pour illustrer le ton.</p>';
+
+document.getElementById('hi').innerHTML=[['P','Podcast'],['L','Lundi Patio'],['S','School Week'],['A','Découvre ton asso'],['É','L’équipe']].map(h=>`<div><i style="background:${Pa}">${h[0]}</i>${h[1]}</div>`).join('');
+
+const av=(bg,fg,bd,m)=>`<div style="aspect-ratio:1;border-radius:50%;background:${bg};border:${bd};display:flex;align-items:center;justify-content:center;container-type:inline-size"><span style="font:400 26cqi 'Archivo Black';color:${fg}">ES${m}</span></div>`;
+const oldPod=`<div style="position:absolute;inset:0;background:${E};color:${Pa};display:flex;flex-direction:column;padding:7cqi"><div style="font:800 5cqi Archivo;display:flex;justify-content:space-between"><span>ESM PODCAST</span><span style="background:${Y};color:${E};padding:0 2cqi">ÉP. 14</span></div><div style="font:400 11cqi/.97 'Archivo Black';margin-top:6cqi">PARTIR EN ÉCHANGE</div>${photo('linear-gradient(160deg,#3a3a3a,#222)','#6b6b6b','#4d4d4d')}</div>`;
+document.getElementById('vA').innerHTML=[av(E,Pa,'0',`<span style="color:${Y}">M</span>`),`<div class="post">${oldPod}</div>`,`<div class="post">${T[0].html}</div>`].join('');
+document.getElementById('vB').innerHTML=[av(Pa,E,'3px solid '+E,hl('M')),`<div class="post">${T[1].html}</div>`,`<div class="post">${T[0].html}</div>`].join('');
+}
+</script>
+</body>
+</html>
