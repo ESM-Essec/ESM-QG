@@ -647,7 +647,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
   <div class="sub"><div class="head"><div><h2>Ta formation</h2><p class="lede" id="fo-prog"></p></div></div>
   <ol class="cp-l fo" id="fo-list"></ol>
-  <p class="fo-note">Tant que toutes les vidéos ne sont pas vues, et en entier, le head ne valide pas ta présence au sein du pôle. Le head relance régulièrement les membres qui ne regardent pas les vidéos, et ceux qui n'ont pas rendu la charte signée ou la preuve de cotisation.</p></div>
+  <p class="fo-note">Tant que toutes les vidéos ne sont pas vues, et en entier, le head ne valide pas ta présence au sein du pôle.</p></div>
 
   <div class="sub"><div class="head"><div><h2>Les pôles</h2><p class="lede">Touche un pôle pour voir ce qu'il fait.</p></div></div>
   <div class="mm" id="mm"></div></div>
@@ -657,7 +657,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
 
   <div class="sub"><div class="head"><div><h2>Les outils</h2></div></div>
   <div class="drv"><a class="drv-big" id="drv-open" href="https://drive.google.com/drive/folders/0AAMNp-2FAT-QUk9PVA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 6.5h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le Drive ESM</b><span>Rushes, montages et modèles. Dépose tes rushes directement dans le bon dossier.</span></span></a></div>
-  <div style="margin-top:28px"><div class="head"><div><h3>Tutos montage</h3><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
+  <div style="display:none"><div class="head"><div><h3>Tutos montage</h3><p class="lede">Des fiches pas à pas, écrites par le référent montage et les monteurs.</p></div><button type="button" class="btn y" id="tu-add">+ Écrire un tuto</button></div>
   <div class="cards" id="tus"></div></div>
   <h3 style="margin-top:28px">Liens utiles</h3>
   <div class="links" id="lk"></div></div>
@@ -740,7 +740,7 @@ fix();addEventListener('orientationchange',function(){setTimeout(fix,300)});})()
   <p class="intro"><b>Pour tout le monde :</b> les infos du bureau, les comptes rendus et les sondages.</p>
   <div class="head"><div><h2>Annonces du bureau</h2><p class="lede">Les infos importantes. Clique sur « J'ai lu » pour que le bureau sache qui est au courant.</p></div><button type="button" class="btn y" id="an-add" hidden>+ Publier une annonce</button></div>
   <div id="anns"></div>
-  <div class="sub"><div class="head"><div><h2>Objectifs du semestre</h2><p class="lede">Par pôle, avec un responsable. Mis à jour à chaque réunion du lundi.</p></div><button type="button" class="btn y" id="op-add" hidden>+ Nouvel objectif</button></div>
+  <div class="sub"><div class="head"><div><h2>Objectifs du semestre</h2></div><button type="button" class="btn y" id="op-add" hidden>+ Nouvel objectif</button></div>
   <div class="op" id="op"></div></div>
   <p class="status" data-st>Chargement des données en cours…</p>
   <div class="sub"><div class="head"><div><h2>Comptes rendus de réunion</h2><p class="lede">Les décisions prises et qui fait quoi, pour que les absents soient au courant.</p></div><button type="button" class="btn y" id="cr-add">+ Nouveau compte rendu</button></div>
@@ -1146,7 +1146,7 @@ $('anns').addEventListener('click',annClick);$('h-ann').addEventListener('click'
 
 // équipe
 const POLES=[
- {nom:'Bureau',head:'Ruben (président), Charles (VP), Manon (secrétaire), Théotime (trésorier), à confirmer',resume:"Le bureau fait tourner l'asso : il fixe les priorités, valide ce qui sort et tient le budget. Il est limité à 4 personnes par les statuts.",
+ {nom:'Bureau',head:'Ruben (président), Charles (VP), Manon (secrétaire), Théotime (trésorier)',resume:"Le bureau fait tourner l'asso : il fixe les priorités, valide ce qui sort et tient le budget. Il est limité à 4 personnes par les statuts.",
   missions:[["Valider avant publication","Chaque vidéo passe par « À valider » dans l'onglet Vidéos. Le bureau la regarde, laisse ses retours dans la fiche et la valide, ou la renvoie au montage."],["Tenir le calendrier","Le bureau garde le calendrier à jour avec les heads : dates de sortie, tournages, events. Une date qui bouge se change tout de suite sur le site."],["Informer l'équipe","Les annonces, l'ordre du jour et les comptes rendus de réunion se publient dans l'onglet Annonces."],["Gérer l'argent et les partenaires","Le trésorier note chaque entrée et chaque dépense dans le budget. Le suivi des partenariats se fait avec le pôle Ambass."],["Suivre l'implication","Le bureau fixe le quota de contributions et décide des départs en réunion, comme le prévoit l'article 8 des statuts."]],
   rubriques:[['bureau','Bureau','stats, budget, partenaires, objectifs, passation'],['videos','Vidéos','validation avant publication'],['annonces','Annonces','annonces, ordre du jour, sondages, suggestions'],['equipe','Trombi','contributions et quota']]},
  {nom:'Actualités',head:'Nathan',resume:"Le pôle raconte ce qui se passe à l'ESSEC, chaque semaine, en vidéo et en texte.",
