@@ -1723,7 +1723,7 @@ function foPlay(id,t){openDlg(t,`<video class="fo-v" controls autoplay playsinli
 dlg.addEventListener('close',()=>{for(const v of dBody.querySelectorAll('video'))v.pause()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fov]');if(b)foPlay(b.dataset.fov,b.dataset.fot)});
 const FO_TERRAIN=[FO_DA,['Bien filmer et prendre le son',''],['La charte complète','À lire en entier','charte.html'],['Un style par rubrique','Un type de post par projet','da-projets.html']];
-function foList(m){const r=m?m._raw:{};const ps=[r.pole,r.pole2].filter(Boolean);const mo=ps.includes('Montage'),te=!ps.length||ps.some(x=>x!=='Montage');let l=[];if(te)l=l.concat(FO_TERRAIN);if(mo)l=l.concat(FO_MONTAGE.filter(x=>!l.includes(x)));return {l,ps}}
+function foList(m){const r=m?m._raw:{};const ps=[r.pole,r.pole2].filter(Boolean);const all=isAdmin||ps.includes('Bureau'),mo=all||ps.includes('Montage'),te=!ps.length||ps.some(x=>x!=='Montage');let l=[];if(te)l=l.concat(FO_TERRAIN);if(mo)l=l.concat(FO_MONTAGE.filter(x=>!l.includes(x)));return {l,ps}}
 const MZ=['mz1','mz2','mz3','mz4','mz5','mz6','mz7'];let mzSlot='';
 function renderBv(){
   if(!document.getElementById('mz'))return;
