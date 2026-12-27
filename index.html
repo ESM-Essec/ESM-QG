@@ -484,6 +484,10 @@ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--rose)}
 .fo-v{width:100%;max-height:70vh;background:#000;display:block}
 dialog:has(.fo-v){width:min(980px,calc(100vw - 24px))}
 
+.mz-d{right:auto;left:8px}
+.mz-b{top:8px;bottom:auto}
+.mz-5 .mz-b,.mz-6 .mz-b{top:auto;bottom:8px}
+
 /* ===== profil : progression et travaux ===== */
 #pf-av{display:none}
 .pf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start;margin:10px 0 10px}
@@ -1726,7 +1730,7 @@ const MZ=['mz1','mz2','mz3','mz4','mz5','mz6','mz7'];let mzSlot='';
 function renderBv(){
   if(!document.getElementById('mz'))return;
   loadMyP();
-  $('mz').innerHTML=MZ.map((id,i)=>{const u=photoOf(id);return `<div class="mz-t mz-${i+1}${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${isAdmin?`<button type="button" class="mz-b" data-mz="${id}">${u?'Changer':'+ Photo'}</button>`:''}</div>`}).join('')+`<div class="mz-title"><h1>ESSEC STUDENT <span class="hl">MEDIA</span></h1><p>Le média de tous les étudiants ESSEC</p></div>`;
+  $('mz').innerHTML=MZ.map((id,i)=>{const u=photoOf(id);return `<div class="mz-t mz-${i+1}${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${isAdmin?`<button type="button" class="mz-b" data-mz="${id}">${u?'Changer':'+ Photo'}</button>${u?`<button type="button" class="mz-b mz-d" data-mzdel="${id}">Supprimer</button>`:''}`:''}</div>`}).join('')+`<div class="mz-title"><h1>ESSEC STUDENT <span class="hl">MEDIA</span></h1><p>Le média de tous les étudiants ESSEC</p></div>`;
   const pls=POLES;const n=pls.length;
   $('mm').innerHTML=`<svg class="mm-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return `<line x1="50" y1="50" x2="${(50+40*Math.cos(a)).toFixed(1)}" y2="${(50+38*Math.sin(a)).toFixed(1)}"/>`}).join('')}</svg><div class="mm-c">ES<span>M</span></div>`+pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;const u=photoOf(poleId(P));const head=P.head.replace(/\s*\(.*?\)/g,'').replace(/, à confirmer/,'');return `<button type="button" class="mm-n" data-mm="${i}" style="--mx:${(50+40*Math.cos(a)).toFixed(1)}%;--my:${(50+38*Math.sin(a)).toFixed(1)}%"><span class="mm-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(P.nom.charAt(0))}</span><b>${esc(P.nom)}</b><small>${esc(head)}</small></button>`}).join('');
   const m=(()=>{try{return myMember()}catch(e){return null}})(),r=m?m._raw:{},p=MYP||{};
@@ -1739,10 +1743,12 @@ function renderBv(){
   $('bv-flow').innerHTML=FLOW_BV.map(x=>`<li><a href="#${x[3]}">${SV(ICB[x[0]])}<div><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div></a></li>`).join('');
 }
 const FLOW_BV=[['idee','Idée','Boîte à idées','idees'],['cam','Tournage','Créneaux','tournages'],['montage','Montage','Onglet Vidéos','videos'],['valider','À valider','Le bureau relit','videos'],['poste','Posté','Sur Insta','calendrier']];
-$('mz').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(b&&isAdmin){mzSlot=b.dataset.mz;$('mz-in').click()}});
+async function phDel(id,b){if(!isAdmin)return;if(b)b.disabled=true;try{await del('photos',id)}catch(err){if(b)b.disabled=false;alertBox(wErr(err))}}
+$('mz').addEventListener('click',e=>{const d=e.target.closest('[data-mzdel]');if(d){phDel(d.dataset.mzdel,d);return}const b=e.target.closest('[data-mz]');if(b&&isAdmin){mzSlot=b.dataset.mz;$('mz-in').click()}});
 $('mz-in').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!mzSlot)return;try{const d=await shrinkImg(f,mzSlot.startsWith('pole-')?600:1100,.72);await save('photos',mzSlot,{img:d})}catch(err){imgErr(err)}});
 $('mm').addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const P=POLES[+b.dataset.mm];
-  openDlg(P.nom,`${poleHTML(P,true,'mm-')}${isAdmin?`<p style="margin-top:12px"><button type="button" class="btn sm" data-mz="${esc(poleId(P))}" id="mm-ph">Changer la photo du pôle</button></p>`:''}`);
+  openDlg(P.nom,`${poleHTML(P,true,'mm-')}${isAdmin?`<p style="margin-top:12px"><button type="button" class="btn sm" data-mz="${esc(poleId(P))}" id="mm-ph">Changer la photo du pôle</button>${photoOf(poleId(P))?' <button type="button" class="btn sm del" id="mm-phd">Supprimer la photo</button>':''}</p>`:''}`);
+  const pd=$('mm-phd');if(pd&&pd.isConnected)pd.addEventListener('click',async()=>{await phDel(poleId(P),pd);closeDlg()});
   const ph=$('mm-ph');if(ph&&ph.isConnected)ph.addEventListener('click',()=>{mzSlot=poleId(P);closeDlg();$('mz-in').click()})});
 
 // --- Annonces : objectifs du semestre par pôle
