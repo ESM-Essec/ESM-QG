@@ -71,6 +71,18 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:640px){.hero,.g2,.g3,.ex{grid-template-columns:minmax(0,1fr)}.ex div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* chaque partie a la même hauteur (ordinateur) */
+@media (min-width:900px){
+section.band[id]{min-height:calc(100vh - 54px);display:flex;flex-direction:column;justify-content:center}
+section.band[id]>.in{flex:1;display:flex;flex-direction:column;width:100%}
+section.band[id] .fill{flex:1}
+#sw{align-items:stretch}.sw{display:flex;flex-direction:column}.sw .c{flex:1;min-height:120px;font-size:clamp(30px,4vw,56px)}
+#els{align-items:stretch}#els .card{display:flex;flex-direction:column}#els .card>div:first-child{flex:1}
+.lg2>div{display:flex;flex-direction:column}.lg2 .lg{flex:1;min-height:200px!important}
+#v2 .fill{align-content:center}#ton .fill{align-content:center}
+.tw.fill{display:flex;flex-direction:column}.tw.fill table{flex:1;height:100%}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -92,7 +104,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <section class="band" id="v2">
  <div class="in">
   <h2>La nouvelle DA</h2>
-  <div class="g2" style="margin-top:24px">
+  <div class="fill g2" style="margin-top:24px">
    <div><h3>Ancienne</h3><div class="bar"><i style="flex:55;background:#141414"></i><i style="flex:32;background:#F1EEE6"></i><i style="flex:10;background:#FFE600"></i><i style="flex:3;background:#FF4F9A"></i></div><p class="note">55 % encre · 32 % papier · 10 % Stabilo · 3 % rose</p><div class="g3" id="vA" style="gap:8px"></div></div>
    <div><h3>Nouvelle</h3><div class="bar"><i style="flex:65;background:#F1EEE6"></i><i style="flex:20;background:#141414"></i><i style="flex:12;background:#FFE600"></i><i style="flex:3;background:#FF4F9A"></i></div><p class="note">65 % papier · 20 % encre · 12 % Stabilo · 3 % rose</p><div class="g3" id="vB" style="gap:8px"></div></div>
   </div>
@@ -102,7 +114,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <section class="band" id="logo">
  <div class="in">
   <h2>Logos</h2>
-  <div class="g2 lg2" style="margin-top:24px">
+  <div class="fill g2 lg2" style="margin-top:24px">
    <div><div class="lg" style="background:#F1EEE6;color:#141414;min-height:300px;border:2px solid #141414"><div class="word" style="font-size:clamp(64px,9vw,120px)">ES<span class="hl">M</span></div><div style="font:600 clamp(14px,1.6vw,18px) Archivo;margin-top:12px">ESSEC Student Media</div></div><h3 style="margin-top:12px">Le logo du Journal</h3><p class="note" style="margin:0">Ce logo est réservé au Journal.</p></div>
    <div><div class="lg" style="background:transparent;min-height:300px;border:2px dashed #57534b;color:#57534b"><div style="font:400 clamp(22px,2.6vw,30px) 'Archivo Black';text-transform:uppercase">Logo à venir</div></div><h3 style="margin-top:12px">Le deuxième logo</h3><p class="note" style="margin:0">Un autre logo arrivera ici.</p></div>
   </div>
@@ -115,7 +127,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <section class="band dark" id="couleurs">
  <div class="in">
   <h2>Couleurs</h2>
-  <div class="g4" id="sw" style="margin-top:20px"></div>
+  <div class="fill g4" id="sw" style="margin-top:20px"></div>
  </div>
 </section>
 
@@ -128,7 +140,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
    <div class="card"><div style="font:400 19px/1.35 Archivo">On a posé la question à 30 étudiants du Patio. Réponses en vidéo.</div><h3 style="margin-top:14px">Archivo</h3><p class="note" style="margin:0">Textes, bandeaux et légendes, en Regular, Semi-bold ou Extra-bold.</p></div>
    <div class="card"><div style="font:600 32px/1 Caveat">(Léa, 2A, encore traumatisée)</div><h3 style="margin-top:14px">Caveat</h3><p class="note" style="margin:0">Une seule annotation manuscrite par post, entre parenthèses.</p></div>
   </div>
-  <div class="tw" style="margin-top:22px">
+  <div class="fill tw" style="margin-top:22px">
    <table class="stack">
     <thead><tr><th>Élément</th><th>Police</th><th>Taille sur un post 1080 × 1350</th></tr></thead>
     <tbody>
@@ -145,7 +157,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <section class="band" id="elements">
  <div class="in">
   <h2>Éléments graphiques</h2>
-  <div class="g4" id="els" style="margin-top:24px"></div>
+  <div class="fill g4" id="els" style="margin-top:24px"></div>
  </div>
 </section>
 
@@ -154,7 +166,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
  <div class="in">
   <h2>Ton</h2>
   <p class="lead">N'essayez pas d'être drôle à tout prix : soyez sérieux au début, puis jouez de votre répartie naturelle pour être marrant.</p>
-  <div class="g2" style="margin-top:24px">
+  <div class="fill g2" style="margin-top:24px">
    <div>
     <h3>Cinq principes</h3>
     <ul>
