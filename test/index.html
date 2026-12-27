@@ -1723,7 +1723,7 @@ function foPlay(id,t){openDlg(t,`<video class="fo-v" controls autoplay playsinli
 dlg.addEventListener('close',()=>{for(const v of dBody.querySelectorAll('video'))v.pause()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fov]');if(b)foPlay(b.dataset.fov,b.dataset.fot)});
 const FO_TERRAIN=[FO_DA,['Bien filmer et prendre le son',''],['La charte complète','À lire en entier','charte.html'],['Un style par rubrique','Un type de post par projet','da-projets.html']];
-function foList(m){const r=m?m._raw:{};const ps=[r.pole,r.pole2].filter(Boolean);const all=isAdmin||ps.includes('Bureau'),mo=all||ps.includes('Montage'),te=!ps.length||ps.some(x=>x!=='Montage');let l=[];if(te)l=l.concat(FO_TERRAIN);if(mo)l=l.concat(FO_MONTAGE.filter(x=>!l.includes(x)));return {l,ps}}
+function foList(m){const r=m?m._raw:{};const ps=[r.pole,r.pole2].filter(Boolean);const all=true,mo=all||ps.includes('Montage'),te=!ps.length||ps.some(x=>x!=='Montage');let l=[];if(te)l=l.concat(FO_TERRAIN);if(mo)l=l.concat(FO_MONTAGE.filter(x=>!l.includes(x)));return {l,ps}}
 const MZ=['mz1','mz2','mz3','mz4','mz5','mz6','mz7'];let mzSlot='';
 function renderBv(){
   if(!document.getElementById('mz'))return;
@@ -1733,7 +1733,7 @@ function renderBv(){
   $('mm').innerHTML=`<svg class="mm-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return `<line x1="50" y1="50" x2="${(50+40*Math.cos(a)).toFixed(1)}" y2="${(50+38*Math.sin(a)).toFixed(1)}"/>`}).join('')}</svg><div class="mm-c">ES<span>M</span></div>`+pls.map((P,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;const u=photoOf(poleId(P));const head=P.head.replace(/\s*\(.*?\)/g,'').replace(/, à confirmer/,'');return `<button type="button" class="mm-n" data-mm="${i}" style="--mx:${(50+40*Math.cos(a)).toFixed(1)}%;--my:${(50+38*Math.sin(a)).toFixed(1)}%"><span class="mm-p${u?'':' empty'}"${u?` style="background-image:url('${u}')"`:''}>${u?'':esc(P.nom.charAt(0))}</span><b>${esc(P.nom)}</b><small>${esc(head)}</small></button>`}).join('');
   const m=(()=>{try{return myMember()}catch(e){return null}})(),r=m?m._raw:{},p=MYP||{};
   const {l:fo,ps}=foList(m);
-  $('fo-prog').textContent=(ps.length?`Pour ${ps.join(' et ')} : `:'')+`${fo.length} formations à suivre en entier.`;
+  $('fo-prog').textContent=`${fo.length} formations à suivre en entier.`;
   const vus=foVus();const nv=fo.filter(x=>x[3]).length,ok=fo.filter(x=>x[3]&&vus.has(x[3])).length;if(nv)$('fo-prog').textContent+=` Vidéos vues en entier : ${ok} sur ${nv}.`;
   $('fo-list').innerHTML=fo.map(([t,s2,u,v])=>{const inner=d=>`<i>${d?'✓':''}</i><span><b>${esc(t)}</b>${s2?`<small>${esc(s2)}</small>`:''}</span>`;
     if(v){const d=vus.has(v);return `<li class="${d?'ok':''}"><button type="button" class="fo-b" data-fov="${v}" data-fot="${esc(t)}">${inner(d)}<em>${d?'Revoir':'Regarder'}</em></button></li>`}
@@ -1906,7 +1906,9 @@ const STAFF_MSG=()=>['bureau','head'].includes(myStatut())?`Ton profil dit « ${
 const PF_REQ=[['Photo fun',(r,p)=>!!r.photo],['Prénom',(r,p,m)=>!!(m&&m.prenom&&m.prenom!=='?')],['Nom',r=>!!r.nom],['Genre',(r,p)=>!!p.genre],['B00',r=>!!r.b00],['Programme',r=>!!r.programme],['Année',r=>!!r.annee],['Pôle',r=>!!r.pole],['Charte du matériel signée',(r,p)=>!!p.charte],['Preuve de cotisation',(r,p)=>!!p.cotis]];
 // comptes dispensés du blocage pour l'instant (empreinte du mail, pas le mail en clair)
 const GATE_SKIP=['7h3dh9'];const mailKey=s=>{let x=5381;for(const c of String(s||'').toLowerCase())x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
-function profMissing(){if(!db||!UID||!loaded.membres||MYP===null)return null;if(GATE_SKIP.includes(mailKey(window.QG_ME&&QG_ME.email)))return [];const m=myMember(),r=m?m._raw:{},p=MYP||{};return PF_REQ.filter(([t,f])=>!f(r,p,m)).map(x=>x[0])}
+// blocage désactivé pour tout le monde (Ya, 27 déc.) : remettre GATE_ON=true pour le réactiver
+const GATE_ON=false;
+function profMissing(){if(!GATE_ON)return [];if(!db||!UID||!loaded.membres||MYP===null)return null;if(GATE_SKIP.includes(mailKey(window.QG_ME&&QG_ME.email)))return [];const m=myMember(),r=m?m._raw:{},p=MYP||{};return PF_REQ.filter(([t,f])=>!f(r,p,m)).map(x=>x[0])}
 let gateWas=false,gateAuto=false;
 function gateCheck(){let mi=null;try{mi=profMissing()}catch(e){return}if(mi===null)return;const g=$('pf-gate'),lock=mi.length>0;document.body.classList.toggle('locked',lock);
   if(g){g.hidden=!lock;if(lock)g.innerHTML=`<h2>Bienvenue sur le QG !</h2><p>Avant d'entrer, complète ton profil. C'est la première étape pour tout le monde, bureau compris.</p><p><b>Il manque :</b> ${mi.map(esc).join(', ')}.</p><div class="pf-btns"><button type="button" class="btn y" data-gate="pf">Remplir mon profil</button>${mi.some(x=>/Charte|cotisation/.test(x))?'<button type="button" class="btn" data-gate="docs">Déposer mes documents</button>':''}</div>`}
