@@ -534,6 +534,12 @@ body:not(.adm) a[href="#bureau"]{display:none!important}.shoot h3 .fil{font-weig
 body.locked #nav a:not([href="#profil"]),body.locked #tabbar a:not([href="#profil"]),body.locked .tb-grid a:not([href="#profil"]){opacity:.35;pointer-events:none}
 .tc-click{cursor:pointer}.tc-click:hover{outline:2px solid var(--y);outline-offset:2px}
 
+#gate-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;width:min(980px,calc(100vw - 24px));background:var(--ink);color:#F1EEE6;border:2px solid var(--ink);box-shadow:0 4px 0 var(--y);padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#gate-bar[hidden]{display:none}#gate-bar p{margin:0;flex:1 1 320px}#gate-bar div{display:flex;gap:8px;flex-wrap:wrap}#gate-bar .btn:not(.y){background:#F1EEE6;color:var(--ink)}
+@media (max-width:760px){#gate-bar{bottom:calc(84px + var(--sab,0px))}}
+body.locked main{padding-bottom:120px}
+#pf-docs.flash{outline:4px solid var(--y);outline-offset:6px;transition:outline-color .4s}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="apple-mobile-web-app-title" content="QG ESM">
@@ -1898,15 +1904,20 @@ const myStatut=()=>{try{const m=myMember();return m?String(m._raw.statut||''):''
 const STAFF_MSG=()=>['bureau','head'].includes(myStatut())?`Ton profil dit « ${myStatut()==='bureau'?'Membre du bureau':'Head de pôle'} », mais ce statut doit encore être validé par le bureau. Une fois validé, tu pourras ajouter des events et inscrire des membres.`:'Seuls les heads et le bureau peuvent ajouter des events. Demande à ton head.';
 // profil obligatoire
 const PF_REQ=[['Photo fun',(r,p)=>!!r.photo],['Prénom',(r,p,m)=>!!(m&&m.prenom&&m.prenom!=='?')],['Nom',r=>!!r.nom],['Genre',(r,p)=>!!p.genre],['B00',r=>!!r.b00],['Programme',r=>!!r.programme],['Année',r=>!!r.annee],['Pôle',r=>!!r.pole],['Charte du matériel signée',(r,p)=>!!p.charte],['Preuve de cotisation',(r,p)=>!!p.cotis]];
-function profMissing(){if(!db||!UID||!loaded.membres||MYP===null)return null;const m=myMember(),r=m?m._raw:{},p=MYP||{};return PF_REQ.filter(([t,f])=>!f(r,p,m)).map(x=>x[0])}
+// comptes dispensés du blocage pour l'instant (empreinte du mail, pas le mail en clair)
+const GATE_SKIP=['7h3dh9'];const mailKey=s=>{let x=5381;for(const c of String(s||'').toLowerCase())x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+function profMissing(){if(!db||!UID||!loaded.membres||MYP===null)return null;if(GATE_SKIP.includes(mailKey(window.QG_ME&&QG_ME.email)))return [];const m=myMember(),r=m?m._raw:{},p=MYP||{};return PF_REQ.filter(([t,f])=>!f(r,p,m)).map(x=>x[0])}
 let gateWas=false,gateAuto=false;
 function gateCheck(){let mi=null;try{mi=profMissing()}catch(e){return}if(mi===null)return;const g=$('pf-gate'),lock=mi.length>0;document.body.classList.toggle('locked',lock);
   if(g){g.hidden=!lock;if(lock)g.innerHTML=`<h2>Bienvenue sur le QG !</h2><p>Avant d'entrer, complète ton profil. C'est la première étape pour tout le monde, bureau compris.</p><p><b>Il manque :</b> ${mi.map(esc).join(', ')}.</p><div class="pf-btns"><button type="button" class="btn y" data-gate="pf">Remplir mon profil</button>${mi.some(x=>/Charte|cotisation/.test(x))?'<button type="button" class="btn" data-gate="docs">Déposer mes documents</button>':''}</div>`}
+  let gb=document.getElementById('gate-bar');if(!gb){gb=document.createElement('div');gb.id='gate-bar';gb.setAttribute('role','status');document.body.appendChild(gb)}
+  gb.hidden=!lock;if(lock){const docs=mi.some(x=>/Charte|cotisation/.test(x)),info=mi.some(x=>!/Charte|cotisation/.test(x));gb.innerHTML=`<p><b>Profil incomplet, le QG reste bloqué.</b> Il manque : ${mi.map(esc).join(', ')}.</p><div>${info?'<button type="button" class="btn y sm" data-gate="pf">Modifier mon profil</button>':''}${docs?'<button type="button" class="btn sm" data-gate="docs">Déposer mes documents</button>':''}</div>`}
+  if(lock&&!gateWas)window.scrollTo(0,0);
   const st=$('pf-st');if(st){const s=myStatut(),pend=!lock&&['bureau','head'].includes(s)&&!STAFF();st.hidden=!pend;if(pend)st.innerHTML=`<p>${esc(STAFF_MSG())}</p>`}
   if(lock&&location.hash!=='#profil')route();
   if(lock&&!gateAuto&&!myMember()){gateAuto=true;setTimeout(()=>{if(!dlg.open)pfF()},400)}
   if(gateWas&&!lock){gateWas=false;location.hash='#bienvenue'}if(lock)gateWas=true}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gate]');if(!b)return;if(b.dataset.gate==='docs'){const d=$('pf-docs');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})}else pfF()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gate]');if(!b)return;if(b.dataset.gate==='docs'){const d=$('pf-docs');if(d){d.scrollIntoView({behavior:'smooth',block:'center'});d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2500)}}else pfF()});
 // Trombi : fiche de stats pour le bureau
 function mStats(m){const r=m._raw,k=n1k(m.prenom),me=x=>n1k(x)===k,mu=x=>(r.uid&&x._raw&&x._raw.uid===r.uid)||me(x.nom);
   const reus=S.events.filter(e=>e.type==='reunion'&&e.date<=TODAY).map(e=>e.id);const pres=S.presences.filter(p=>reus.includes(p.event)&&p.rep==='oui'&&mu(p)).length;
